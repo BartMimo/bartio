@@ -141,7 +141,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.62 }}
           className="mt-10 text-center text-xs text-zinc-500"
         >
-          Vertrouwd door ondernemers en merken door heel Nederland
+          Eenmanszaak van Bart van Gemert, gevestigd in Zeeland (NB)
         </motion.p>
       </div>
     </section>

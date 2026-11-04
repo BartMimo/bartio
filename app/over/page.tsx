@@ -22,22 +22,22 @@ const values = [
   {
     title: "Kwaliteit boven snelheid",
     description:
-      "We nemen de tijd om iets goed te doen. Dat betekent niet traag — het betekent doordacht. Elke beslissing heeft een reden.",
+      "Ik neem de tijd om iets goed te doen. Dat betekent niet traag — het betekent doordacht. Elke beslissing heeft een reden.",
   },
   {
     title: "Eenvoud als ontwerpprincipe",
     description:
-      "De beste interface is de interface die je niet opmerkt. We ontwerpen zo dat het voor de gebruiker vanzelf spreekt.",
+      "De beste interface is de interface die je niet opmerkt. Ik ontwerp zo dat het voor de gebruiker vanzelf spreekt.",
   },
   {
     title: "Eerlijk en direct",
     description:
-      "We zeggen wat we denken, ook als dat ongemakkelijk is. Geen verkooppraatjes, geen beloftes die we niet kunnen waarmaken.",
+      "Ik zeg wat ik denk, ook als dat ongemakkelijk is. Geen verkooppraatjes, geen beloftes die ik niet kan waarmaken.",
   },
   {
     title: "Gebouwd om te groeien",
     description:
-      "Wat we bouwen moet niet alleen vandaag werken, maar ook over twee jaar. We denken verder dan de lancering.",
+      "Wat ik bouw moet niet alleen vandaag werken, maar ook over twee jaar. Ik denk verder dan de lancering.",
   },
 ];
 
@@ -90,14 +90,15 @@ export default function OverPage() {
               </h2>
               <div className="space-y-4 text-zinc-600 leading-relaxed">
                 <p>
-                  Bartio is opgericht vanuit een eenvoudige gedachte: veel digitale producten zien
+                  Ik ben Bart van Gemert en Bartio is mijn eenmanszaak. Ik ben begonnen vanuit een
+                  eenvoudige gedachte: veel digitale producten zien
                   er ofwel goed uit maar werken niet, of werken wel maar zien er niet uit. Waarom
                   niet allebei?
                 </p>
                 <p>
-                  We combineren sterk visueel ontwerp met solide technische bouw. Niet omdat het
-                  klinkt als een goed verhaal, maar omdat we geloven dat één zonder de ander nooit
-                  volledig is.
+                  Ik combineer sterk visueel ontwerp met solide technische bouw. Niet omdat het
+                  klinkt als een goed verhaal, maar omdat ik geloof dat het een zonder het ander
+                  nooit af is.
                 </p>
                 <p>
                   Of het nu gaat om een eenvoudige bedrijfswebsite, een complexe webshop of een
@@ -109,21 +110,21 @@ export default function OverPage() {
 
             <AnimateIn delay={0.1}>
               <h2 className="text-2xl md:text-3xl font-display font-bold text-zinc-900 tracking-tight mb-6">
-                Hoe we werken
+                Hoe ik werk
               </h2>
               <div className="space-y-4 text-zinc-600 leading-relaxed">
                 <p>
-                  We houden van duidelijkheid. Dat begint al in het eerste gesprek: wat wil je
-                  bereiken, voor wie maak je dit, en wanneer moet het klaar zijn? Pas als we die
-                  vragen hebben beantwoord, beginnen we met ontwerpen.
+                  Ik hou van duidelijkheid. Dat begint al in het eerste gesprek: wat wil je
+                  bereiken, voor wie maak je dit, en wanneer moet het klaar zijn? Pas als die
+                  vragen beantwoord zijn, begin ik met ontwerpen.
                 </p>
                 <p>
-                  We werken iteratief. Je ziet vroeg hoe het eruit gaat zien, zodat we kunnen
-                  bijsturen voordat er iets gebouwd is. Minder verrassingen, betere resultaten.
+                  Ik werk in korte rondes. Je ziet vroeg hoe het eruit gaat zien, zodat je kunt
+                  bijsturen voordat er iets gebouwd is. Dat scheelt verrassingen achteraf.
                 </p>
                 <p>
-                  Na de lancering staan we je bij. Niet met automatische e-mails en chatbots, maar
-                  met een directe lijn naar de mensen die het gebouwd hebben.
+                  Na de lancering blijf ik bereikbaar. Niet via automatische e-mails of een chatbot,
+                  maar rechtstreeks bij mij, degene die het gebouwd heeft.
                 </p>
               </div>
             </AnimateIn>
@@ -135,7 +136,7 @@ export default function OverPage() {
           <div className="max-w-7xl mx-auto px-6">
             <AnimateIn className="text-center mb-12">
               <h2 className="text-2xl md:text-3xl font-display font-bold text-zinc-900 tracking-tight">
-                Waar we in geloven
+                Waar ik in geloof
               </h2>
             </AnimateIn>
 
@@ -156,11 +157,11 @@ export default function OverPage() {
       </div>
 
       <CTASection
-        title="Werken we samen?"
-        description="Of je nu een helder plan hebt of een vaag idee — we denken graag mee. Neem vrijblijvend contact op."
-        primaryLabel="Vertel ons over je project"
+        title="Zin om samen te werken?"
+        description="Of je nu een helder plan hebt of een vaag idee: ik denk graag mee. Neem vrijblijvend contact op."
+        primaryLabel="Vertel over je project"
         primaryHref="/#contact"
-        secondaryLabel="Bekijk ons werk"
+        secondaryLabel="Bekijk mijn werk"
         secondaryHref="/portfolio"
       />
     </>

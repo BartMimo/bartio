@@ -39,13 +39,13 @@ export const portfolioItems: PortfolioItem[] = [
       "Een warme webshop voor gepersonaliseerde houten kindercadeaus, met een soepele bestelflow en een speelse, betrouwbare uitstraling.",
     fullDescription: `Julies Art maakt gepersonaliseerde houten cadeaus voor kinderen — op naam, met liefde gemaakt in Nederland. Ze zochten een webshop die hun warmte en kwaliteit uitstraalt én die bezoekers moeiteloos naar een bestelling leidt.
 
-We bouwden een volledige e-commerce shop met productpagina's waar klanten direct hun personalisatie kunnen invullen, een overzichtelijke checkout en integratie met het orderbeheer van de klant. De huisstijl ademt gezelligheid en vertrouwen — precies wat ouders en grootouders zoeken bij een cadeau.`,
+Ik bouwde een volledige webshop met productpagina's waar klanten direct hun personalisatie kunnen invullen, een overzichtelijke checkout en integratie met het orderbeheer van de klant. De huisstijl ademt gezelligheid en vertrouwen — precies wat ouders en grootouders zoeken bij een cadeau.`,
     challenge:
       "Gepersonaliseerde producten vragen om een heldere bestelflow. De klant moet direct begrijpen hoe het werkt: wat kan ik invullen, hoe ziet het eindresultaat eruit, en wanneer ontvang ik het?",
     solution:
-      "Met een stapsgewijze productconfigurator, previews van de personalisatie en duidelijke levertijden maakten we het bestelproces intuïtief en vertrouwenwekkend. Reviews van echte klanten versterken het gevoel van kwaliteit.",
+      "Met een stapsgewijze productconfigurator, previews van de personalisatie en duidelijke levertijden maakte ik het bestelproces overzichtelijk. Reviews van klanten staan zichtbaar bij de producten.",
     result:
-      "Julies Art zag direct na de lancering een significante stijging in conversie vergeleken met hun vorige platform.",
+      "De webshop staat live op juliesart.nl en verwerkt bestellingen inclusief de personalisatie die klanten zelf invullen.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Stripe", "Vercel"],
     externalLink: "https://juliesart.nl",
     image: "/portfolio/julies-art.png",
@@ -63,16 +63,16 @@ We bouwden een volledige e-commerce shop met productpagina's waar klanten direct
     client: "Kortio",
     year: 2026,
     shortDescription:
-      "Een iOS & Android app om kortingscodes van honderden merken snel te vinden, bewaren en gebruiken — zonder account, zonder reclame.",
-    fullDescription: `Kortio is de slimste manier om kortingscodes te vinden en te gebruiken. De app bundelt actuele codes van honderden merken en laat gebruikers ze in één tik kopiëren. Geen account nodig, geen advertenties — gewoon direct besparen.
+      "Een iOS & Android app om kortingscodes van allerlei merken snel te vinden, bewaren en gebruiken — zonder account, zonder reclame.",
+    fullDescription: `Kortio is een app om kortingscodes te vinden en te gebruiken. De app bundelt actuele codes van allerlei merken en laat gebruikers ze in één tik kopiëren. Geen account nodig, geen advertenties — gewoon direct besparen.
 
-We bouwden zowel de iOS- als Android-app, samen met een bijbehorende marketingwebsite. De app is ontworpen voor snelheid: merken bladeren, een code vinden en kopiëren gaat in seconden. Een favorieten-systeem en eigen codebeheer maken Kortio ook handig voor vaste gebruikers.`,
+Ik bouwde zowel de iOS- als de Android-app, samen met een bijbehorende marketingwebsite. De app is ontworpen voor snelheid: merken bladeren, een code vinden en kopiëren gaat in seconden. Een favorieten-systeem en eigen codebeheer maken Kortio ook handig voor vaste gebruikers.`,
     challenge:
       "De kortingscode-markt is vol met rommelige, advertentie-gedreven sites. Kortio moest het tegenovergestelde zijn: snel, overzichtelijk en eerlijk.",
     solution:
       "Een strakke, merkgerichte interface waarbij de code altijd centraal staat. Haptic feedback bij het kopiëren en een directe link naar de webshop maken de ervaring vloeiend en bevredigend.",
     result:
-      "Kortio staat in de App Store en Google Play, met een groeiende gebruikersbasis en positieve reviews over de eenvoud van de app.",
+      "Kortio staat in de App Store en in Google Play, met een eigen website op kortio.app.",
     techStack: ["Swift", "SwiftUI", "Kotlin", "Jetpack Compose", "Next.js", "Tailwind CSS"],
     externalLink: "https://kortio.app",
     image: "/portfolio/kortio.png",
@@ -93,13 +93,13 @@ We bouwden zowel de iOS- als Android-app, samen met een bijbehorende marketingwe
       "Een heldere marketingsite voor een lokaal advertentieplatform dat flyers bezorgt bij huishoudens in meer dan 10 gemeentes.",
     fullDescription: `Huis-aan-huis Direct biedt bedrijven de mogelijkheid om lokaal te adverteren via fysieke flyers — bezorgd bij alle huishoudens die reclame ontvangen, voor slechts €0,03 per huishouden. Ze zochten een website die dit concept snel en overtuigend uitlegt aan potentiële adverteerders.
 
-We bouwden een strakke, conversiegerichte marketingsite met een duidelijke propositie, prijsoverzicht, FAQ en een eenvoudig aanmeldformulier. De site is volledig geoptimaliseerd voor lokale SEO zodat adverteerders Huis-aan-huis Direct makkelijk vinden.`,
+Ik bouwde een strakke marketingsite met een duidelijke propositie, prijsoverzicht, FAQ en een eenvoudig aanmeldformulier. De site is ingericht op lokale vindbaarheid in Google.`,
     challenge:
       "Het concept — fysieke flyers in een digitale wereld — vraagt om een sterk verhaal. De site moet twijfel wegnemen en direct het voordeel duidelijk maken.",
     solution:
-      "Met concrete cijfers (€0,03 per huishouden, 12 advertenties per flyer, 10+ gemeentes) en een heldere 'hoe het werkt'-sectie maakten we het aanbod direct begrijpelijk en aantrekkelijk.",
+      "Met concrete cijfers (€0,03 per huishouden, 12 advertenties per flyer, 10+ gemeentes) en een heldere 'hoe het werkt'-sectie maakte ik het aanbod direct begrijpelijk.",
     result:
-      "De site converteert goed met een lage bounce rate dankzij de duidelijke structuur en sterke call-to-action.",
+      "De site staat live op huisaanhuisdirect.nl, met prijsoverzicht, FAQ en een aanmeldformulier voor adverteerders.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     externalLink: "https://huisaanhuisdirect.nl",
     image: "/portfolio/huisaanhuisdirect.png",
@@ -147,7 +147,7 @@ Tijdens het trainen begeleidt Trico je stap voor stap op de iPhone of via de Wor
       "Een app die je dagelijkse stappen omzet in schermtijd: wie meer loopt, verdient tijd voor de apps die normaal afleiden.",
     fullDescription: `Social Steps is een eigen product van Bartio. Je kiest de apps die je afleiden en bepaalt hoeveel stappen een minuut schermtijd waard is. Loop je, dan verdien je tijd; is die op, dan gaan de apps automatisch op slot.
 
-De app gebruikt de schermtijd-functies van iOS, zodat het blokkeren echt werkt en niet te omzeilen is met één tik. Naast de app bouwden we een marketingsite in meerdere talen.`,
+De app gebruikt de schermtijd-functies van iOS, zodat het blokkeren echt werkt en niet te omzeilen is met één tik. Naast de app bouwde ik een marketingsite in meerdere talen.`,
     challenge:
       "Schermtijd beperken voelt al snel als straf. Social Steps moest het omdraaien naar iets wat je verdient, zonder dat de app zelf een nieuwe bron van gedoe wordt.",
     solution:

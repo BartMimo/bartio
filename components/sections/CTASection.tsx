@@ -12,7 +12,7 @@ interface CTASectionProps {
 
 export default function CTASection({
   title = "Klaar om iets moois te bouwen?",
-  description = "Vertel ons over je project. We denken graag mee, ook als het idee nog prille is.",
+  description = "Vertel me over je project. Ik denk graag mee, ook als het idee nog pril is.",
   primaryLabel = "Project bespreken",
   primaryHref = "mailto:info@bartio.nl",
   secondaryLabel = "Bekijk het portfolio",

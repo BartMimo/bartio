@@ -208,7 +208,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
                   Soortgelijk project?
                 </p>
                 <p className="text-zinc-400 text-sm leading-relaxed mb-5">
-                  Vertel ons over jouw idee. We denken graag mee.
+                  Vertel me over jouw idee. Ik denk graag mee.
                 </p>
                 <Link
                   href="/#contact"
@@ -224,7 +224,7 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
 
       <CTASection
         title="Jouw project is het volgende."
-        description="Bartio bouwt digitale producten die indruk maken. Laat ons horen wat jij wilt bereiken."
+        description="Bartio bouwt websites, webshops en apps. Laat me horen wat jij wilt bereiken."
         primaryLabel="Gesprek inplannen"
         primaryHref="/#contact"
         secondaryLabel="Meer projecten"

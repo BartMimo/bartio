@@ -7,7 +7,7 @@ const reasons = [
     icon: PenTool,
     title: "Doordacht ontwerp",
     description:
-      "Elk visueel besluit heeft een reden. We ontwerpen niet voor de looks, maar voor de gebruiker — en het resultaat ziet er vanzelf goed uit.",
+      "Elk visueel besluit heeft een reden. Ik ontwerp niet voor de looks, maar voor de gebruiker — en het resultaat ziet er vanzelf goed uit.",
   },
   {
     icon: Code2,
@@ -31,7 +31,7 @@ const reasons = [
     icon: MessageSquare,
     title: "Heldere communicatie",
     description:
-      "Geen gedoe, geen verrassingen. Je weet altijd waar we staan, wat de volgende stap is en wat het kost.",
+      "Geen gedoe, geen verrassingen. Je weet altijd hoe het ervoor staat, wat de volgende stap is en wat het kost.",
   },
 ];
 
@@ -51,8 +51,8 @@ export default function WhyBartio() {
               mensen die ze gebruiken. Geen overbodige complexiteit, geen half werk.
             </p>
             <p className="mt-3 text-zinc-500 leading-relaxed">
-              Elke samenwerking begint met luisteren. Pas als we begrijpen wat jij wilt bereiken,
-              beginnen we met bouwen.
+              Elke samenwerking begint met luisteren. Pas als ik begrijp wat jij wilt bereiken,
+              begin ik met bouwen.
             </p>
           </AnimateIn>
 

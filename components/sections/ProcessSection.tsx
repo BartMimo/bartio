@@ -6,25 +6,25 @@ const steps = [
     number: "01",
     title: "Kennismaking",
     description:
-      "We starten met een vrijblijvend gesprek. Wat wil je bouwen? Voor wie? Wat zijn de doelen? Dit gesprek vormt de basis van alles wat volgt.",
+      "Ik begin met een vrijblijvend gesprek. Wat wil je bouwen? Voor wie? Wat zijn de doelen? Dit gesprek vormt de basis van alles wat volgt.",
   },
   {
     number: "02",
     title: "Ontwerp",
     description:
-      "We schetsen, prototypen en verfijnen totdat het klopt. Je ziet het eindresultaat al lang voordat er een regel code is geschreven.",
+      "Ik schets, maak een prototype en verfijn totdat het klopt. Je ziet het eindresultaat al lang voordat er een regel code is geschreven.",
   },
   {
     number: "03",
     title: "Bouw",
     description:
-      "Met goedgekeurd ontwerp beginnen we de bouw. Schone code, getest op alle apparaten, en je bent altijd welkom om mee te kijken.",
+      "Als het ontwerp is goedgekeurd, begin ik met bouwen. Schone code, getest op alle apparaten, en je bent altijd welkom om mee te kijken.",
   },
   {
     number: "04",
     title: "Oplevering",
     description:
-      "We leveren het product op, begeleiden de lancering en zorgen dat alles soepel loopt. Ook daarna sta je er niet alleen voor.",
+      "Ik lever het product op, begeleid de lancering en zorg dat alles soepel loopt. Ook daarna sta je er niet alleen voor.",
   },
 ];
 

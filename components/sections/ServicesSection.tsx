@@ -58,7 +58,7 @@ export default function ServicesSection() {
           </h2>
           <p className="mt-4 max-w-lg mx-auto text-zinc-500 leading-relaxed">
             Bartio bouwt het volledige spectrum van digitale producten. Of je nu een website, een
-            webshop of een mobiele app nodig hebt — we begeleiden je van idee tot lancering.
+            webshop of een mobiele app nodig hebt: ik begeleid je van idee tot lancering.
           </p>
         </AnimateIn>
 

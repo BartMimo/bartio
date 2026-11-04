@@ -16,7 +16,7 @@ import CTASection from "@/components/sections/CTASection";
 export const metadata: Metadata = {
   title: "Diensten",
   description:
-    "Bartio bouwt websites, webshops, iOS apps, Apple Watch apps en Android apps voor ondernemers in Nederland. Ontdek wat we voor jou kunnen doen.",
+    "Bartio bouwt websites, webshops, iOS apps, Apple Watch apps en Android apps voor ondernemers in Nederland. Ontdek wat ik voor jou kan doen.",
   keywords: [
     "website laten bouwen Nederland",
     "webshop laten bouwen",
@@ -75,7 +75,7 @@ const services = [
     forWho: "Voor merken en retailers die producten online willen verkopen, van kleine boetieks tot grotere aanbieders.",
     focus: [
       "Op maat gebouwde webshop of Shopify-integratie",
-      "Geoptimaliseerde checkout met hoge conversie",
+      "Korte, overzichtelijke checkout",
       "Veilige betalingen via Stripe of Mollie",
       "Voorraadbeheer en automatische notificaties",
       "Mobiele winkelervaring die echt prettig is",
@@ -265,7 +265,7 @@ export default function DienstenPage() {
 
       <CTASection
         title="Welke stap wil jij zetten?"
-        description="Neem contact op voor een vrijblijvend gesprek. We bespreken je idee en kijken samen wat de beste aanpak is."
+        description="Neem contact op voor een vrijblijvend gesprek. Ik luister naar je idee en geef eerlijk aan wat volgens mij de beste aanpak is."
         primaryLabel="Vrijblijvend gesprek"
         primaryHref="/#contact"
         secondaryLabel="Bekijk het portfolio"
