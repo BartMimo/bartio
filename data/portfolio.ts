@@ -109,6 +109,60 @@ We bouwden een strakke, conversiegerichte marketingsite met een duidelijke propo
     featured: true,
     tags: ["Marketing", "SEO", "Lokaal", "Conversie"],
   },
+  {
+    id: "4",
+    slug: "trico",
+    title: "Trico",
+    category: "iOS App",
+    client: "Trico (eigen product)",
+    year: 2026,
+    shortDescription:
+      "Een triatlon-trainingsapp voor iPhone en Apple Watch die een persoonlijk plan voor zwemmen, fietsen en lopen maakt tot aan de startlijn.",
+    fullDescription: `Trico is een eigen product van Bartio. Je kiest je wedstrijd en de dagen waarop je kunt trainen, en de app bouwt een schema voor zwemmen, fietsen en lopen dat meebeweegt met je week. Mis je een training of word je ziek, dan past het plan zich aan.
+
+Tijdens het trainen begeleidt Trico je stap voor stap op de iPhone of via de Workout-app op de Apple Watch, met tempo-, watt- en hartslagdoelen. Gegevens uit Apple Gezondheid laten zien of je fitter wordt en hoe je herstelt. App, Watch-app en website zijn beschikbaar in vijf talen.`,
+    challenge:
+      "Triatlontraining combineert drie sporten, wisselende weken en veel data. De app moet dat terugbrengen tot één duidelijke vraag: wat doe ik vandaag?",
+    solution:
+      "Een eigen planmotor met een bibliotheek van 54 trainingen, een rustig Vandaag-scherm, WorkoutKit voor de Apple Watch en een Live Activity op het vergrendelscherm. Alles in native SwiftUI, met een Android-versie ernaast.",
+    result:
+      "Trico is gebouwd voor iPhone, Apple Watch en Android, met een meertalige marketingsite op tricoathletes.com.",
+    techStack: ["Swift", "SwiftUI", "WorkoutKit", "HealthKit", "Kotlin", "Next.js"],
+    externalLink: "https://www.tricoathletes.com",
+    image: "/portfolio/trico.webp",
+    gradient: "from-zinc-800 via-zinc-900 to-black",
+    gradientDark: "from-zinc-800 via-zinc-900 to-black",
+    accentColor: "#8BE07A",
+    featured: true,
+    tags: ["iOS", "Apple Watch", "Sport", "HealthKit"],
+  },
+  {
+    id: "5",
+    slug: "social-steps",
+    title: "Social Steps",
+    category: "iOS App",
+    client: "Social Steps (eigen product)",
+    year: 2026,
+    shortDescription:
+      "Een app die je dagelijkse stappen omzet in schermtijd: wie meer loopt, verdient tijd voor de apps die normaal afleiden.",
+    fullDescription: `Social Steps is een eigen product van Bartio. Je kiest de apps die je afleiden en bepaalt hoeveel stappen een minuut schermtijd waard is. Loop je, dan verdien je tijd; is die op, dan gaan de apps automatisch op slot.
+
+De app gebruikt de schermtijd-functies van iOS, zodat het blokkeren echt werkt en niet te omzeilen is met één tik. Naast de app bouwden we een marketingsite in meerdere talen.`,
+    challenge:
+      "Schermtijd beperken voelt al snel als straf. Social Steps moest het omdraaien naar iets wat je verdient, zonder dat de app zelf een nieuwe bron van gedoe wordt.",
+    solution:
+      "Een overzichtelijk dashboard met verdiende minuten, een historie van je stappen en een automatische blokkade via de Screen Time API van Apple. Privacy staat voorop: geen advertenties en geen tracking.",
+    result:
+      "Social Steps staat in de App Store, met een Android-versie in voorbereiding.",
+    techStack: ["Swift", "SwiftUI", "Screen Time API", "HealthKit", "WidgetKit", "Next.js"],
+    externalLink: "https://www.social-steps.com",
+    image: "/portfolio/socialsteps.webp",
+    gradient: "from-blue-200 via-indigo-100 to-violet-50",
+    gradientDark: "from-blue-800 via-indigo-700 to-violet-900",
+    accentColor: "#4F7CF6",
+    featured: true,
+    tags: ["iOS", "Gezondheid", "Schermtijd", "Privacy"],
+  },
 ];
 
 export const allCategories: PortfolioCategory[] = [

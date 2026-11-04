@@ -37,7 +37,7 @@ export default function PortfolioPreview() {
                   <span className="absolute top-4 left-4 inline-flex items-center px-2.5 py-1 rounded-full bg-white/80 backdrop-blur-sm text-xs font-semibold text-zinc-700 z-10">
                     {item.category}
                   </span>
-                  <span className="relative z-10 text-xs font-medium text-zinc-600/70">{item.year}</span>
+                  {!item.image && (<span className="relative z-10 text-xs font-medium text-zinc-600/70">{item.year}</span>)}
                 </div>
 
                 <div className="p-6">

@@ -39,11 +39,16 @@ export default function Footer() {
             </p>
             <div className="mt-5 space-y-1">
               <a
-                href="mailto:bart.gemert@gmail.com"
+                href="mailto:info@bartio.nl"
                 className="block text-sm text-brand-400 hover:text-brand-300 transition-colors"
               >
-                bart.gemert@gmail.com
+                info@bartio.nl
               </a>
+              <address className="not-italic text-sm text-zinc-500 pt-2 leading-relaxed">
+                Vezelstraat 20, 5411 AP Zeeland
+                <br />
+                KvK 42025522
+              </address>
             </div>
           </div>
 

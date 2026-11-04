@@ -89,6 +89,15 @@ const jsonLd = {
   logo: "https://www.bartio.nl/logobartio2.png",
   description:
     "Bartio ontwerpt en bouwt websites, webshops en mobiele apps voor ondernemers en merken in Nederland.",
+  email: "info@bartio.nl",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Vezelstraat 20",
+    postalCode: "5411 AP",
+    addressLocality: "Zeeland",
+    addressCountry: "NL",
+  },
+  founder: { "@type": "Person", name: "Bart van Gemert" },
   areaServed: "NL",
   serviceType: [
     "Website ontwikkeling",

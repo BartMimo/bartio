@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { portfolioItems } from "@/data/portfolio";
 import CTASection from "@/components/sections/CTASection";
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: item.shortDescription,
       url: `https://www.bartio.nl/portfolio/${item.slug}`,
       type: "article",
+      ...(item.image && { images: [{ url: item.image, alt: item.title }] }),
     },
   };
 }
@@ -79,9 +81,20 @@ export default async function PortfolioDetailPage({ params }: PageProps) {
                 background: `radial-gradient(ellipse at 70% 30%, ${item.accentColor}30, transparent 60%)`,
               }}
             />
-            <span className="relative font-display font-bold text-6xl md:text-8xl lg:text-9xl text-white/20 select-none tracking-tighter">
-              {item.title}
-            </span>
+            {item.image ? (
+              <Image
+                src={item.image}
+                alt={`Screenshot van ${item.title}`}
+                fill
+                priority
+                sizes="(max-width: 1280px) 100vw, 1232px"
+                className="object-cover object-top"
+              />
+            ) : (
+              <span className="relative font-display font-bold text-6xl md:text-8xl lg:text-9xl text-white/20 select-none tracking-tighter">
+                {item.title}
+              </span>
+            )}
           </div>
         </div>
 

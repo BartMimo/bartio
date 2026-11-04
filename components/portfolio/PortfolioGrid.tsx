@@ -25,7 +25,7 @@ export default function PortfolioGrid() {
                 <span className="absolute top-4 left-4 inline-flex items-center px-2.5 py-1 rounded-full bg-white/85 backdrop-blur-sm text-xs font-semibold text-zinc-700 shadow-sm z-10">
                   {item.category}
                 </span>
-                <span className="absolute bottom-4 left-4 text-xs font-medium text-zinc-600/70 z-10">{item.year}</span>
+                {!item.image && (<span className="absolute bottom-4 left-4 text-xs font-medium text-zinc-600/70 z-10">{item.year}</span>)}
               </div>
 
               <div className="p-6 flex flex-col flex-1">

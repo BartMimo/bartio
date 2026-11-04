@@ -29,7 +29,7 @@ export default function PortfolioCard({ item }: PortfolioCardProps) {
             background: `linear-gradient(135deg, ${item.accentColor}20, transparent)`,
           }}
         />
-        <span className="relative z-10 text-xs font-medium text-zinc-600/60">{item.year}</span>
+        {!item.image && (<span className="relative z-10 text-xs font-medium text-zinc-600/60">{item.year}</span>)}
       </div>
 
       {/* Content */}
