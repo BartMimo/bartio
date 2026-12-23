@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Podium from "@/components/Podium";
-import { Contact } from "@/components/Reis";
+import { Contact, Keuze } from "@/components/Reis";
 
 const stap = (van: number, tot: number) => ({ "data-van": van, "data-tot": tot });
 
@@ -9,6 +9,13 @@ function Beeld({ naam, alt, breed }: { naam: string; alt: string; breed?: boolea
   // eslint-disable-next-line @next/next/no-img-element
   return <img className={`stilbeeld${breed ? " breed" : ""}`} src={`/3d/${naam}.webp`} alt={alt} loading="lazy" />;
 }
+
+const lagen = [
+  ["Wat je ziet", "Elke knop, kaart en kleur is voor deze app getekend. Jij krijgt ook geen sjabloon."],
+  ["Wat het doet", "De regels onder de motorkap. Hier: 11.842 stappen, gedeeld door 200, is 59 minuten."],
+  ["Wat het onthoudt", "Klanten, bestellingen of stappen. Veilig bewaard en alleen zichtbaar voor wie erbij mag."],
+  ["Waar het op draait", "Ik regel ook de App Store en Google Play. Social Steps staat in allebei."],
+];
 
 const diensten = [
   ["Websites", "Snel, vindbaar in Google en goed leesbaar op elke telefoon."],
@@ -33,49 +40,27 @@ export default function Home() {
           </div>
         </section>
 
-        <section data-fase="lagen" className="scene lang" aria-label="Wat er in een app zit">
+        <section data-fase="lagen" data-speel="0.2:1.5:2.2,0.42:1:3,0.6:1:3,1:2.2" className="scene" aria-label="Wat er in een app zit">
           <div className="vast">
-            <div className="stap" {...stap(-1, 0.1)}>
-              <h2>Dit is Social Steps. We halen hem uit elkaar.</h2>
-              <p>Een app van mezelf: je verdient schermtijd door te lopen. Scroll om te zien wat er achter het scherm zit.</p>
-            </div>
-            <div className="stap" {...stap(0.1, 0.3)}>
-              <h2>Wat je ziet</h2>
-              <p>Elke knop, kaart en kleur is voor deze app getekend. Jij krijgt ook geen sjabloon.</p>
-            </div>
-            <div className="stap" {...stap(0.3, 0.5)}>
-              <h2>Wat het doet</h2>
-              <p>De regels onder de motorkap. Hier: 11.842 stappen, gedeeld door 200, is 59 minuten.</p>
-            </div>
-            <div className="stap" {...stap(0.5, 0.7)}>
-              <h2>Wat het onthoudt</h2>
-              <p>Klanten, bestellingen of stappen. Veilig bewaard en alleen zichtbaar voor wie erbij mag.</p>
-            </div>
-            <div className="stap" {...stap(0.7, 2)}>
-              <h2>Waar het op draait</h2>
-              <p>Ik regel ook de App Store en Google Play. Social Steps staat in allebei.</p>
+            <Keuze kop="Dit is Social Steps, mijn app waarmee je schermtijd verdient door te lopen" items={lagen}>
               <a className="link" href="https://www.social-steps.com">Bekijk Social Steps</a>
-            </div>
+            </Keuze>
             <Beeld naam="steps-dashboard" alt="Dashboard van Social Steps met 11.842 stappen en 59 verdiende minuten" />
           </div>
         </section>
 
-        <section data-fase="trico" className="scene rechts" aria-label="Trico">
+        <section data-fase="trico" data-speel="0.42:2.4:0.8,1:3" className="scene rechts" aria-label="Trico">
           <div className="vast">
-            <div className="stap" {...stap(-1, 0.54)}>
+            <div className="stap" {...stap(-1, 2)}>
               <h2>Trico traint je voor een triatlon</h2>
-              <p>Je kiest je wedstrijd en je vrije dagen. De app maakt een plan voor zwemmen, fietsen en lopen, en past het aan als je week anders loopt.</p>
-            </div>
-            <div className="stap" {...stap(0.54, 2)}>
-              <h2>En loopt mee op je pols</h2>
-              <p>De Apple Watch laat zien of je op tempo ligt. Je telefoon kan thuisblijven.</p>
+              <p>De app maakt een plan rond je wedstrijd en je vrije dagen. Op je Apple Watch zie je of je op tempo ligt, dus je telefoon kan thuisblijven.</p>
               <a className="link" href="https://www.tricoathletes.com/nl">Bekijk Trico</a>
             </div>
             <Beeld naam="trico-home" alt="Startscherm van Trico met 140 dagen tot Triatlon Nijmegen" />
           </div>
         </section>
 
-        <section data-fase="kortio" data-stops="0,.5,1" className="scene" aria-label="Kortio">
+        <section data-fase="kortio" data-speel="1:7" className="scene" aria-label="Kortio">
           <div className="vast">
             <div className="stap" {...stap(-1, 2)}>
               <h2>Kortio vindt de kortingscode</h2>
@@ -86,36 +71,29 @@ export default function Home() {
           </div>
         </section>
 
-        <section data-fase="sites" className="scene lang midden" aria-label="Websites">
+        <section data-fase="sites" data-speel="0.34:2.6:1.6,0.63:2.4:1.6,1:2.8" className="scene midden" aria-label="Websites">
           <div className="vast">
-            <div className="stap" {...stap(-1, 0.4)}>
+            <div className="stap" data-punt={0}>
               <h2>Een site die bezoekers krijgt</h2>
               <p>98% van de Google-klikken op <a href="https://www.kortio.app">kortio.app</a> komt binnen op een eigen pagina per merk.</p>
             </div>
-            <div className="stap" {...stap(0.4, 0.68)}>
+            <div className="stap" data-punt={1}>
               <h2>Een site in vijf talen</h2>
               <p><a href="https://www.tricoathletes.com/nl">tricoathletes.com</a> legt de app uit in het Nederlands, Engels, Duits, Frans en Spaans.</p>
             </div>
-            <div className="stap" {...stap(0.68, 2)}>
+            <div className="stap" data-punt={2}>
               <h2>Een site die één ding uitlegt</h2>
               <p>200 stappen is 1 minuut. Op <a href="https://www.social-steps.com">social-steps.com</a> snap je dat in één scherm.</p>
+            </div>
+            <div className="kiezers">
+              {["kortio.app", "tricoathletes.com", "social-steps.com"].map((naam, i) => <button key={naam} type="button" data-naar={i}>{naam}</button>)}
             </div>
             <Beeld naam="site-julies" alt="Voorpagina van een webshop met houten kindercadeaus" breed />
           </div>
         </section>
 
-        <section data-fase="diensten" className="scene lang" aria-labelledby="diensten-kop">
-          <div className="vast">
-            <h2 id="diensten-kop" className="klein-kop">Dit kan ik voor je maken</h2>
-            <ul className="diensten">
-              {diensten.map(([naam, uitleg], i) => (
-                <li key={naam} {...stap(i ? i / 5 : -1, i === 4 ? 2 : (i + 1) / 5)}>
-                  <h3>{naam}</h3>
-                  <p>{uitleg}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <section data-fase="diensten" data-speel="0.1:0.1:2.4,0.3:1.1:2.2,0.5:1.1:2.2,0.7:1.1:2.2,0.9:1.1" data-delen="5" className="scene" aria-label="Diensten">
+          <div className="vast"><Keuze kop="Dit kan ik voor je maken" items={diensten} /></div>
         </section>
 
         <section data-fase="over" className="over" aria-label="Over Bart">

@@ -17,10 +17,10 @@ export function Begin({ woord, kop, children }: { woord: string; kop: string; ch
   );
 }
 
-type SceneProps = { fase: string; id?: string; rechts?: boolean; lang?: boolean; beeld?: string; alt?: string; breed?: boolean; children: ReactNode; "data-samen"?: string };
-export function Scene({ fase, id, rechts, lang, beeld, alt, breed, children, ...rest }: SceneProps) {
+type SceneProps = { fase: string; id?: string; rechts?: boolean; speel?: string; beeld?: string; alt?: string; breed?: boolean; children: ReactNode; "data-samen"?: string };
+export function Scene({ fase, id, rechts, speel = "1:4", beeld, alt, breed, children, ...rest }: SceneProps) {
   return (
-    <section data-fase={fase} id={id} className={`scene${rechts ? " rechts" : ""}${lang ? "" : " kort"}`} {...rest}>
+    <section data-fase={fase} data-speel={speel} id={id} className={`scene${rechts ? " rechts" : ""}`} {...rest}>
       <div className="vast">
         {children}
         {/* Alleen zichtbaar in de rustige versie zonder 3D. */}
@@ -28,6 +28,21 @@ export function Scene({ fase, id, rechts, lang, beeld, alt, breed, children, ...
         {beeld && <img className={`stilbeeld${breed ? " breed" : ""}`} src={`/3d/${beeld}.webp`} alt={alt ?? ""} loading="lazy" />}
       </div>
     </section>
+  );
+}
+
+/** Een lijst die vanzelf doorloopt, of waar je zelf iets uit kiest. De volgorde hoort bij de punten in data-speel. */
+export function Keuze({ kop, items, children }: { kop: string; items: string[][]; children?: ReactNode }) {
+  return (
+    <div className="keuze">
+      <h2 className="klein-kop">{kop}</h2>
+      <ul className="diensten">
+        {items.map(([naam, uitleg], i) => (
+          <li key={naam} data-punt={i}><h3><button type="button" data-naar={i}>{naam}</button></h3><p>{uitleg}</p></li>
+        ))}
+      </ul>
+      {children}
+    </div>
   );
 }
 

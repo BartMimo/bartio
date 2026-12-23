@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Begin, Contact, Reis, Scene, stap } from "@/components/Reis";
+import { Begin, Contact, Keuze, Reis, Scene, stap } from "@/components/Reis";
 
 export const metadata: Metadata = {
   title: "Over Bart van Gemert",
@@ -20,19 +20,12 @@ export default function Over() {
           <p>Veel sites en apps zien er goed uit maar werken onhandig. Of ze werken prima en niemand wil ernaar kijken. Ik wil dat allebei klopt. Daarom doe ik het ontwerp en de techniek zelf.</p>
         </div>
       </section>
-      <Scene fase="lagen" data-samen="" lang beeld="steps-dashboard" alt="Dashboard van Social Steps">
-        <div className="stap" {...stap(-1, 0.26)}>
-          <h2>We beginnen met losse stukken</h2>
-          <p>Eerst een gesprek: wat wil je bereiken, voor wie is het en wanneer moet het klaar zijn?</p>
-        </div>
-        <div className="stap" {...stap(0.26, 0.66)}>
-          <h2>Je ziet snel iets dat werkt</h2>
-          <p>Je gebruikt de eerste versie zelf. Jij zegt wat er anders moet en ik pas het aan.</p>
-        </div>
-        <div className="stap" {...stap(0.66, 2)}>
-          <h2>En dan klopt het geheel</h2>
-          <p>Ik zet het online en blijf daarna bereikbaar. Je hoeft je verhaal niet opnieuw te vertellen aan iemand anders.</p>
-        </div>
+      <Scene fase="lagen" data-samen="" speel="0.1:1.5:2.6,0.36:1:3,1:2.4" beeld="steps-dashboard" alt="Dashboard van Social Steps">
+        <Keuze kop="Zo werken we samen" items={[
+          ["We beginnen met losse stukken", "Eerst een gesprek: wat wil je bereiken, voor wie is het en wanneer moet het klaar zijn?"],
+          ["Je ziet snel iets dat werkt", "Je gebruikt de eerste versie zelf. Jij zegt wat er anders moet en ik pas het aan."],
+          ["En dan klopt het geheel", "Ik zet het online en blijf daarna bereikbaar. Je hoeft je verhaal niet opnieuw te vertellen aan iemand anders."],
+        ]} />
       </Scene>
       <Scene fase="apps" beeld="kortio-merken" alt="De Kortio-app">
         <div className="stap boven" {...stap()}>

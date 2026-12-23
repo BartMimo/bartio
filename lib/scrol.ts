@@ -11,6 +11,7 @@ export function maakScroll(kies = "section[data-fase]") {
   const tik = matchMedia("(hover: none) and (pointer: coarse)").matches;
   let rust: [number, number][] = [];
   const stops = blokken.map((b) => {
+    if (b.dataset.speel) return [0]; // speelt zichzelf af, dus één moment
     if (b.dataset.stops) return b.dataset.stops.split(",").map(Number);
     const s = [...new Map([...b.querySelectorAll<HTMLElement>("[data-van]")].map((e) => [Math.max(0, +e.dataset.van!), Math.min(1, +e.dataset.tot!)]))].sort((x, y) => x[0] - y[0]);
     return s.map(([van, tot], i) => (i === 0 ? 0 : i === s.length - 1 ? 1 : (van + tot) / 2));
@@ -34,7 +35,7 @@ export function maakScroll(kies = "section[data-fase]") {
     }
     return null;
   };
-  const uit = (t: number) => 1 - (1 - t) ** 2.4, duur = (ver: number) => Math.min(1.15, 0.6 + (Math.abs(ver) / innerHeight) * 0.4);
+  const uit = (t: number) => 1 - (1 - t) ** 2.4, duur = (ver: number) => Math.min(1, 0.5 + (Math.abs(ver) / innerHeight) * 0.35);
   let raf = 0, glijdt = 0;
 
   if (tik) {
