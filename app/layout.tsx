@@ -80,9 +80,9 @@ const jsonLd = {
   email: "info@bartio.nl",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Vezelstraat 20",
-    postalCode: "5411 AP",
-    addressLocality: "Zeeland",
+    streetAddress: "Rogstraat 19",
+    postalCode: "5373 AP",
+    addressLocality: "Herpen",
     addressCountry: "NL",
   },
   founder: { "@type": "Person", name: "Bart van Gemert" },
