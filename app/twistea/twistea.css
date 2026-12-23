@@ -35,7 +35,7 @@ p { text-wrap: pretty; }
 .start, .slot, .smaken { cursor: grab; } .sleept, .sleept * { user-select: none; cursor: grabbing !important; } .opknop, .opknop section { cursor: pointer; }
 
 .reis { position: relative; z-index: 1; touch-action: pan-y; }
-.start { height: 165lvh; } .smaken { height: 150lvh; } .vullen { height: 430lvh; } .kopje { height: 320lvh; } .fotos { height: 320lvh; } .stelkeuze { height: 240lvh; } .slot { height: 130lvh; }
+.start { height: 112lvh; } .smaken { height: 125lvh; } .vullen { height: 320lvh; } .kopje { height: 230lvh; } .fotos { height: 240lvh; } .stelkeuze { height: 125lvh; } .slot { height: 110lvh; }
 .vast { position: sticky; top: 0; height: 100svh; padding: 0 var(--rand); }
 .start-tekst { position: absolute; inset: auto var(--rand) clamp(26px, 6vh, 60px); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
 .start-tekst > div { max-width: 19em; flex: none; } .start-tekst .knop { margin-top: 1.2em; } .start-tekst h2 { max-width: 7em; }

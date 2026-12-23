@@ -75,7 +75,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section data-fase="kortio" className="scene" aria-label="Kortio">
+        <section data-fase="kortio" data-stops="0,.5,1" className="scene" aria-label="Kortio">
           <div className="vast">
             <div className="stap" {...stap(-1, 2)}>
               <h2>Kortio vindt de kortingscode</h2>

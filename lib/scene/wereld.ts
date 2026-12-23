@@ -348,12 +348,12 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
     // i = laatste fase die (deels) in beeld is; e = hoe ver die is binnengekomen
     const e = i === 0 ? 1 : clamp((y - boven[i] + H) / H, 0, 1);
     const half = e < 0.5, actief = half ? i - 1 : i;
-    const van = plaats(fases[Math.max(0, i - 1)], i - 1), naar = plaats(fases[i], i), m = tussen(e, 0.12, 0.88);
+    const van = plaats(fases[Math.max(0, i - 1)], i - 1), naar = plaats(fases[i], i), m = tussen(e, 0.02, 0.92);
     const L = (a: number, b: number) => lerp(a, b, m);
     const plek = { x: L(van.x, naar.x), y: L(van.y, naar.y), s: L(van.s, naar.s), haak: L(van.haak, naar.haak), diep: L(van.diep, naar.diep), vloer: L(van.vloer, naar.vloer) };
     const f = fases[actief], hier = half ? van : naar;
     const p = clamp((y - boven[actief]) / Math.max(1, hoog[actief] - H), 0, 1);
-    let deur = i === 0 ? 1 : half ? 1 - tussen(e, 0.08, 0.48) : tussen(e, 0.52, 0.94);
+    let deur = i === 0 ? 1 : half ? 1 - tussen(e, 0, 0.46) : tussen(e, 0.5, 0.9);
     if (actief === 0) deur *= intro.d;
     // Naar en vanaf 'over' blijven de haken wijd, daar is niets te verbergen.
     f.tik?.(p, tijd, deur);

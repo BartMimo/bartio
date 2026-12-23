@@ -189,7 +189,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
     nu += dt;
     const y = scrollY; let i = 0; while (i < secties.length - 1 && y >= secties[i + 1].top - 1) i++;
     const s = secties[i], p = clamp((y - s.top) / Math.max(1, s.h - H), 0, 1), t = i < secties.length - 1 ? clamp((y - (s.top + s.h - H)) / H, 0, 1) : 0;
-    const tz = zacht(t), stuur = t > 0.5 ? secties[i + 1] : s, sp = t > 0.5 ? 0 : p, id = stuur.id;
+    const tz = smoothstep(t, 0, 0.96), stuur = t > 0.5 ? secties[i + 1] : s, sp = t > 0.5 ? 0 : p, id = stuur.id;
     const W = (n: string) => w(n, i, t);
 
     if (id === "smaken") {

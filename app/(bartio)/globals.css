@@ -35,13 +35,13 @@ p { text-wrap: pretty; color: var(--rustig); transition: color .35s; }
 .sleept, .sleept * { user-select: none; cursor: grabbing !important; }
 
 .reis { position: relative; z-index: 1; }
-.start { height: 130lvh; }
+.start { height: 112lvh; }
 .start-tekst { position: absolute; top: 0; left: 0; right: 0; height: 100svh; padding: 0 var(--rand) clamp(28px, 6vh, 64px); display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; pointer-events: none; }
 .start-tekst > * { pointer-events: auto; }
 h1 { font-size: clamp(2.5rem, 1.2rem + 4.5vw, 5.2rem); max-width: 11.5em; }
 .start-rechts { max-width: 21em; flex: none; } .start-rechts p { margin-bottom: 1.2em; }
 
-.scene { height: 330lvh; } .scene.lang { height: 560lvh; }
+.scene { height: 210lvh; } .scene.lang { height: 350lvh; }
 .vast { position: sticky; top: 0; height: 100svh; padding: 0 var(--rand); }
 .stap { position: absolute; left: var(--rand); top: 50%; width: min(39vw, 620px); transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
 .stap.aan { opacity: 1; visibility: visible; transition-delay: .12s; }
@@ -59,12 +59,12 @@ h1 { font-size: clamp(2.5rem, 1.2rem + 4.5vw, 5.2rem); max-width: 11.5em; }
 .diensten p { display: grid; grid-template-rows: 0fr; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .4s, opacity .3s, margin .4s; }
 .diensten li.aan h3 { color: var(--blauw); } .diensten li.aan p { max-height: 5em; opacity: 1; margin: .5em 0 .7em; }
 
-.over { min-height: 150lvh; display: grid; align-items: center; padding: 0 var(--rand); }
+.over { min-height: 115lvh; display: grid; align-items: center; padding: 0 var(--rand); }
 .over > div { max-width: min(1000px, 69vw); margin: 0 auto; }
 .over h2 { font-size: clamp(2.3rem, 1.1rem + 4.3vw, 5rem); }
 .kolommen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 2.2em; }
 
-.contact { height: 135lvh; }
+.contact { height: 112lvh; }
 .contact > div { position: sticky; top: 0; height: 100svh; padding: 0 var(--rand) clamp(28px, 6vh, 60px); display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
 .contact h2 { font-size: clamp(2.5rem, 1.2rem + 4.5vw, 5.2rem); max-width: 7em; }
 .naamveld { width: min(100%, 500px); } .naamveld label { font-weight: 700; display: block; margin-bottom: .6em; }
@@ -103,7 +103,7 @@ h1 { font-size: clamp(2.5rem, 1.2rem + 4.5vw, 5.2rem); max-width: 11.5em; }
 .stil .diensten h3, .stil .diensten li h3 { color: inherit; } .stil .over { padding-inline: var(--rand); }
 
 /* Werk, Diensten, Over mij en de projectpagina's */
-.scene.kort { height: 240lvh; }
+.scene.kort { height: 165lvh; }
 .stap h1 { font-size: clamp(2.6rem, 1.2rem + 4.8vw, 5.6rem); }
 .meer { margin-top: 1.1em; display: flex; flex-wrap: wrap; gap: 4px 26px; } .meer .link { margin: 0; }
 .over > .lees { max-width: 42em; } .over .lees h2 { font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem); margin: 1.5em 0 .5em; } .over .lees h2:first-child { margin-top: 0; } .lees p + p { margin-top: .9em; }

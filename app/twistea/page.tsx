@@ -63,9 +63,9 @@ export default function Twistea() {
           <Beeld naam="boven" alt="De Display van boven gezien, met losse thee in de houders" />
         </div></section>
 
-        <section data-fase="kopje" id="kopje" className="scene kopje"><div className="vast"><Kopje /><Beeld naam="draaien" alt="Een hand draait aan de knop en de thee valt in het bakje" /></div></section>
+        <section data-fase="kopje" data-stops="0,1" id="kopje" className="scene kopje"><div className="vast"><Kopje /><Beeld naam="draaien" alt="Een hand draait aan de knop en de thee valt in het bakje" /></div></section>
 
-        <section data-fase="fotos" className="scene fotos"><div className="vast">
+        <section data-fase="fotos" data-stops="0,.5,1" className="scene fotos"><div className="vast">
           <div className="stap" data-van="0" data-tot="1.01"><h2>Altijd zes smaken bij de hand</h2><p>Op tafel, in de kast of mee naar buiten. Iedereen draait zijn eigen kopje.</p></div>
           <Beeld naam="bank" alt="De Display op een poef in de woonkamer" />
         </div></section>
