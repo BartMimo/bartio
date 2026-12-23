@@ -1,5 +1,9 @@
 export interface Werk {
   slug: string; titel: string; soort: string; kort: string; verhaal: string[]; techniek: string; link?: string; status?: string; beeld: string;
+  /** Naam van het 3D-onderdeel in lib/scene/wereld.ts */
+  fase: string;
+  /** Beeld voor de rustige versie */
+  stil: string;
 }
 
 export const werk: Werk[] = [
@@ -12,7 +16,7 @@ export const werk: Werk[] = [
       "De app en de website zijn er in vijf talen.",
     ],
     techniek: "Swift en SwiftUI voor iPhone en Watch, Kotlin voor Android, React voor de website.",
-    link: "https://www.tricoathletes.com/nl", beeld: "/portfolio/trico.webp",
+    link: "https://www.tricoathletes.com/nl", beeld: "/portfolio/trico.webp", fase: "trico", stil: "trico-home",
   },
   {
     slug: "kortio", titel: "Kortio", soort: "App en website",
@@ -22,7 +26,7 @@ export const werk: Werk[] = [
       "De website heeft voor elk merk een eigen pagina. Daar komt vrijwel al het bezoek uit Google binnen.",
     ],
     techniek: "Swift voor iPhone, Kotlin voor Android en een snelle website.",
-    link: "https://www.kortio.app", beeld: "/portfolio/kortio.png",
+    link: "https://www.kortio.app", beeld: "/portfolio/kortio.png", fase: "kortio", stil: "kortio-merken",
   },
   {
     slug: "social-steps", titel: "Social Steps", soort: "App voor iPhone en Android",
@@ -32,7 +36,7 @@ export const werk: Werk[] = [
       "Zijn de minuten op, dan sluit de app de gekozen apps vanzelf af. Ga je lopen, dan gaan ze weer open.",
     ],
     techniek: "Swift met de schermtijdfuncties van Apple, Kotlin voor Android en een website in zeven talen.",
-    link: "https://www.social-steps.com", beeld: "/portfolio/socialsteps.webp",
+    link: "https://www.social-steps.com", beeld: "/portfolio/socialsteps.webp", fase: "steps", stil: "steps-dashboard",
   },
   {
     slug: "julies-art", titel: "Julies Art", soort: "Webshop",
@@ -40,12 +44,12 @@ export const werk: Werk[] = [
     verhaal: [
       "Klanten vulden op de productpagina zelf de naam in die op het cadeau moest komen. Die naam liep mee tot in de bestelling, zodat er niets overgetypt hoefde te worden.",
     ],
-    techniek: "Next.js met betalingen via Stripe.", status: "Deze webshop is niet meer online.", beeld: "/portfolio/julies-art.png",
+    techniek: "Next.js met betalingen via Stripe.", status: "Deze webshop is niet meer online.", beeld: "/portfolio/julies-art.png", fase: "shop", stil: "site-julies",
   },
   {
     slug: "huisaanhuisdirect", titel: "Huis-aan-huis Direct", soort: "Website",
     kort: "Een website voor een dienst die flyers van lokale bedrijven bezorgt.",
     verhaal: ["De site legt in gewone taal uit wat het kost, waar er bezorgd wordt en hoe je je aanmeldt als adverteerder."],
-    techniek: "Next.js.", status: "Deze website is op dit moment niet online.", beeld: "/portfolio/huisaanhuisdirect.png",
+    techniek: "Next.js.", status: "Deze website is op dit moment niet online.", beeld: "/portfolio/huisaanhuisdirect.png", fase: "huis", stil: "site-huis",
   },
 ];

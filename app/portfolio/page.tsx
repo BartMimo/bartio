@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { Begin, Contact, Reis, Scene, stap } from "@/components/Reis";
 import { werk } from "@/data/portfolio";
 
 export const metadata: Metadata = {
@@ -11,20 +11,23 @@ export const metadata: Metadata = {
 
 export default function Portfolio() {
   return (
-    <div className="blad">
-      <h1>Dit heb ik gemaakt</h1>
-      <p className="inleiding">Drie eigen apps die in de winkels staan, en websites en webshops.</p>
-      <ul className="werk">
-        {werk.map((w, i) => (
-          <li key={w.slug}>
-            <Link href={`/portfolio/${w.slug}`}>
-              <Image src={w.beeld} alt={`Voorpagina van ${w.titel}`} width={2560} height={1600} sizes={i ? "(max-width:760px) 100vw, 50vw" : "100vw"} priority={!i} />
-              <h2>{w.titel}</h2>
-              <p>{w.kort}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <Reis>
+      <Begin woord="Werk" kop="Dit heb ik gemaakt">
+        <p>Drie eigen apps die in de winkels staan, en websites en webshops. Sleep aan de apparaten om ze te draaien.</p>
+      </Begin>
+      {werk.map((w) => (
+        <Scene key={w.slug} fase={w.fase} rechts={w.fase === "trico" || w.fase === "steps" || w.fase === "huis"} beeld={w.stil} alt={`${w.titel} in beeld`} breed={w.stil.startsWith("site")}>
+          <div className="stap" {...stap()}>
+            <h2>{w.titel}</h2>
+            <p>{w.kort}</p>
+            <div className="meer">
+              <Link className="link" href={`/portfolio/${w.slug}`}>Meer over {w.titel}</Link>
+              {w.link && <a className="link" href={w.link}>Naar de website</a>}
+            </div>
+          </div>
+        </Scene>
+      ))}
+      <Contact kop="Staat jouw naam hier straks tussen?" />
+    </Reis>
   );
 }

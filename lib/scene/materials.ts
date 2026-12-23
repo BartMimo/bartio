@@ -7,6 +7,9 @@ const laders = new THREE.TextureLoader();
 const cache = new Map<string, THREE.Texture>();
 export const geladen: Promise<unknown>[] = [];
 
+/** Alle beelden met inhoud, om ze vooraf naar de videokaart te sturen. */
+export const geladenBeelden = () => [...cache.values()].filter((t) => t.image);
+
 export function beeld(naam: string) {
   const al = cache.get(naam);
   if (al) return al;

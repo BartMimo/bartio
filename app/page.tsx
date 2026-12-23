@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Podium from "@/components/Podium";
-import Naamveld from "@/components/Naamveld";
+import { Contact } from "@/components/Reis";
 
 const stap = (van: number, tot: number) => ({ "data-van": van, "data-tot": tot });
 
@@ -130,12 +130,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section data-fase="contact" id="contact" className="contact" aria-labelledby="contact-kop">
-          <div>
-            <h2 id="contact-kop">Wat zetten we ertussen?</h2>
-            <Naamveld />
-          </div>
-        </section>
+        <Contact />
       </div>
     </>
   );

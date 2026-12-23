@@ -8,7 +8,7 @@ export default function Kop() {
         <Link href="/portfolio">Werk</Link>
         <Link href="/diensten">Diensten</Link>
         <Link href="/over">Over mij</Link>
-        <Link href="/#contact" className="knop klein">Contact</Link>
+        <a href="#contact" className="knop klein">Contact</a>
       </nav>
     </header>
   );
