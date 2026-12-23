@@ -1,10 +1,10 @@
 import { MetadataRoute } from "next";
-import { portfolioItems } from "@/data/portfolio";
+import { werk } from "@/data/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.bartio.nl";
 
-  const portfolioRoutes = portfolioItems.map((item) => ({
+  const portfolioRoutes = werk.map((item) => ({
     url: `${baseUrl}/portfolio/${item.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

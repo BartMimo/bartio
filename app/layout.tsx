@@ -1,30 +1,18 @@
-import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import Kop from "@/components/Kop";
+import Voet from "@/components/Voet";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
-  display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
-});
+export const viewport: Viewport = { themeColor: "#1a7cf5" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bartio.nl"),
   title: {
-    default: "Bartio — Digitale producten die werken",
+    default: "Bartio | Website, webshop of app laten bouwen",
     template: "%s | Bartio",
   },
   description:
-    "Bartio ontwerpt en bouwt websites, webshops en mobiele apps voor ondernemers en merken in Nederland die kwaliteit en stijl vooropstellen.",
+    "Bart van Gemert ontwerpt en bouwt websites, webshops en apps voor iPhone, Apple Watch en Android. Je praat altijd met degene die het maakt.",
   keywords: [
     "website laten bouwen",
     "webshop laten bouwen",
@@ -48,28 +36,28 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     url: "https://www.bartio.nl",
     siteName: "Bartio",
-    title: "Bartio — Digitale producten die werken",
+    title: "Bartio | Website, webshop of app laten bouwen",
     description:
-      "Bartio ontwerpt en bouwt websites, webshops en mobiele apps voor ondernemers en merken in Nederland die kwaliteit en stijl vooropstellen.",
+      "Bart van Gemert ontwerpt en bouwt websites, webshops en apps voor iPhone, Apple Watch en Android. Je praat altijd met degene die het maakt.",
     images: [
       {
-        url: "/logobartio2.png",
-        width: 512,
-        height: 512,
-        alt: "Bartio logo",
+        url: "/deelbeeld.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Bartio in blauwe 3D-letters",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bartio — Digitale producten die werken",
+    title: "Bartio | Website, webshop of app laten bouwen",
     description:
-      "Bartio ontwerpt en bouwt websites, webshops en mobiele apps voor ondernemers en merken in Nederland die kwaliteit en stijl vooropstellen.",
-    images: ["/logobartio2.png"],
+      "Bart van Gemert ontwerpt en bouwt websites, webshops en apps voor iPhone, Apple Watch en Android. Je praat altijd met degene die het maakt.",
+    images: ["/deelbeeld.jpg"],
   },
   icons: {
-    icon: "/logobartio2.png",
-    apple: "/logobartio2.png",
+    icon: "/icoon.png",
+    apple: "/icoon.png",
   },
   robots: {
     index: true,
@@ -88,7 +76,7 @@ const jsonLd = {
   url: "https://www.bartio.nl",
   logo: "https://www.bartio.nl/logobartio2.png",
   description:
-    "Bartio ontwerpt en bouwt websites, webshops en mobiele apps voor ondernemers en merken in Nederland.",
+    "Bart van Gemert ontwerpt en bouwt websites, webshops en apps voor iPhone, Apple Watch en Android. Je praat altijd met degene die het maakt.",
   email: "info@bartio.nl",
   address: {
     "@type": "PostalAddress",
@@ -115,17 +103,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="nl" className={`${inter.variable} ${plusJakarta.variable}`}>
+    <html lang="nl" className="stil" suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <link rel="preload" href="/fonts/commissioner.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <script dangerouslySetInnerHTML={{ __html: `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!/[?&]stil/.test(location.search)&&document.createElement("canvas").getContext("webgl2"))document.documentElement.classList.remove("stil")}catch(e){}` }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+      <body>
+        <Kop />
+        <main>{children}</main>
+        <Voet />
       </body>
     </html>
   );
