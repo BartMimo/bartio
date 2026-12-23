@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./twistea.css";
 import Doek from "@/components/twistea/Doek";
-import { Kopje, Samenstellen } from "@/components/twistea/Proef";
+import { Kiezer, Kopje, Samenstellen } from "@/components/twistea/Proef";
 import { heleNaam, smaken } from "@/lib/twistea/smaken";
 
 const omschrijving = "Draai de Display, vul een smaak bij en zet je eigen kopje thee. Een ontwerpvoorstel van Bartio voor TwisTea.";
@@ -47,13 +47,14 @@ export default function Twistea() {
 
         <section data-fase="smaken" id="smaken" className="scene smaken rechts"><div className="vast">
           {smaken.map((s, i) => (
-            <article key={s.id} className="stap" data-van={i === 0 ? 0 : (i - 0.13) / 6} data-tot={i === 5 ? 1.01 : (i + 0.72) / 6}>
+            <article key={s.id} className="stap" data-van="0" data-tot="1.01" data-smaak={i}>
               <h2>{heleNaam(s)}</h2>
               <p>{s.zin}</p>
               <dl><div><dt>Trekken</dt><dd>{s.minuten} minuten</dd></div><div><dt>Water</dt><dd>{s.graden} °C</dd></div><div><dt>Herkomst</dt><dd>{s.herkomst}</dd></div><div><dt>Cafeïne</dt><dd>{{ "veel cafeïne": "veel", "gemiddeld cafeïne": "gemiddeld", "zonder cafeïne": "geen" }[s.cafeine]}</dd></div></dl>
               <a className="link" href={s.url}>{s.knop}</a>
             </article>
           ))}
+          <Kiezer />
           <Beeld naam="kokers" alt="De zes kokers van het startpakket" />
         </div></section>
 

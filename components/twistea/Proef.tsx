@@ -10,6 +10,19 @@ function Teller({ minuten }: { minuten: number }) {
   return <span className="teller">{Math.floor(s / 60)}:{String(s % 60).padStart(2, "0")}</span>;
 }
 
+/** Zes smaken op één scherm: tik een kleur aan of veeg de Display rond. */
+export function Kiezer() {
+  const { wereld, toon } = useThee();
+  return (
+    <div className="stap kiezer" data-van="0" data-tot="1.01">
+      <div className="stalen" role="group" aria-label="Kies een smaak">
+        {smaken.map((x, i) => <button key={x.id} aria-pressed={i === toon} aria-label={heleNaam(x)} title={heleNaam(x)} style={{ background: x.koker }} onClick={() => wereld.current?.toon(i)}><i style={{ background: x.kamer }} /></button>)}
+      </div>
+      <p>Tik een smaak aan of draai de Display rond.</p>
+    </div>
+  );
+}
+
 export function Kopje() {
   const { wereld, kopje, smaak } = useThee(), s = smaken[smaak], w = () => wereld.current;
   const tekst: Record<typeof kopje, [string, React.ReactNode]> = {

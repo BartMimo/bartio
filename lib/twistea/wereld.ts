@@ -8,9 +8,9 @@ import {
 } from "./model";
 
 export type Kopje = "klaar" | "draait" | "dosis" | "schenkt" | "trekt" | "drink";
-export type Melding = { laden?: number; kopje?: Kopje; smaak?: number; keus?: (number | null)[] };
+export type Melding = { laden?: number; kopje?: Kopje; smaak?: number; toon?: number; keus?: (number | null)[] };
 export type Wereld = {
-  kies(i: number): void; draai(): void; water(): void; opnieuw(): void;
+  kies(i: number): void; toon(i: number): void; draai(): void; water(): void; opnieuw(): void;
   leg(i: number): void; haal(plek: number): void; leeg(): void; verras(): void; stop(): void;
 };
 
@@ -118,9 +118,9 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
   meld({ laden: 0.8 });
 
   /* ---------- pagina meten ---------- */
-  type Sectie = { el: HTMLElement; id: string; top: number; h: number; stappen: { el: HTMLElement; van: number; tot: number }[] };
+  type Sectie = { el: HTMLElement; id: string; top: number; h: number; stappen: { el: HTMLElement; van: number; tot: number; smaak: number }[] };
   const secties: Sectie[] = [...document.querySelectorAll<HTMLElement>("[data-fase]")].map((el) => ({
-    el, id: el.dataset.fase!, top: 0, h: 0, stappen: [...el.querySelectorAll<HTMLElement>("[data-van]")].map((e) => ({ el: e, van: +e.dataset.van!, tot: +e.dataset.tot! })),
+    el, id: el.dataset.fase!, top: 0, h: 0, stappen: [...el.querySelectorAll<HTMLElement>("[data-van]")].map((e) => ({ el: e, van: +e.dataset.van!, tot: +e.dataset.tot!, smaak: +(e.dataset.smaak ?? -1) })),
   }));
   let B = 1, H = 1, smal = false, dpr = Math.min(devicePixelRatio, 1.75);
   function meet() {
@@ -135,6 +135,10 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
   let keus: (number | null)[] = Array(6).fill(null), plek = 0, laatste = -1;
   const val = armen.map(() => ({ h: 9, v: 0, peil: 1 }));
   let nu = 0, rot = -0.35, vrij = rot, snel = 0, wasVrij = true, ringS = 0, gz = 0, vorigeBesturing = "";
+  // Smakenkiezer: loopt door als een draaischijf, dus 6 is weer dezelfde smaak als 0
+  let smaakF = 0, smaakDoel = 0, aangeraakt = false, wacht = 0, gemeld = 0;
+  const rond = (x: number) => ((Math.round(x) % 6) + 6) % 6;
+  const toon = (k: number) => { aangeraakt = true; smaakDoel = k + 6 * Math.round((smaakF - k) / 6); };
   let cam: Pose | null = null, knopDraai = 0;
   const muis = { x: 0, y: 0, gx: 0, gy: 0 };
 
@@ -149,22 +153,22 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
   kies(0);
 
   /* ---------- slepen ---------- */
-  let sleep: { x: number; id: number; ver: number } | null = null; const straalkast = new THREE.Raycaster(), punt = new THREE.Vector2();
+  let sleep: { x: number; id: number; ver: number; van: number; dx: number } | null = null; const straalkast = new THREE.Raycaster(), punt = new THREE.Vector2();
   const opKnop = (x: number, y: number) => { if (vorigeBesturing !== "kopje") return false; punt.set((x / B) * 2 - 1, 1 - (y / H) * 2); straalkast.setFromCamera(punt, camera); return straalkast.intersectObject(armen[gekozen].knop, true).length > 0; };
-  const neer = (e: PointerEvent) => { if ((e.target as HTMLElement).closest("a,button")) return; sleep = { x: e.clientX, id: e.pointerId, ver: 0 }; };
+  const neer = (e: PointerEvent) => { if ((e.target as HTMLElement).closest("a,button")) return; sleep = { x: e.clientX, id: e.pointerId, ver: 0, van: smaakDoel, dx: 0 }; };
   const beweeg = (e: PointerEvent) => {
     muis.gx = e.clientX / B - 0.5; muis.gy = e.clientY / H - 0.5;
-    if (sleep && e.pointerId === sleep.id) { const dx = e.clientX - sleep.x; sleep.x = e.clientX; sleep.ver += Math.abs(dx); if (wasVrij) { vrij += dx * 0.0075; snel = lerp(snel, dx * 0.0075 * 60, 0.4); if (sleep.ver > 6) document.documentElement.classList.add("sleept"); } }
+    if (sleep && e.pointerId === sleep.id) { const dx = e.clientX - sleep.x; sleep.x = e.clientX; sleep.ver += Math.abs(dx); sleep.dx += dx; if (vorigeBesturing === "smaken" && sleep.ver > 6) { aangeraakt = true; smaakDoel = sleep.van - sleep.dx / (smal ? 170 : 240); document.documentElement.classList.add("sleept"); } if (wasVrij) { vrij += dx * 0.0075; snel = lerp(snel, dx * 0.0075 * 60, 0.4); if (sleep.ver > 6) document.documentElement.classList.add("sleept"); } }
     else if (e.pointerType === "mouse") canvas.parentElement!.classList.toggle("opknop", opKnop(e.clientX, e.clientY));
   };
-  const los = (e: PointerEvent) => { if (sleep && sleep.ver < 6 && e.type === "pointerup" && opKnop(e.clientX, e.clientY)) doeDraai(); sleep = null; document.documentElement.classList.remove("sleept"); };
+  const los = (e: PointerEvent) => { if (sleep && sleep.ver < 6 && e.type === "pointerup" && opKnop(e.clientX, e.clientY)) doeDraai(); if (sleep && smaakDoel % 1) { const d = smaakDoel - sleep.van; smaakDoel = sleep.van + (Math.abs(d) > 0.12 ? Math.sign(d) * Math.max(1, Math.round(Math.abs(d))) : 0); } sleep = null; document.documentElement.classList.remove("sleept"); };
   addEventListener("pointerdown", neer); addEventListener("pointermove", beweeg); addEventListener("pointerup", los); addEventListener("pointercancel", los);
 
   /* ---------- camerastanden ---------- */
   function stand(id: string, p: number): Pose {
     switch (id) {
-      case "smaken": { const x = clamp(p, 0, 0.9999) * 6, f = x % 1, bocht = x < 5 ? Math.sin(zacht((f - 0.68) / 0.32) * Math.PI) : 0;
-        return smal ? pose(14 + bocht * 2, 0, 1.6, 0, 4.3, 0.6, 0, 0.2) : pose(10.4 + bocht * 2.2, 0.1, 1.5, 0, 4.6, 0.7, -0.22, 0); }
+      case "smaken": { const bocht = Math.abs(smaakF - Math.round(smaakF)) * 2;
+        return smal ? pose(15 + bocht * 2, 0, 1.6, 0, 4.3, 0.6, 0, 0.235) : pose(10.4 + bocht * 2.2, 0.1, 1.5, 0, 4.6, 0.7, -0.22, 0); }
       case "vullen": return smal ? pose(20, 0.05, 1.8, 0, 4.9, 0.6, 0, 0.17) : pose(lerp(13.4, 11.6, zacht((p - 0.82) / 0.18)), lerp(-0.12, 0.14, p), 1.6, 0, 5, 0.6, 0.17, 0);
       case "kopje": {
         const a = smal ? pose(16.5, 0.2, 2.1, 0.3, 2.1, 1, 0, 0.16) : pose(11.6, 0.3, 2.0, 0.35, 2.2, 1.1, 0.17, 0);
@@ -188,10 +192,15 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
     const tz = zacht(t), stuur = t > 0.5 ? secties[i + 1] : s, sp = t > 0.5 ? 0 : p, id = stuur.id;
     const W = (n: string) => w(n, i, t);
 
-    for (const z of secties) for (const k of z.stappen) k.el.classList.toggle("aan", z === stuur && (t < 0.3 || t > 0.72) && sp >= k.van && (sp < k.tot || k.tot >= 1));
+    if (id === "smaken") {
+      // Zolang niemand iets aanraakt draait hij één rondje langs alle smaken
+      if (!aangeraakt && t < 0.05 && smaakDoel < 6) { wacht += dt; if (wacht > 3.4) { wacht = 0; smaakDoel++; } }
+    }
+    smaakF = lerp(smaakF, smaakDoel, 1 - Math.exp(-dt * (sleep ? 14 : 5.5))); if (Math.abs(smaakF - smaakDoel) < 0.001) smaakF = smaakDoel;
+    const toonNu = rond(smaakF); if (rond(smaakDoel) !== gemeld) { gemeld = rond(smaakDoel); meld({ toon: gemeld }); }
+    for (const z of secties) for (const k of z.stappen) if (k.smaak >= 0) k.el.classList.toggle("aan", z === stuur && (t < 0.3 || t > 0.72) && k.smaak === toonNu && Math.abs(smaakF - Math.round(smaakF)) < 0.3); else k.el.classList.toggle("aan", z === stuur && (t < 0.3 || t > 0.72) && sp >= k.van && (sp < k.tot || k.tot >= 1));
 
     /* draaien */
-    const smaakF = (() => { const x = clamp(id === "smaken" ? sp : 0, 0, 0.9999) * 6, n = Math.floor(x); return n + (n < 5 ? zacht((x - n - 0.68) / 0.32) : 0); })();
     const isVrij = id === "start" || id === "slot";
     if (isVrij) {
       if (!wasVrij) { vrij = rot; snel = 0; }
@@ -204,7 +213,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
     wasVrij = isVrij; draaier.rotation.y = rot;
 
     /* kamer */
-    const wens = id === "start" ? smaken[0].kamer : id === "smaken" ? smaken[Math.round(smaakF)].kamer : id === "vullen" ? smaken[5].kamer : id === "kopje" ? smaken[gekozen].kamer
+    const wens = id === "start" ? smaken[0].kamer : id === "smaken" ? smaken[toonNu].kamer : id === "vullen" ? smaken[5].kamer : id === "kopje" ? smaken[gekozen].kamer
       : id === "stel" ? (laatste < 0 ? ZAND : smaken[laatste].kamer) : id === "slot" ? smaken[1].kamer : ZAND;
     if (wens !== kamerNu) { kamerU.a.value.copy(kamerU.t.value > 0.5 ? kamerU.b.value : kamerU.a.value); kamerU.b.value.copy(rauw(wens)); kamerU.t.value = 0; kamerNu = wens; document.documentElement.style.setProperty("--kamer", wens); }
     kamerU.t.value = Math.min(1, kamerU.t.value + dt / 0.95 * (0.35 + kamerU.t.value * 1.5));
@@ -247,8 +256,8 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
     /* zwevende thee rond de gekozen koker */
     const ws = W("smaken"); zweef.visible = ws > 0.02;
     if (zweef.visible) {
-      const n = Math.round(smaakF); if (n !== zweefSmaak) { zweefSmaak = n; meng(zweef, smaken[n], zweefM, 2.1); }
-      const rust = Math.abs(smaakF - n) * 2, groot = zacht((1 - rust) * 1.2) * zacht(ws);
+      const n = toonNu; if (n !== zweefSmaak) { zweefSmaak = n; meng(zweef, smaken[n], zweefM, 2.1); }
+      const rust = Math.abs(smaakF - Math.round(smaakF)) * 2, groot = zacht((1 - rust) * 1.2) * zacht(ws);
       for (let k = 0; k < zweef.count; k++) {
         const a = rr(k, 1) * TAU + nu * (0.16 + rr(k, 2) * 0.16) + rust * 2.4, straalR = 1.2 + rr(k, 3) * 0.75 + rust * 1.1;
         P.set(Math.sin(a) * straalR - (smal ? 0 : 0.35), 4.5 + (rr(k, 4) - 0.5) * 4.4 + Math.sin(nu * 0.6 + k) * 0.12, R + Math.cos(a) * straalR);
@@ -349,7 +358,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
   raf = requestAnimationFrame(lus); meld({ laden: 1, smaak: 0 });
 
   return {
-    kies, draai: doeDraai, water: doeWater, opnieuw: () => kies(gekozen), leg,
+    kies, toon, draai: doeDraai, water: doeWater, opnieuw: () => kies(gekozen), leg,
     haal(k) { keus[k] = null; plek = k; meldKeus(); },
     leeg() { keus = Array(6).fill(null); plek = 0; laatste = -1; meldKeus(); },
     verras() { keus = Array(6).fill(null); const r = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5); meldKeus(); r.forEach((x, k) => setTimeout(() => leg(x), 250 + k * 420)); },
