@@ -12,10 +12,9 @@ export const series: Serie[] = [
   { id: "negentiende", naam: "Negentiende", zin: "De enige hole die iedereen haalt.", verhaal: "Goudgeel met bubbels en een kraag van schuim. Op tijd meenemen, want hierna begint het clubhuis.", patroon: "bier", a: "#f2a20c", b: "#fff9ec", kamer: "#c3adff" },
 ];
 
-export const PRIJS = 995, MIXPRIJS = 1295;
+export const PRIJS = 995;
 export const euro = (c: number) => `€ ${(c / 100).toFixed(2).replace(".", ",")}`;
 export const vindSerie = (id: string) => series.find((s) => s.id === id);
 
-/** Wat er in het mandje ligt. Een eigen mix onthoudt de gekozen series en de naam op het doosje. */
-export type Regel = { sleutel: string; id: string; aantal: number; keus?: number[]; naam?: string };
-export const regelPrijs = (r: Regel) => (r.id === "mix" ? MIXPRIJS : PRIJS);
+/** Wat er in het mandje ligt. */
+export type Regel = { id: string; aantal: number };

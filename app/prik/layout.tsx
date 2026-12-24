@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./prik.css";
 import { Kop, MandjeRond, Merk } from "@/components/prik/Mandje";
 
-const omschrijving = "Houten golftees met een grote mond. Sla een bal, stel je eigen doosje samen en kijk rond. Een conceptwinkel van Bartio.";
+const omschrijving = "Houten golftees met een grote mond. Sla een bal, kies je serie en kijk rond. Een conceptwinkel van Bartio.";
 export const viewport: Viewport = { themeColor: "#ffb3c7" };
 export const metadata: Metadata = {
   title: { default: "prik | Golftees met een grote mond", template: "%s | prik" }, description: omschrijving, robots: { index: false, follow: false },

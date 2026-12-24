@@ -24,7 +24,6 @@ export async function maakFotos(bewaar: (naam: string, beeld: Blob) => Promise<u
     await schiet(`${z.id}-gras`, 1200, 1200, z.kamer, (s) => { const g = maakGras(5.6, 4.4, 1.7, false, 1.2, 0.34), t = maakTee(z), b = maakBal(); t.position.y = -0.75; t.rotation.y = 0.5; b.position.y = TEE - 0.75 + BAL - 0.12; s.add(g, t, b); vloer(s, -1.82); }, [4, 4.4, 15.5], [0, 0.95, 0]);
     await schiet(`${z.id}-los`, 200, 400, null, (s) => { const t = maakTee(z); t.rotation.set(0.12, 0.4, -0.14); t.position.set(-0.2, -1.5, 0); s.add(t); }, [0, 0.6, 9], [0, 0, 0], 20);
   }
-  await schiet("mix", 1200, 1200, "#ffe3b8", (s) => { vloer(s); const d = maakDoos(null); d.teken([3, 1, 0, 4], "Joost"); vulLade(d, (k) => [3, 1, 0, 4][Math.floor(k / 3)], 2.6); d.groep.rotation.y = 0.32; d.groep.position.set(-1.3, 0, -0.5); s.add(d.groep); ligt(s, 3, -1.7, 2.75, 0.25); ligt(s, 1, 1.5, 3.1, -0.5); }, [1.2, 16.6, 16], [0, 0.1, 0.6]);
   const woord = (s: THREE.Scene) => {
     const EM = 4.1, gl = font.data.glyphs as unknown as Record<string, { ha: number }>, eh = (c: string) => (gl[c].ha / font.data.resolution) * EM; s.add(maakGras(12.6, 3.4, 1.9, false, 0.7, 0.34)); vloer(s, -2.02); let x = -(eh("p") + eh("r") + 1.62 + eh("k")) / 2; const m = letterMat(series[0].a);
     for (const c of "prik") { if (c === "i") { const t = maakTee(series[0]), b = maakBal(); t.scale.set(1.75, 1.22, 1.75); t.position.set(x + 0.76, 2.42 - 3.66, 1.7); t.rotation.y = 0.6; b.scale.setScalar(0.88); b.position.set(x + 0.76, 2.42 + BAL * 0.88 - 0.16, 1.7); s.add(t, b); x += 1.62; continue; }

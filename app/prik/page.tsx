@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Doek from "@/components/prik/Doek";
-import { EigenDoos, Series, Slaan } from "@/components/prik/Spel";
+import { Series, Slaan } from "@/components/prik/Spel";
 import { series } from "@/lib/prik/series";
 
 // eslint-disable-next-line @next/next/no-img-element
@@ -24,8 +24,6 @@ export default function Prik() {
           <div className="stap" data-van="0.33" data-tot="0.66"><h2>Balletje erop.</h2><p>Blijft hij liggen? Mooi. Vanaf hier kan het alleen maar misgaan.</p></div>
           <Slaan />
         </div></section>
-
-        <section data-fase="doos" id="doos" className="scene doos"><div className="vast"><EigenDoos /><div className="stap stiltekst"><h2>Maak je eigen doosje.</h2><p>Meng vier series en zet je naam erop. Dit onderdeel werkt alleen in de versie met beweging.</p></div><Beeld naam="mix" alt="Schuifdoosje met een eigen mix van tees" /></div></section>
 
         <section data-fase="slot" className="scene slot"><div className="vast">
           <div className="onder"><h2>Zes doosjes. Nul excuses.</h2><div><p>Aan je swing kunnen we niets doen. Aan je tees wel.</p><Link className="knop" href="/prik/winkel">Naar de winkel</Link></div></div>

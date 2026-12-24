@@ -2,12 +2,12 @@ import * as THREE from "three";
 import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 import { series } from "./series";
 import { laadLetters } from "./print";
-import { BAL, LADE_SCHAAL, TEE, ladePlek, letterMat, maakBal, maakDoos, maakDriver, maakGras, maakSpat, maakTee, maakVlag, studio, wind, type Doos } from "./model";
+import { BAL, TEE, letterMat, maakBal, maakDoos, maakDriver, maakGras, maakSpat, maakTee, maakVlag, studio, wind, type Doos } from "./model";
 
 export type Slag = "prikt" | "ligt" | "klaar" | "laadt" | "vliegt" | "uit";
 export type Uitslag = { meters: number; soort: "rol" | "water" | "kort" | "green" | "albatros" | "ver" };
-export type Melding = { laden?: number; toon?: number; slag?: Slag; uitslag?: Uitslag; keus?: number[]; dicht?: boolean };
-export type Wereld = { toon(i: number): void; laad(): void; los(): void; opnieuw(): void; leg(i: number): void; haal(i: number): void; leeg(): void; verras(): void; naam(n: string): void; stop(): void };
+export type Melding = { laden?: number; toon?: number; slag?: Slag; uitslag?: Uitslag };
+export type Wereld = { toon(i: number): void; laad(): void; los(): void; opnieuw(): void; stop(): void };
 
 const { clamp, smoothstep, lerp } = THREE.MathUtils;
 const zacht = (x: number) => { x = clamp(x, 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -17,8 +17,8 @@ const pose = (r: number, hoek: number, hoog: number, x: number, y: number, z: nu
 const meng = (a: Pose, b: Pose, t: number) => { const o = {} as Pose; for (const k in a) o[k as keyof Pose] = lerp(a[k as keyof Pose], b[k as keyof Pose], t); return o; };
 
 /** De plekken staan onder elkaar; de camera zakt mee met het scrollen. */
-const PLEK: Record<string, number> = { start: 0, series: -26, slag: -52, doos: -82, slot: -108 };
-const HOLE = 240, KAMER_SLAG = "#9adcff", KAMER_DOOS = "#ffd60a", KAMER_SLOT = "#ff9a4d";
+const PLEK: Record<string, number> = { start: 0, series: -26, slag: -52, slot: -82 };
+const HOLE = 240, KAMER_SLAG = "#9adcff", KAMER_SLOT = "#ff9a4d";
 
 export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) => void): Promise<Wereld> {
   meld({ laden: 0.1 });
@@ -95,17 +95,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
   }
   const opnieuw = () => { if (slag !== "uit") return; terug = 1; prikT = 0; balT = -1; geprikt = false; kracht = 0; zetSlag("prikt"); };
 
-  /* ---------- 4. je eigen doosje ---------- */
-  const ds = toneel.doos, eigen = maakDoos(null), eigenDraai = new THREE.Group(); eigenDraai.add(eigen.groep); ds.add(eigenDraai); vloer(ds, 0);
-  let keus: number[] = [], naam = "", open = 1, dicht = false; const vak: ({ t: THREE.Mesh; y: number; v: number; w: number; serie: number } | null)[] = Array(12).fill(null), los3 = ladePlek(0, 0).clone();
-  const werkBij = () => { eigen.teken([...keus], naam); meld({ keus: [...keus] }); };
-  const zetTee = (k: number, s: number, w: number) => { const oud = vak[k]; if (oud) eigen.lade.remove(oud.t); const t = maakTee(series[s]); t.scale.setScalar(LADE_SCHAAL); eigen.lade.add(t); vak[k] = { t, y: 5.5, v: 0, w, serie: s }; t.visible = false; };
-  const leg = (s: number) => { if (keus.length >= 4) return; const n = keus.length; keus.push(s); for (let k = 0; k < 3; k++) zetTee(n * 3 + k, s, k * 0.09); werkBij(); };
-  const haalWeg = () => { for (let k = 0; k < 12; k++) { if (vak[k]) eigen.lade.remove(vak[k]!.t); vak[k] = null; } };
-  const haal = (i: number) => { keus.splice(i, 1); haalWeg(); keus.forEach((s, n) => { for (let k = 0; k < 3; k++) { zetTee(n * 3 + k, s, 0); vak[n * 3 + k]!.y = 0; } }); werkBij(); };
-  const leeg = () => { keus = []; haalWeg(); werkBij(); };
-
-  /* ---------- 5. de stapel ---------- */
+  /* ---------- 4. de stapel ---------- */
   meld({ laden: 0.7 }); await new Promise((r) => setTimeout(r));
   const so = toneel.slot, stapel: { d: Doos; y: number; v: number; doel: number; x: number }[] = []; vloer(so, 0);
   [[0, -2.95, 0, 0.12], [5, 2.95, 0, -0.1], [4, -2.6, 1, -0.16], [1, 2.75, 1, 0.14], [3, -0.1, 2, 0.05], [2, 0.15, 3, -0.2]].forEach(([s, x, laag, dr]) => { const d = maakDoos(series[s]); d.groep.position.set(x, 0, laag % 2 ? 0.1 : -0.1); d.groep.rotation.y = dr; so.add(d.groep); stapel.push({ d, y: 12, v: 0, doel: laag * 0.88, x }); });
@@ -148,7 +138,6 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
     switch (id) {
       case "series": { const x = serieF * AFST; return smal ? pose(23, 0, 1.6, x, y + 1.9, 0, 0, 0.17) : pose(14.5, 0, 1.1, x, y + 2.75, 0, -0.22, 0); }
       case "slag": { const a = smal ? pose(27, 0.1, 5, 0, y + 1.6, -1, 0, 0.12) : pose(17, 0.1, 3.6, 0, y + 2.3, -1, 0.19, 0), b = smal ? pose(38, 0.1, 9, VLAG.x - 3, y + 3.2, VLAG.z + 8, 0, 0.14) : pose(27, 0.12, 6, VLAG.x - 2.5, y + 3.6, VLAG.z + 5, 0.17, 0); return meng(a, b, ver); }
-      case "doos": { const o = zacht(open); return smal ? pose(lerp(24, 27, o), 0, lerp(16, 24, o), 0, y, 0, 0, 0.225) : pose(lerp(11.5, 19, o), lerp(0.16, 0, o), lerp(10, 16.5, o), 0, y + 0.3, 0, -0.235, 0); }
       case "slot": return smal ? pose(45, 0.12, 9, 0, y + 1.9, 0, 0, 0.15) : pose(18.5, 0.12, 3.6, 0, y + 1.95, 0, 0, 0.1);
       default: return smal ? pose(46, 0.1, 2.4, 0, y + 0.8, 0, 0, 0.13) : pose(19.5, 0, 1.5, 0, y + 1.05, 0, 0, 0.1);
     }
@@ -163,11 +152,11 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
     if (id !== nuId) { nuId = id; html.dataset.toneel = id; html.classList.remove("wijst"); }
     bezoek[id] = (bezoek[id] ?? 0) + dt;
 
-    const wens = id === "start" ? series[0].kamer : id === "series" ? series[serie].kamer : id === "slag" ? KAMER_SLAG : id === "doos" ? (keus.length ? series[keus[keus.length - 1]].kamer : KAMER_DOOS) : KAMER_SLOT;
+    const wens = id === "start" ? series[0].kamer : id === "series" ? series[serie].kamer : id === "slag" ? KAMER_SLAG : KAMER_SLOT;
     if (wens !== kamerNu) { if (kamerU.t.value > 0.45) kamerU.a.value.copy(kamerU.b.value); kamerU.b.value.copy(rauw(wens)); kamerU.t.value = 0; kamerNu = wens; html.style.setProperty("--kamer", wens); }
     kamerU.t.value = Math.min(1, kamerU.t.value + dt * (0.7 + kamerU.t.value * 1.4));
 
-    start(dt); rijTees(dt, id === "series" && t < 0.3); slaan(dt, id === "slag", sp); doosje(dt); stapelen(dt);
+    start(dt); rijTees(dt, id === "series" && t < 0.3); slaan(dt, id === "slag", sp); stapelen(dt);
     for (const z of zweef) { z.o.position.set(z.x, z.y + Math.sin(nu * 0.7 + z.s) * 0.3, z.z); z.o.rotation.set(nu * 0.5 + z.s, z.s, nu * 0.35 + z.s * 2); z.o.visible = Math.abs(z.y - (cam?.y ?? 0)) < 14; }
     spat.stap(dt);
 
@@ -218,7 +207,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
       // Doet de bezoeker niets, dan slaat hij één keer zelf
       if (slag === "klaar" && hier && !autoSlag) { stil3 += dt; if (stil3 > 7) { autoSlag = true; laad(); } } else if (slag === "laadt" && !autoSlag) autoSlag = true;
       if (slag === "laadt") { laadT += dt; const r = (laadT / 1.35) % 2; kracht = r < 1 ? r : 2 - r; if (stil3 > 7 && laadT > 1.13 + autoMis) { stil3 = 0; losLaten(); } }
-      club = naar(club, slag === "laadt" ? 0.1 + kracht * 0.62 : mag ? 0.02 : 1.9, dt, slag === "laadt" ? 14 : 4); driver.visible = club < 1.8; driver.rotation.x = -club;
+      club = naar(club, slag === "laadt" ? 0.03 + kracht * 0.17 : mag ? 0.02 : 1.9, dt, slag === "laadt" ? 14 : 4); driver.visible = club < 1.8; driver.rotation.x = -club;
       ver = naar(ver, 0, dt, 3.5);
     } else {
       vluchtT += dt; const a = vluchtT, raakT = 0.17;
@@ -240,15 +229,6 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
   }
   const autoMis = Math.random() < 0.5 ? -0.06 : 0.02;
 
-  function doosje(dt: number) {
-    const vol = keus.length === 4, stilT = vak.every((v) => v && v.y === 0), wil = vol && stilT ? 0 : 1; open = clamp(open + Math.sign(wil - open) * dt * 1.15, 0, 1); if (Math.abs(wil - open) < dt) open = wil;
-    const o = zacht(open), uit = o * 5.15; eigen.lade.position.x = uit; eigen.groep.position.x = -uit / 2; eigen.groep.position.y = 0; eigenDraai.rotation.y = smal ? -o * Math.PI / 2 : (1 - o) * 0.1;
-    if (smal) eigenDraai.scale.setScalar(lerp(1.05, 0.98, o));
-    if ((open === 0) !== dicht) { dicht = open === 0; meld({ dicht }); }
-    vak.forEach((v, k) => { if (!v) return; if (v.w > 0) { v.w -= dt; return; } v.t.visible = true; if (v.y > 0 || v.v) { v.v -= 48 * dt; v.y += v.v * dt; if (v.y <= 0) { v.y = 0; v.v = v.v < -5 ? -v.v * 0.22 : 0; if (v.v) v.y = 0.001; } }
-      ladePlek(k, eigen.bodem, los3); const kant = k % 2 ? -1 : 1; v.t.position.set(los3.x, los3.y + v.y, los3.z); v.t.rotation.set((kant * Math.PI) / 2, 0, 0); });
-  }
-
   function stapelen(dt: number) {
     if (!bezoek.slot) { stapel.forEach((x) => (x.d.groep.visible = false)); topBal.visible = false; return; }
     stapel.forEach((x, k) => { if (bezoek.slot < 0.05 + k * 0.13) return; x.d.groep.visible = true; x.v -= 40 * dt; x.y += x.v * dt; if (x.y < x.doel) { x.y = x.doel; x.v = x.v < -3 ? -x.v * 0.16 : 0; } x.d.groep.position.y = x.y; });
@@ -266,9 +246,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
   raf = requestAnimationFrame(lus); meld({ laden: 1 });
 
   return {
-    toon(i) { aangeraakt = true; kiesSerie(i); }, laad, los: losLaten, opnieuw, leg, haal, leeg,
-    verras() { leeg(); [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, 4).forEach((x, k) => setTimeout(() => !weg && leg(x), 200 + k * 380)); },
-    naam(n) { naam = n; eigen.teken([...keus], n); },
+    toon(i) { aangeraakt = true; kiesSerie(i); }, laad, los: losLaten, opnieuw,
     stop() { weg = true; cancelAnimationFrame(raf); oog.disconnect(); delete html.dataset.toneel; html.classList.remove("wijst", "sleept"); removeEventListener("pointerdown", neer); removeEventListener("pointermove", beweeg); removeEventListener("pointerup", op); removeEventListener("pointercancel", op); renderer.dispose(); renderer.forceContextLoss(); },
   };
 }

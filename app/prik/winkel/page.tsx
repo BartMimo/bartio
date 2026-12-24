@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InMandje } from "@/components/prik/Mandje";
-import { MIXPRIJS, PRIJS, euro, series } from "@/lib/prik/series";
+import { PRIJS, euro, series } from "@/lib/prik/series";
 
 export const metadata: Metadata = { title: "Winkel" };
 
@@ -19,11 +19,6 @@ export default function Winkel() {
             <div><span className="prijs">{euro(PRIJS)}</span><InMandje id={s.id} klein /></div>
           </li>
         ))}
-        <li className="breed" style={{ background: "#ffe3b8" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <a href="/prik#doos"><img src="/prik/mix.webp" alt="Schuifdoosje met een eigen mix van tees" width={1000} height={1000} /></a>
-          <div><h2>Kun je niet kiezen?</h2><p>Meng vier series in één doosje en zet je naam erop. {euro(MIXPRIJS)}.</p><a className="knop" href="/prik#doos">Maak je eigen doosje</a></div>
-        </li>
       </ul>
     </main>
   );

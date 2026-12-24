@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { euro, regelPrijs, series, vindSerie, type Regel } from "@/lib/prik/series";
+import { PRIJS, euro, vindSerie, type Regel } from "@/lib/prik/series";
 
-type Stand = { regels: Regel[]; aantal: number; totaal: number; erbij(r: Omit<Regel, "sleutel">): void; zet(sleutel: string, aantal: number): void; toon(): void };
+type Stand = { regels: Regel[]; aantal: number; totaal: number; erbij(r: Regel): void; zet(id: string, aantal: number): void; toon(): void };
 const Ctx = createContext<Stand | null>(null);
 export const useMandje = () => useContext(Ctx)!;
 const KAST = "prik-mandje";
@@ -11,14 +11,13 @@ const KAST = "prik-mandje";
 /** Het mandje blijft op dit toestel bewaard en gaat open zodra er iets in komt. */
 export function MandjeRond({ children }: { children: React.ReactNode }) {
   const [regels, zetRegels] = useState<Regel[]>([]), klaar = useRef(false), venster = useRef<HTMLDialogElement>(null);
-  useEffect(() => { try { const r = JSON.parse(localStorage.getItem(KAST) ?? "[]"); if (Array.isArray(r)) zetRegels(r.filter((x) => x && (x.id === "mix" || vindSerie(x.id)) && x.aantal > 0)); } catch {} klaar.current = true; }, []);
+  useEffect(() => { try { const r = JSON.parse(localStorage.getItem(KAST) ?? "[]"); if (Array.isArray(r)) zetRegels(r.filter((x) => x && vindSerie(x.id) && x.aantal > 0)); } catch {} klaar.current = true; }, []);
   useEffect(() => { if (klaar.current) try { localStorage.setItem(KAST, JSON.stringify(regels)); } catch {} }, [regels]);
-  const aantal = regels.reduce((n, r) => n + r.aantal, 0), totaal = regels.reduce((n, r) => n + r.aantal * regelPrijs(r), 0);
+  const aantal = regels.reduce((n, r) => n + r.aantal, 0), totaal = regels.reduce((n, r) => n + r.aantal * PRIJS, 0);
   const toon = () => { if (!venster.current?.open) venster.current?.showModal(); }, dicht = () => venster.current?.close();
-  const zet = (sleutel: string, n: number) => zetRegels((o) => (n < 1 ? o.filter((r) => r.sleutel !== sleutel) : o.map((r) => (r.sleutel === sleutel ? { ...r, aantal: Math.min(20, n) } : r))));
-  const erbij = (r: Omit<Regel, "sleutel">) => {
-    const sleutel = [r.id, ...(r.keus ?? []), r.naam ?? ""].join("|");
-    zetRegels((o) => (o.some((x) => x.sleutel === sleutel) ? o.map((x) => (x.sleutel === sleutel ? { ...x, aantal: Math.min(20, x.aantal + r.aantal) } : x)) : [...o, { ...r, sleutel }])); toon();
+  const zet = (id: string, n: number) => zetRegels((o) => (n < 1 ? o.filter((r) => r.id !== id) : o.map((r) => (r.id === id ? { ...r, aantal: Math.min(20, n) } : r))));
+  const erbij = (r: Regel) => {
+    zetRegels((o) => (o.some((x) => x.id === r.id) ? o.map((x) => (x.id === r.id ? { ...x, aantal: Math.min(20, x.aantal + r.aantal) } : x)) : [...o, r])); toon();
   };
   return (
     <Ctx value={{ regels, aantal, totaal, erbij, zet, toon }}>
@@ -40,13 +39,13 @@ export function Regels() {
   const { regels, zet } = useMandje();
   return (
     <ul className="regels">
-      {regels.map((r) => { const s = vindSerie(r.id), naam = s ? s.naam : r.naam ? `Doosje van ${r.naam}` : "Eigen mix"; return (
-        <li key={r.sleutel}>
+      {regels.map((r) => { const s = vindSerie(r.id), naam = s?.naam; return (
+        <li key={r.id}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/prik/${r.id}.webp`} alt="" width={96} height={96} />
-          <div><h3>{naam}</h3><p>{r.keus ? r.keus.map((k) => series[k].naam).join(", ") : "12 tees"}</p>
-            <div className="stuks"><button aria-label={`Eén ${naam} minder`} onClick={() => zet(r.sleutel, r.aantal - 1)}>−</button><span aria-live="polite">{r.aantal}</span><button aria-label={`Eén ${naam} meer`} onClick={() => zet(r.sleutel, r.aantal + 1)}>+</button></div></div>
-          <strong>{euro(r.aantal * regelPrijs(r))}</strong>
+          <div><h3>{naam}</h3><p>12 tees</p>
+            <div className="stuks"><button aria-label={`Eén ${naam} minder`} onClick={() => zet(r.id, r.aantal - 1)}>−</button><span aria-live="polite">{r.aantal}</span><button aria-label={`Eén ${naam} meer`} onClick={() => zet(r.id, r.aantal + 1)}>+</button></div></div>
+          <strong>{euro(r.aantal * PRIJS)}</strong>
         </li>); })}
     </ul>
   );

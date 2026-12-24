@@ -95,7 +95,7 @@ export function maakVlag(kleur = "#e8321f") {
 
 const D = 0.05;
 /** Schuifdoosje als een luciferdoosje: huls met opdruk en een lade voor twaalf tees. De lade schuift naar rechts (x). */
-export function maakDoos(s: Serie | null) {
+export function maakDoos(s: Serie) {
   const { b, d, h } = DOOS, g = new THREE.Group(), druk = doosDruk(s), karton = (k: THREE.ColorRepresentation, map?: THREE.Texture) => new THREE.MeshPhysicalMaterial({ color: k, map: map ?? null, roughness: 0.62, clearcoat: 0.35, clearcoatRoughness: 0.4 });
   const wit = karton("#f3e7d0"), rug = karton(druk.vlak), boven = karton(0xffffff, druk.boven), zij = karton(0xffffff, druk.zij), huls = new THREE.Group(), lade = new THREE.Group();
   const plaat = (w: number, hh: number, dd: number, m: THREE.Material | THREE.Material[], x: number, y: number, z: number, naar: THREE.Group) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, hh, dd), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; naar.add(o); return o; };
@@ -103,7 +103,7 @@ export function maakDoos(s: Serie | null) {
   plaat(b, h - 2 * D, D, [rug, rug, rug, rug, zij, wit], 0, h / 2, d / 2 - D / 2, huls); plaat(b, h - 2 * D, D, [rug, rug, rug, rug, wit, zij], 0, h / 2, -d / 2 + D / 2, huls);
   const lb = b - 0.04, ld = d - 2 * D - 0.05, lh = h - 2 * D - 0.06, y0 = D + 0.02;
   plaat(lb, D, ld, wit, 0, y0 + D / 2, 0, lade); for (const k of [-1, 1]) { plaat(lb, lh, D, wit, 0, y0 + lh / 2, k * (ld / 2 - D / 2), lade); plaat(D, lh, ld, wit, k * (lb / 2 - D / 2), y0 + lh / 2, 0, lade); }
-  g.add(huls, lade); return { groep: g, huls, lade, teken: druk.teken, bodem: y0 + D };
+  g.add(huls, lade); return { groep: g, huls, lade, bodem: y0 + D };
 }
 export type Doos = ReturnType<typeof maakDoos>;
 /** Plek van tee k in de lade: om en om met de kop naar voren en naar achteren. */

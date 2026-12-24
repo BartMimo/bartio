@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { INKT, ROOM, series, type Patroon, type Serie } from "./series";
+import { INKT, ROOM, type Patroon, type Serie } from "./series";
 
 /** Drukwerk op doeken: de lak op de tees en de opdruk van het schuifdoosje. */
 type C = CanvasRenderingContext2D;
@@ -51,24 +51,23 @@ export const DOOS = { b: 5.5, d: 3.15, h: 0.86 };
 const E = 256;
 const leesbaar = (s: Serie) => (s.patroon === "fore" || s.patroon === "golven" ? ROOM : INKT);
 
-/** Bovenkant van het schuifdoosje. Een eigen mix krijgt vier banen patroon en een naam. */
-export function doosBoven(c: C, s: Serie | null, keus: number[] = [], naam = "") {
-  const W = c.canvas.width, H = c.canvas.height, vlak = s ? s.a : ROOM, tekst = s ? leesbaar(s) : INKT, grens = W * 0.64;
+/** Bovenkant van het schuifdoosje: woordmerk, naam van de serie en het patroon. */
+function doosBoven(c: C, s: Serie) {
+  const W = c.canvas.width, H = c.canvas.height, vlak = s.a, tekst = leesbaar(s), grens = W * 0.64;
   c.fillStyle = vlak; c.fillRect(0, 0, W, H);
-  if (s) { c.save(); c.translate(grens, 0); vul(c, s.patroon, s.patroon === "streep" ? s.b : s.b, s.a, W - grens, H, H * 0.62); c.restore(); }
-  else { const n = Math.max(1, keus.length), b = (W - grens) / n; if (!keus.length) { c.fillStyle = "#e9dcc3"; c.fillRect(grens, 0, W, H); } keus.forEach((k, i) => { const z = series[k]; c.save(); c.translate(grens + i * b, 0); vul(c, z.patroon, z.a, z.b, b + 1, H, b * (n > 2 ? 1 : 0.6)); c.restore(); }); }
-  const m = H * 0.4; merk(c, W * 0.045, H * 0.52, m, tekst, s?.patroon === "streep" ? "#e8321f" : s ? (s.patroon === "fore" || s.patroon === "golven" ? "#ffd60a" : "#ffffff") : "#e8321f");
-  c.fillStyle = tekst; c.textAlign = "left"; const regel = s ? s.naam : naam ? `van ${naam}` : "eigen mix"; let g = H * 0.125; c.font = `${g}px Rammetto`;
+  c.save(); c.translate(grens, 0); vul(c, s.patroon, s.b, s.a, W - grens, H, H * 0.62); c.restore();
+  const m = H * 0.4; merk(c, W * 0.045, H * 0.52, m, tekst, s.patroon === "streep" ? "#e8321f" : s.patroon === "fore" || s.patroon === "golven" ? "#ffd60a" : "#ffffff");
+  c.fillStyle = tekst; c.textAlign = "left"; const regel = s.naam; let g = H * 0.125; c.font = `${g}px Rammetto`;
   while (c.measureText(regel).width > grens - W * 0.1 && g > 20) c.font = `${(g -= 4)}px Rammetto`;
   c.fillText(regel, W * 0.055, H * 0.89);
 }
-function doosZij(s: Serie | null) {
-  const c = doek(DOOS.b * E, DOOS.h * E), W = c.canvas.width, H = c.canvas.height; c.fillStyle = s ? s.a : ROOM; c.fillRect(0, 0, W, H);
-  const k = s ? leesbaar(s) : INKT; merk(c, W * 0.045, H * 0.66, H * 0.52, k, k); c.textAlign = "right"; c.fillStyle = k; c.font = `600 ${H * 0.24}px Familjen`; c.fillText("12 houten tees, 70 mm", W * 0.955, H * 0.62); return c.canvas;
+function doosZij(s: Serie) {
+  const c = doek(DOOS.b * E, DOOS.h * E), W = c.canvas.width, H = c.canvas.height; c.fillStyle = s.a; c.fillRect(0, 0, W, H);
+  const k = leesbaar(s); merk(c, W * 0.045, H * 0.66, H * 0.52, k, k); c.textAlign = "right"; c.fillStyle = k; c.font = `600 ${H * 0.24}px Familjen`; c.fillText("12 houten tees, 70 mm", W * 0.955, H * 0.62); return c.canvas;
 }
-export function doosDruk(s: Serie | null) {
+export function doosDruk(s: Serie) {
   const c = doek(DOOS.b * E, DOOS.d * E); doosBoven(c, s); const boven = plaat(c.canvas), zij = plaat(doosZij(s));
-  return { boven, zij, vlak: s ? s.a : ROOM, teken: (keus: number[], naam: string) => { doosBoven(c, s, keus, naam); boven.needsUpdate = true; } };
+  return { boven, zij, vlak: s.a };
 }
 
 /** Bovenkant van de driver: het woordmerk, zo gelegd dat je het leest als je achter de bal staat. */

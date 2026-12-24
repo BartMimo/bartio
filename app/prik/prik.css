@@ -32,7 +32,7 @@ a:hover > .merk i::before { transform: translateY(-.28em); }
 .laden { position: fixed; inset: 0; z-index: 9; background: #ffb3c7; display: grid; place-items: center; transition: opacity .4s, visibility .4s; } .laden.weg { opacity: 0; visibility: hidden; }
 .laden i { width: min(220px, 55vw); height: 14px; border-radius: 99px; background: var(--rood); transform-origin: left; transition: transform .3s; }
 .reis { position: relative; z-index: 1; touch-action: pan-y; }
-.start { height: 110lvh; } .series, .doos { height: 125lvh; } .slag { height: 260lvh; } .slot { height: 110lvh; }
+.start { height: 110lvh; } .series { height: 125lvh; } .slag { height: 260lvh; } .slot { height: 110lvh; }
 .series { cursor: grab; } .sleept, .sleept * { user-select: none; cursor: grabbing !important; } .wijst, .wijst section { cursor: pointer; }
 .vast { position: sticky; top: 0; height: 100svh; padding: 0 var(--rand); }
 .onder { position: absolute; inset: auto var(--rand) clamp(24px, 5.5vh, 54px); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
@@ -40,28 +40,24 @@ a:hover > .merk i::before { transform: translateY(-.28em); }
 
 .stap { position: absolute; right: var(--rand); top: 50%; width: min(41vw, 620px); transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
 .stap.aan { opacity: 1; visibility: visible; transition-delay: .08s; } .stap p { margin-top: .9em; font-size: 1.12em; }
-.slag .stap { right: auto; left: var(--rand); width: min(38vw, 580px); }
+.slag .stap { right: auto; left: var(--rand); width: min(35vw, 540px); }
 .series .stap { top: 41%; }
 .serie { animation: wissel .35s ease-out; } @keyframes wissel { from { opacity: 0; } }
 .knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 1.5em; min-height: 58px; }
 .teeknoppen { display: flex; gap: clamp(4px, .7vw, 12px); margin-top: 1.6em; }
 .teeknop { width: 58px; height: 92px; border-radius: 12px; display: grid; place-items: center; transition: transform .3s var(--veer), background .2s; } .teeknop img { height: 78px; width: auto; transition: transform .35s var(--veer); pointer-events: none; }
 .teeknop:hover:not(:disabled) img { transform: translateY(-6px) rotate(8deg); } .teeknop[aria-pressed="true"] { background: rgb(255 255 255 / .55); } .teeknop:disabled { opacity: .4; cursor: default; }
-.telt { position: relative; } .telt b { position: absolute; right: -2px; top: -4px; min-width: 28px; height: 28px; display: grid; place-items: center; border-radius: 99px; background: var(--inkt); color: var(--room); font: 400 .88rem Rammetto, sans-serif; padding-top: 1px; pointer-events: none; animation: plop .35s var(--veer); }
 
 .meter { position: relative; height: 30px; margin-top: 1.7em; border-radius: 99px; background: #fff; overflow: hidden; max-width: 460px; }
 .meter b { position: absolute; inset: 0 7% 0 78%; background: var(--rood); } .meter i { position: absolute; z-index: 1; inset: 0; background: var(--inkt); border-radius: 99px; width: 14px; left: calc(var(--kracht, 0) * (100% - 14px)); }
 .houd { min-width: 11em; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.naam { display: block; margin-top: 1.4em; } .naam span { display: block; font-weight: 700; margin-bottom: 6px; }
-.naam input { width: min(100%, 380px); height: 56px; border: 0; border-radius: 14px; background: #fff; padding: 2px 18px 0; font: 400 1.15rem Rammetto, sans-serif; } .naam input::placeholder { color: #5b7468; opacity: 1; }
 
 /* ---------- winkel ---------- */
 .winkel { padding-top: 120px; background: var(--room); } .winkel > h1 { padding: 0 var(--rand) clamp(28px, 5vw, 60px); }
 .vakken { display: grid; grid-template-columns: repeat(3, 1fr); } .vakken li { position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-.vakken a:not(.knop) { text-decoration: none; display: block; } .vakken img { width: 100%; transition: transform .5s var(--veer); } .vakken li:hover img { transform: scale(1.04) rotate(-1.5deg); }
-.vakken li:not(.breed) h2, .vakken h3 { padding: 0 clamp(16px, 2vw, 32px); font-size: clamp(1.4rem, 1rem + 1.4vw, 2.3rem); } .ander .vakken h3 { padding-bottom: 1.2em; }
-.vakken li:not(.breed) > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px clamp(16px, 2vw, 32px) clamp(18px, 2.2vw, 34px); }
-.vakken .breed { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; } .breed img { max-height: 620px; object-fit: cover; } .breed > div { padding: 40px var(--rand); } .breed p { margin: 1em 0 1.5em; }
+.vakken a { text-decoration: none; display: block; } .vakken img { width: 100%; transition: transform .5s var(--veer); } .vakken li:hover img { transform: scale(1.04) rotate(-1.5deg); }
+.vakken li h2, .vakken h3 { padding: 0 clamp(16px, 2vw, 32px); font-size: clamp(1.4rem, 1rem + 1.4vw, 2.3rem); } .ander .vakken h3 { padding-bottom: 1.2em; }
+.vakken li > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px clamp(16px, 2vw, 32px) clamp(18px, 2.2vw, 34px); }
 
 .product { min-height: 100vh; } .product-in { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 4vw, 72px); align-items: start; padding-right: var(--rand); }
 .product-beeld img { width: 100%; } .product-tekst { position: sticky; top: 0; padding: 130px 0 60px; } .product-tekst > p { margin-top: 1em; } .product-tekst .prijs { font-size: 2.1rem; margin: 1.1em 0 .7em; }
@@ -79,26 +75,26 @@ dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; margin-top: 
 .afrekenen { min-height: 90vh; background: #ffd60a; padding: 150px var(--rand) 80px; display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(36px, 6vw, 100px); align-items: start; } .einde .groot { margin-top: 1.1em; } .bon { background: var(--room); padding: clamp(20px, 3vw, 40px); border-radius: 24px; } .bon h2 { font-size: 1.6rem; margin-bottom: .6em; } .som { margin: 16px 0 0; max-width: none; }
 
 .voet { position: relative; z-index: 2; background: var(--inkt); color: var(--room); padding: clamp(40px, 6vw, 80px) var(--rand); display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 26px clamp(30px, 6vw, 100px); } .voet .merk { font-size: clamp(3.4rem, 7vw, 6rem); } .voet :focus-visible { outline-color: var(--room); }
-.stilbeeld, .stilrij, html:not(.stil) .stiltekst { display: none; }
+.stilbeeld, .stilrij { display: none; }
 
 @media (max-width: 900px), (max-aspect-ratio: 95/100) {
   .mist { display: block; position: fixed; inset: auto 0 0; height: calc(var(--mist, 240px) + 8vh); z-index: 0; pointer-events: none; background: linear-gradient(transparent, var(--kamer) 8vh); }
-  [data-toneel="start"] { --mist: 250px; } [data-toneel="series"] { --mist: 350px; } [data-toneel="slag"] { --mist: 250px; } [data-toneel="doos"] { --mist: 420px; } [data-toneel="slot"] { --mist: 250px; }
+  [data-toneel="start"] { --mist: 250px; } [data-toneel="series"] { --mist: 350px; } [data-toneel="slag"] { --mist: 250px; } [data-toneel="slot"] { --mist: 250px; }
   .merk { font-size: 2rem; } .kop nav > * { font-size: 1rem; }
   .onder { flex-direction: column; align-items: flex-start; gap: 12px; } .onder .knop { margin-top: .9em; }
   .stap, .slag .stap, .series .stap { left: var(--rand); right: var(--rand); width: auto; top: auto; bottom: clamp(16px, 3.6vh, 36px); transform: none; } .stap p { font-size: 1.02em; margin-top: .5em; }
   h1 { font-size: clamp(2.3rem, 10vw, 3.6rem); } h2 { font-size: clamp(1.9rem, 8.2vw, 3.2rem); }
-  .knoppen { margin-top: .9em; gap: 6px 18px; } .teeknoppen { margin-top: .8em; justify-content: space-between; max-width: 420px; } .teeknop { width: 50px; height: 72px; } .teeknop img { height: 60px; } .meter { margin-top: 1em; } .naam { margin-top: .7em; } .naam input { height: 50px; } .naam span { margin-bottom: 3px; }
-  .vakken { grid-template-columns: 1fr 1fr; } .vakken li:not(.breed) > div { flex-wrap: wrap; } .vakken .breed, .product-in, .afrekenen { grid-template-columns: 1fr; } .product-in { padding: 0; } .product-tekst { position: static; padding: 10px var(--rand) 60px; } .product-beeld { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-top: 60px; } .product-beeld img { flex: 0 0 88%; scroll-snap-align: start; } .ander .vakken li:last-child { display: none; }
+  .knoppen { margin-top: .9em; gap: 6px 18px; } .teeknoppen { margin-top: .8em; justify-content: space-between; max-width: 420px; } .teeknop { width: 50px; height: 72px; } .teeknop img { height: 60px; } .meter { margin-top: 1em; }
+  .vakken { grid-template-columns: 1fr 1fr; } .vakken li > div { flex-wrap: wrap; } .product-in, .afrekenen { grid-template-columns: 1fr; } .product-in { padding: 0; } .product-tekst { position: static; padding: 10px var(--rand) 60px; } .product-beeld { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-top: 60px; } .product-beeld img { flex: 0 0 88%; scroll-snap-align: start; } .ander .vakken li:last-child { display: none; }
   .voet { grid-template-columns: 1fr; }
 }
-@media (max-width: 480px) { .vakken li:not(.breed) h2, .ander .vakken h3 { font-size: 1.28rem; } .vakken li:not(.breed) .knop { width: 100%; padding-inline: 8px; } }
-@media (max-height: 640px) and (min-width: 901px) { h1, h2 { font-size: 2.4rem; } .stap p { margin-top: .5em; } .knoppen, .teeknoppen, .naam, .meter { margin-top: .8em; } .teeknop { height: 72px; } .teeknop img { height: 60px; } }
+@media (max-width: 480px) { .vakken li h2, .ander .vakken h3 { font-size: 1.28rem; } .vakken li .knop { width: 100%; padding-inline: 8px; } }
+@media (max-height: 640px) and (min-width: 901px) { h1, h2 { font-size: 2.4rem; } .stap p { margin-top: .5em; } .knoppen, .teeknoppen, .meter { margin-top: .8em; } .teeknop { height: 72px; } .teeknop img { height: 60px; } }
 
 /* Rustige versie: zonder 3D of met 'minder beweging' */
-.stil .doek, .stil .mist, .stil .laden, .stil .stap.series-stap, .stil .slaan, .stil .stap.eigen { display: none; }
+.stil .doek, .stil .mist, .stil .laden, .stil .stap.series-stap, .stil .slaan { display: none; }
 .stil .reis section { height: auto; cursor: auto; } .stil .vast { position: static; height: auto; padding-block: clamp(40px, 7vw, 90px); display: grid; gap: 34px; } .stil .start .vast { padding-top: 110px; }
 .stil .onder, .stil .reis .stap { position: static; transform: none; opacity: 1; visibility: visible; width: auto; max-width: 760px; } .stil .onder { max-width: none; }
 .stil .stilbeeld { display: block; width: 100%; max-width: 1100px; } .stil .stilrij { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-inline: calc(var(--rand) * -1); } .stil .stilrij a { text-decoration: none; padding-bottom: 24px; } .stil .stilrij h2 { font-size: 1.7rem; padding: 0 20px; } .stil .series .vast { padding-block: 0; }
-.stil .slag { background: #9adcff; } .stil .doos { background: #ffe3b8; } .stil .slot { background: #ff9a4d; }
+.stil .slag { background: #9adcff; } .stil .slot { background: #ff9a4d; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
