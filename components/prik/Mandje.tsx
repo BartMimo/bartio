@@ -22,7 +22,7 @@ export function MandjeRond({ children }: { children: React.ReactNode }) {
   return (
     <Ctx value={{ regels, aantal, totaal, erbij, zet, toon }}>
       {children}
-      <dialog ref={venster} className="mandje" aria-label="Je mandje" onClick={(e) => { if (e.target === e.currentTarget) dicht(); }}>
+      <dialog ref={venster} className="mandje" data-lenis-prevent aria-label="Je mandje" onClick={(e) => { if (e.target === e.currentTarget) dicht(); }}>
         <div className="mandje-in">
           <div className="mandje-kop"><h2>Je mandje</h2><button className="link" onClick={dicht}>Sluiten</button></div>
           {!regels.length ? <div className="mandje-leeg"><p>Nog leeg. Je slaat nu dus af vanaf een molshoop.</p><Link className="knop" href="/prik/winkel" onClick={dicht}>Kies je tees</Link></div> : <>

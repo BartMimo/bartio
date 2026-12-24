@@ -27,7 +27,7 @@ let balGeo: THREE.BufferGeometry | null = null, balMat: THREE.Material;
 export function maakBal() {
   if (!balGeo) {
     const N = 336, put: THREE.Vector3[] = []; for (let i = 0; i < N; i++) { const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), a = i * 2.399963; put.push(new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r)); }
-    let g: THREE.BufferGeometry = new THREE.IcosahedronGeometry(1, 56); g.deleteAttribute("uv"); g.deleteAttribute("normal"); g = mergeVertices(g, 1e-5);
+    let g: THREE.BufferGeometry = new THREE.IcosahedronGeometry(1, 40); g.deleteAttribute("uv"); g.deleteAttribute("normal"); g = mergeVertices(g, 1e-5);
     const p = g.attributes.position, v = new THREE.Vector3(), R = 0.092;
     for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); let d = 9; const van = Math.max(0, Math.floor(((1 - v.y) / 2) * N) - 26), tot = Math.min(N, van + 53); for (let k = van; k < tot; k++) d = Math.min(d, v.distanceToSquared(put[k])); d = Math.sqrt(d) / R; const diep = d < 1 ? (1 - d * d) ** 0.7 * 0.021 : 0; v.multiplyScalar(BAL * (1 - diep)); p.setXYZ(i, v.x, v.y, v.z); }
     g.computeVertexNormals(); balGeo = g; balMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.34, clearcoat: 0.8, clearcoatRoughness: 0.15 });
@@ -75,12 +75,12 @@ export function maakSpat(n = 150) {
 }
 
 /** Driver: kop met plat slagvlak (richting -z) en een steel. Het draaipunt zit bij de handen. */
-export function maakDriver() {
+export function maakDriver(handX = -6.6) {
   const g = new THREE.Group(), kop = new THREE.Group(), geo = new THREE.SphereGeometry(1, 64, 40), p = geo.attributes.position;
   for (let i = 0; i < p.count; i++) { let [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)]; y = y < 0 ? y * 0.5 : y * 0.62; x *= 1.75; z = z < 0 ? Math.max(z * 1.5, -0.72 - (1 - (x / 1.75) ** 2) * 0.1) : z * 1.65; p.setXYZ(i, x, y, z); }
   { const u = geo.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / 3.5 + 0.5, 0.5 - p.getZ(i) / 3.5); } geo.computeVertexNormals(); const lak = new THREE.MeshPhysicalMaterial({ map: clubLak(), roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.05 }), staal = new THREE.MeshStandardMaterial({ color: 0xcfd6da, metalness: 1, roughness: 0.24 });
   const lijf = new THREE.Mesh(geo, lak), blad = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 20).scale(1.32, 0.46, 0.05), staal); blad.position.z = -0.8; kop.add(lijf, blad); kop.position.set(0, 0.62, 1.7);
-  const L = 15, voet = new THREE.Vector3(-1.35, 0.85, 1.75), hand = new THREE.Vector3(-6.6, L, 1.75), as = hand.clone().sub(voet), lengte = as.length();
+  const L = 15, voet = new THREE.Vector3(-1.35, 0.85, 1.75), hand = new THREE.Vector3(handX, L, 1.75), as = hand.clone().sub(voet), lengte = as.length();
   const steel = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.13, lengte, 20), staal), hals = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.27, 1.2, 24), new THREE.MeshPhysicalMaterial({ color: 0xffd60a, roughness: 0.4, clearcoat: 1 }));
   for (const [m, f] of [[steel, lengte / 2], [hals, 0.2]] as const) { m.position.copy(voet).addScaledVector(as.clone().normalize(), f); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), as.clone().normalize()); }
   const alles = new THREE.Group(); alles.add(kop, steel, hals); alles.position.set(0, -L, 0); g.add(alles); g.position.set(0, L, 0); g.traverse((o) => { o.castShadow = true; }); return g;
