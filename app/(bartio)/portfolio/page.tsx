@@ -15,8 +15,8 @@ export default function Portfolio() {
       <Begin woord="Werk" kop="Dit heb ik gemaakt">
         <p>Drie eigen apps die in de winkels staan, en websites en webshops. Sleep aan de apparaten om ze te draaien.</p>
       </Begin>
-      {werk.map((w) => (
-        <Scene key={w.slug} fase={w.fase} rechts={w.fase === "trico" || w.fase === "steps" || w.fase === "huis"} beeld={w.stil} alt={`${w.titel} in beeld`} breed={w.stil.startsWith("site")}>
+      {werk.map((w, i) => (
+        <Scene key={w.slug} fase={w.fase} rechts={i % 2 === 0} beeld={w.stil} alt={`${w.titel} in beeld`} breed={w.stil.startsWith("site")}>
           <div className="stap" {...stap()}>
             <h2>{w.titel}</h2>
             <p>{w.kort}</p>

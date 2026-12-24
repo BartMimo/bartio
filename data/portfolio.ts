@@ -39,6 +39,17 @@ export const werk: Werk[] = [
     link: "https://www.social-steps.com", beeld: "/portfolio/socialsteps.webp", fase: "steps", stil: "steps-dashboard",
   },
   {
+    slug: "prik", titel: "prik", soort: "Conceptwebshop in 3D",
+    kort: "Een webshop voor een bedacht merk golftees. Je slaat er zelf een bal en kiest daarna je doosje.",
+    verhaal: [
+      "prik is een merk dat Bartio zelf heeft bedacht, om te laten zien hoe een webshop ook kan zijn. De naam, het logo, de zes series en de verpakking horen bij het ontwerp.",
+      "Op de voorpagina prik je een tee in het gras, leg je de bal erop en sla je af op een par 4. De winkel daarachter is gewoon snel: doosje kiezen, in je mandje, klaar.",
+      "Ook de productfoto's komen uit de 3D-modellen. Daar kwam geen camera aan te pas.",
+    ],
+    techniek: "Next.js en three.js, met alle tees, doosjes en gras als 3D-model.", status: "Omdat het een concept is, kun je er niets kopen.",
+    link: "https://www.bartio.nl/prik", beeld: "/prik/deelbeeld.jpg", fase: "prik", stil: "site-prik",
+  },
+  {
     slug: "julies-art", titel: "Julies Art", soort: "Webshop",
     kort: "Een webshop voor houten kindercadeaus met naam, van productpagina tot betaling.",
     verhaal: [

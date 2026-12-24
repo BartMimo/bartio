@@ -265,6 +265,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
       } };
     },
     shop: (el) => laptopFase(el, "site-julies", 1, ["#fdf6ec", "#e4c9a2"], false),
+    prik: (el) => laptopFase(el, "site-prik", 900 / 2400, ["#ffd9e3", "#ff9fba"], false),
     huis: (el) => laptopFase(el, "site-huis", 1, ["#eaf4ff", "#a9ccf7"], false),
     web: (el) => laptopFase(el, "site-kortio", 0.25, ["#1a7cf5", "#003a94"], true),
     ios: (el) => {
