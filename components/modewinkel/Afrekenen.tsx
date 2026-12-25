@@ -21,7 +21,7 @@ export function Afrekenen() {
     return () => { clearTimeout(t); stop.abort(); };
   }, [pc, nr]);
   if (weg) return <div className="leeg hoog" role="status"><h1>Je bestelling wordt geplaatst</h1></div>;
-  if (!w.groepen.length) return <div className="leeg hoog">{w.klaar && <><h1>Je mandje is leeg</h1><p>Kies eerst iets uit, dan kun je hier afrekenen.</p><Link className="knop" href="/modewinkel/winkel">Bekijk de winkel</Link></>}</div>;
+  if (!w.regels.length) return <div className="leeg hoog">{w.klaar && <><h1>Je tas is leeg</h1><p>Kies eerst iets uit, dan kun je hier afrekenen.</p><Link className="knop" href="/modewinkel/winkel">Bekijk wat nieuw is</Link></>}</div>;
   const veld = (n: keyof Klant, label: string, auto: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <label className={`veld v-${n}`}>{label}<input name={n} value={k[n]} autoComplete={auto} aria-invalid={!!(aan[n] && f[n])} aria-describedby={aan[n] && f[n] ? `f-${n}` : undefined} onChange={(e) => zetK({ ...k, [n]: e.target.value })} onBlur={() => { if (k[n]) zetAan((a) => ({ ...a, [n]: true })); }} {...extra} />{aan[n] && f[n] && <em id={`f-${n}`}>{f[n]}</em>}</label>);
   return (
@@ -33,17 +33,18 @@ export function Afrekenen() {
       <div>
         <h1>Afrekenen</h1>
         <p className="proef"><strong>Voorbeeldwinkel.</strong> Je betaalt niets en krijgt niets thuis. Wat je invult blijft in deze browser; alleen je postcode en huisnummer gaan naar PDOK om je straat op te zoeken. <button type="button" className="link" onClick={() => { zetK({ naam: "Sanne de Wit", email: "sanne@voorbeeld.nl", postcode: "5211 JX", nummer: "1", straat: "Markt", plaats: "'s-Hertogenbosch" }); zetAan({}); }}>Vul voorbeeldgegevens in</button></p>
-        <fieldset className="velden"><legend>Waar mag het heen?</legend>
+        <fieldset className="velden"><legend>Bezorgadres</legend>
           {veld("naam", "Naam", "name")}{veld("email", "E-mailadres", "email", { type: "email", inputMode: "email" })}
           {veld("postcode", "Postcode", "postal-code")}{veld("nummer", "Huisnummer", "address-line2")}{veld("straat", "Straat", "address-line1")}{veld("plaats", "Plaats", "address-level2")}
         </fieldset>
-        <fieldset className="betaal"><legend>Hoe wil je betalen?</legend>{["iDEAL | Wero", "Creditcard", "Achteraf betalen"].map((b) => <label key={b}><input type="radio" name="betaal" checked={betaal === b} onChange={() => zetBetaal(b)} />{b}</label>)}</fieldset>
+        <fieldset className="betaal"><legend>Betalen</legend>{["iDEAL | Wero", "Creditcard", "Achteraf betalen"].map((b) => <label key={b}><input type="radio" name="betaal" checked={betaal === b} onChange={() => zetBetaal(b)} />{b}</label>)}</fieldset>
       </div>
       <aside>
         <h2>Je bestelling</h2>
-        {w.groepen.map((g) => <section key={g.slug}><h3>{g.m?.naam}</h3>{g.regels.map((r) => <p key={r.slug + r.maat} className="bon">
+        {w.regels.map((r) => <p key={r.slug + r.maat} className="bon">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={klein(r.p.fotos[0])} alt="" width={48} height={60} /><span>{r.p.naam}<small>Maat {r.maat}, {r.aantal} {r.aantal === 1 ? "stuk" : "stuks"}</small></span><b>{euro(r.p.prijs * r.aantal)}</b></p>)}<p className="bon-verzend"><span>Verzending</span><b>{g.verzend ? euro(g.verzend) : "Gratis"}</b></p></section>)}
+          <img src={klein(r.p.fotos[0])} alt="" width={72} height={90} /><span>{r.p.naam}<small>{w.merk(r.p.merk)?.naam}</small><small>Maat {r.maat}, {r.aantal} {r.aantal === 1 ? "stuk" : "stuks"}</small></span><b>{euro(r.p.prijs * r.aantal)}</b></p>)}
+        <p className="bon-verzend"><span>Verzending</span><b>{w.verzend ? euro(w.verzend) : "Gratis"}</b></p>
         <p className="totaal"><span>Totaal, inclusief btw</span><strong>{euro(w.totaal)}</strong></p>
         <button className="knop vol">Bestelling plaatsen</button><small>Proefbestelling, er wordt niets afgeschreven.</small>
       </aside>

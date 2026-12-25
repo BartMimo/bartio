@@ -1,20 +1,20 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { euro, KLEUREN, MATEN, SOORTEN, type Product } from "@/lib/modewinkel/data";
+import { euro, KLEUREN, MATEN, SOORTEN, type Product, type Voor } from "@/lib/modewinkel/data";
 import { laad, maakKlaar, vak, zoekSnede, type Snede } from "@/lib/modewinkel/foto";
 import { useWinkel } from "@/lib/modewinkel/winkel";
 
-type Foto = { id: string; bron: HTMLCanvasElement | null; beeld: string; snede: Snede; tint: string; rand: string; kleur: string };
+type Foto = { id: string; bron: HTMLCanvasElement | null; beeld: string; snede: Snede; rand: string; kleur: string };
 const slugVan = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "stuk";
 
 /** Een product toevoegen of aanpassen. Verplicht: één foto, een naam, een prijs en minstens één maat. De rest vult de winkel zelf in. */
-export function Toevoegen({ maker, begin, klaar, terug }: { maker: string; begin?: Product; klaar: (p: Product) => void; terug: () => void }) {
-  const w = useWinkel(), m = w.maker(maker);
-  const [fotos, zetFotos] = useState<Foto[]>(() => begin?.fotos.map((f, i) => ({ id: "b" + i, bron: null, beeld: f, snede: { x: 0.5, y: 0.5, zoom: 1 }, tint: begin.tint, rand: begin.rand, kleur: begin.kleur })) ?? []);
-  const [nu, zetNu] = useState(0), [naam, zetNaam] = useState(begin?.naam ?? ""), [prijs, zetPrijs] = useState(begin ? String(begin.prijs / 100).replace(".", ",") : ""), [soort, zetSoort] = useState(begin?.soort ?? "Truien en vesten"), [kleur, zetKleur] = useState(begin?.kleur ?? ""), [stof, zetStof] = useState(begin?.stof ?? ""), [pas, zetPas] = useState(begin?.pasvorm ?? ""), [tekst, zetTekst] = useState(begin?.tekst ?? "");
-  const [maten, zetMaten] = useState<Record<string, number>>(begin?.maten ?? {}), [bezig, zetBezig] = useState(false), [fout, zetFout] = useState(""), [boven, zetBoven] = useState(false), [toon, zetToon] = useState(false);
+export function Toevoegen({ merk, begin, klaar, terug }: { merk: string; begin?: Product; klaar: (p: Product) => void; terug: () => void }) {
+  const w = useWinkel(), m = w.merk(merk);
+  const [fotos, zetFotos] = useState<Foto[]>(() => begin?.fotos.map((f, i) => ({ id: "b" + i, bron: null, beeld: f, snede: { x: 0.5, y: 0.5, zoom: 1 }, rand: begin.rand, kleur: begin.kleur })) ?? []);
+  const [nu, zetNu] = useState(0), [naam, zetNaam] = useState(begin?.naam ?? ""), [prijs, zetPrijs] = useState(begin ? String(begin.prijs / 100).replace(".", ",") : ""), [soort, zetSoort] = useState(begin?.soort ?? "Truien"), [kleur, zetKleur] = useState(begin?.kleur ?? ""), [stof, zetStof] = useState(begin?.stof ?? ""), [pas, zetPas] = useState(begin?.pasvorm ?? ""), [tekst, zetTekst] = useState(begin?.tekst ?? "");
+  const [voor, zetVoor] = useState<Voor>(begin?.voor ?? "Dames"), [maten, zetMaten] = useState<Record<string, number>>(begin?.maten ?? {}), [bezig, zetBezig] = useState(false), [fout, zetFout] = useState(""), [boven, zetBoven] = useState(false), [toon, zetToon] = useState(false);
   const kies = useRef<HTMLInputElement>(null), teller = useRef(0);
-  const lijst = maten["Eén maat"] !== undefined || soort === "Accessoires" ? MATEN.een : soort === "Broeken" ? MATEN.broek : MATEN.letters, f = fotos[Math.min(nu, fotos.length - 1)];
+  const lijst = soort === "Broeken" ? MATEN.broek : MATEN.letters, f = fotos[Math.min(nu, fotos.length - 1)];
   const cent = Math.round(parseFloat(prijs.replace(/[€\s]/g, "").replace(",", ".")) * 100), gekozen = Object.keys(maten).filter((x) => lijst.includes(x));
   const mist = [!fotos.length && "een foto", naam.trim().length < 2 && "een naam", !(cent >= 100) && "een prijs", !gekozen.length && "een maat"].filter(Boolean) as string[];
 
@@ -25,38 +25,39 @@ export function Toevoegen({ maker, begin, klaar, terug }: { maker: string; begin
     zetBezig(false);
   };
   const herken = kleur || fotos[0]?.kleur || "Grijs";
-  const voorbeeld = useMemo(() => ({ naam: naam.trim() || "Naam van je product", prijs: cent >= 100 ? euro(cent) : "€ 0", tint: fotos[0]?.tint ?? "#c9b3d6" }), [naam, cent, fotos]);
+  const voorbeeld = useMemo(() => ({ naam: naam.trim() || "Naam van je product", prijs: cent >= 100 ? euro(cent) : "€ 0" }), [naam, cent, fotos]);
   const sla = (e: React.FormEvent) => {
     e.preventDefault(); if (mist.length) { zetToon(true); return; }
     let slug = begin?.slug ?? slugVan(naam); if (!begin) while (w.product(slug)) slug += "-2";
-    klaar({ slug, naam: naam.trim(), maker, prijs: cent, soort, kleur: herken, stof: stof.trim(), pasvorm: pas.trim(), tekst: tekst.trim(), maten: Object.fromEntries(gekozen.map((g) => [g, maten[g]])), fotos: fotos.map((x) => x.beeld), tint: fotos[0].tint, rand: fotos[0].rand, sinds: begin?.sinds ?? Date.now(), eigen: begin ? begin.eigen : true });
+    klaar({ slug, naam: naam.trim(), merk, voor, prijs: cent, soort, kleur: herken, ...(begin?.was && begin.was > cent ? { was: begin.was } : { was: undefined }), stof: stof.trim(), pasvorm: pas.trim(), tekst: tekst.trim(), maten: Object.fromEntries(gekozen.map((g) => [g, maten[g]])), fotos: fotos.map((x) => x.beeld), rand: fotos[0].rand, sinds: begin?.sinds ?? Date.now(), eigen: begin ? begin.eigen : true });
   };
   return (
-    <form className="toevoegen" onSubmit={sla} style={{ "--stof": voorbeeld.tint } as React.CSSProperties}>
+    <form className="toevoegen" onSubmit={sla}>
       <div className="toe-kop"><h2>{begin ? `${begin.naam} aanpassen` : "Nieuw product"}</h2><button type="button" className="link" onClick={terug}>Terug zonder opslaan</button></div>
       <div className="toe-foto">
         <input ref={kies} type="file" accept="image/*" multiple hidden onChange={(e) => { if (e.target.files) erbij(e.target.files); e.target.value = ""; }} />
         {f ? <Snijder key={f.id} foto={f} zet={(s) => zetFotos((o) => o.map((x) => (x.id === f.id ? { ...x, snede: s, ...maakKlaar(x.bron!, s) } : x)))} />
-          : <button type="button" className={boven ? "sleep boven" : "sleep"} onClick={() => kies.current?.click()} onDragOver={(e) => { e.preventDefault(); zetBoven(true); }} onDragLeave={() => zetBoven(false)} onDrop={(e) => { e.preventDefault(); zetBoven(false); erbij(e.dataTransfer.files); }}><strong>{bezig ? "Foto wordt klaargezet" : "Kies een foto of sleep hem hierheen"}</strong><span>Een gewone foto van je telefoon is prima. Hang het kledingstuk voor een rustige muur, bij daglicht.</span></button>}
+          : <button type="button" className={boven ? "sleep boven" : "sleep"} onClick={() => kies.current?.click()} onDragOver={(e) => { e.preventDefault(); zetBoven(true); }} onDragLeave={() => zetBoven(false)} onDrop={(e) => { e.preventDefault(); zetBoven(false); erbij(e.dataTransfer.files); }}><strong>{bezig ? "Foto wordt klaargezet" : "Kies een foto of sleep hem hierheen"}</strong><span>Jullie gewone productfoto's zijn goed: met model, op een pop of liggend. De uitsnede gaat vanzelf.</span></button>}
         {fotos.length > 0 && <div className="duimen">{fotos.map((x, i) => <span key={x.id}><button type="button" aria-label={`Foto ${i + 1}`} aria-pressed={x === f} onClick={() => zetNu(i)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={x.beeld} alt="" width={96} height={120} /></button><button type="button" className="link" onClick={() => { zetFotos(fotos.filter((y) => y !== x)); zetNu(0); }}>Weg</button></span>)}{fotos.length < 4 && <button type="button" className="nog" onClick={() => kies.current?.click()}>{bezig ? "Bezig" : "Nog een foto"}</button>}</div>}
         {fout && <p className="fouttekst" role="alert">{fout}</p>}
       </div>
       <div className="toe-velden">
-        <label className="veld">Naam<input value={naam} onChange={(e) => zetNaam(e.target.value)} maxLength={48} placeholder="Trui Zeegras" /></label>
-        <label className="veld">Verkoopprijs in euro<input value={prijs} onChange={(e) => zetPrijs(e.target.value)} inputMode="decimal" placeholder="89" />{cent >= 100 && <small>Jij krijgt {euro(Math.round(cent * 0.85))} per stuk</small>}</label>
-        <label className="veld">Soort<select value={soort} onChange={(e) => { zetSoort(e.target.value); if ((e.target.value === "Broeken") !== (soort === "Broeken") || e.target.value === "Accessoires" || soort === "Accessoires") zetMaten({}); }}>{SOORTEN.map((s) => <option key={s}>{s}</option>)}</select></label>
+        <label className="veld">Naam<input value={naam} onChange={(e) => zetNaam(e.target.value)} maxLength={48} placeholder="Merinotrui Zwart" /></label>
+        <label className="veld">Verkoopprijs in euro<input value={prijs} onChange={(e) => zetPrijs(e.target.value)} inputMode="decimal" placeholder="89" />{cent >= 100 && <small>Uitbetaling {euro(Math.round(cent * 0.85))} per stuk</small>}</label>
+        <label className="veld">Voor<select value={voor} onChange={(e) => zetVoor(e.target.value as Voor)}><option>Dames</option><option>Heren</option></select></label>
+        <label className="veld">Soort<select value={soort} onChange={(e) => { zetSoort(e.target.value); if ((e.target.value === "Broeken") !== (soort === "Broeken")) zetMaten({}); }}>{SOORTEN.map((s) => <option key={s}>{s}</option>)}</select></label>
         <label className="veld">Kleur<select value={herken} onChange={(e) => zetKleur(e.target.value)}>{Object.keys(KLEUREN).map((k) => <option key={k}>{k}</option>)}</select>{!kleur && fotos.length > 0 && <small>Herkend uit je foto</small>}</label>
-        <fieldset className="voorraadveld"><legend>Welke maten heb je, en hoeveel?</legend>{lijst.map((x) => { const er = maten[x] !== undefined; return <div key={x} className={er ? "er" : ""}><button type="button" aria-pressed={er} onClick={() => zetMaten((o) => { const k = { ...o }; if (er) delete k[x]; else k[x] = 1; return k; })}>{x}</button>{er && <input type="number" min={0} max={999} aria-label={`Aantal in maat ${x}`} value={maten[x]} onChange={(e) => zetMaten((o) => ({ ...o, [x]: Math.max(0, Math.min(999, Math.floor(+e.target.value) || 0)) }))} />}</div>; })}</fieldset>
-        <details open={!!begin}><summary>Meer vertellen (mag, hoeft niet)</summary>
-          <label className="veld">Beschrijving<textarea rows={3} value={tekst} onChange={(e) => zetTekst(e.target.value)} maxLength={400} placeholder="Wat maakt dit stuk bijzonder?" /></label>
-          <label className="veld">Stof<input value={stof} onChange={(e) => zetStof(e.target.value)} placeholder="100% wol" /></label><label className="veld">Hoe valt het?<input value={pas} onChange={(e) => zetPas(e.target.value)} placeholder="Ruim, neem je eigen maat" /></label></details>
+        <fieldset className="voorraadveld"><legend>Maten en voorraad</legend>{lijst.map((x) => { const er = maten[x] !== undefined; return <div key={x} className={er ? "er" : ""}><button type="button" aria-pressed={er} onClick={() => zetMaten((o) => { const k = { ...o }; if (er) delete k[x]; else k[x] = 1; return k; })}>{x}</button>{er && <input type="number" min={0} max={999} aria-label={`Aantal in maat ${x}`} value={maten[x]} onChange={(e) => zetMaten((o) => ({ ...o, [x]: Math.max(0, Math.min(999, Math.floor(+e.target.value) || 0)) }))} />}</div>; })}</fieldset>
+        <details open={!!begin}><summary>Beschrijving, stof en pasvorm (mag later)</summary>
+          <label className="veld">Beschrijving<textarea rows={3} value={tekst} onChange={(e) => zetTekst(e.target.value)} maxLength={400} placeholder="" /></label>
+          <label className="veld">Stof<input value={stof} onChange={(e) => zetStof(e.target.value)} placeholder="100% wol" /></label><label className="veld">Pasvorm<input value={pas} onChange={(e) => zetPas(e.target.value)} placeholder="Recht" /></label></details>
       </div>
       <aside className="toe-voor">
         <h3>Zo komt het in de winkel</h3>
-        <div className="kaart"><div className="kaart-beeld">{/* eslint-disable-next-line @next/next/no-img-element */ fotos[0] ? <img src={fotos[0].beeld} alt="Voorbeeld" width={480} height={600} /> : <div className="geenfoto" />}</div><div className="kaart-tekst"><h3>{voorbeeld.naam}</h3><span>{voorbeeld.prijs}</span><p>{m?.naam}</p></div></div>
-        <button className="knop vol">{begin ? "Wijzigingen opslaan" : "Zet in de winkel"}</button>
+        <div className="kaart"><div className="kaart-beeld">{/* eslint-disable-next-line @next/next/no-img-element */ fotos[0] ? <img src={fotos[0].beeld} alt="Voorbeeld" width={480} height={600} /> : <div className="geenfoto" />}</div><div className="kaart-tekst"><p>{m?.naam}</p><h3>{voorbeeld.naam}</h3><span>{voorbeeld.prijs}</span></div></div>
+        <button className="knop vol">{begin ? "Wijzigingen opslaan" : "Zet online"}</button>
         {toon && mist.length > 0 && <p className="fouttekst" role="alert">Er mist nog {mist.length > 1 ? mist.slice(0, -1).join(", ") + " en " + mist.at(-1) : mist[0]}.</p>}
       </aside>
     </form>

@@ -5,7 +5,7 @@
 import { KLEUREN } from "./data";
 
 export type Snede = { x: number; y: number; zoom: number }; // midden (0..1) en vergroting vanaf 1
-export type Klaar = { beeld: string; tint: string; rand: string; kleur: string };
+export type Klaar = { beeld: string; rand: string; kleur: string };
 
 export async function laad(bestand: File): Promise<HTMLCanvasElement> {
   const adres = URL.createObjectURL(bestand);
@@ -52,7 +52,7 @@ export function maakKlaar(b: HTMLCanvasElement, s: Snede): Klaar {
   const v = vak(b, s), d = document.createElement("canvas"); d.width = Math.round(Math.min(1200, Math.max(800, v.w))); d.height = Math.round(d.width * 1.25);
   const c = d.getContext("2d")!; c.imageSmoothingQuality = "high"; c.drawImage(b, v.l, v.t, v.w, v.h, 0, 0, d.width, d.height);
   const p = punten(d, 40, 50), stof = kleurVan(p, 40, 50, (x, y) => x > 12 && x < 27 && y > 16 && y < 35), rand = kleurVan(p, 40, 50, (x, y) => x < 4 || x > 35 || y < 4);
-  return { beeld: d.toDataURL("image/jpeg", 0.84), tint: hex(stof), rand: hex(rand), kleur: kleurNaam(stof) };
+  return { beeld: d.toDataURL("image/jpeg", 0.84), rand: hex(rand), kleur: kleurNaam(stof) };
 }
 
 function lab([r, g, b]: number[]) {
