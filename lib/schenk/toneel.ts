@@ -136,12 +136,12 @@ export const doek2d = (w: number, h: number) => { const c = document.createEleme
 export const alsTextuur = (c: CanvasRenderingContext2D, kleur = true) => { const t = new THREE.CanvasTexture(c.canvas); if (kleur) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 
 /** Eén product om rond te draaien, voor de productpagina's. */
-export function maakKijker(canvas: HTMLCanvasElement, opties: { ding: THREE.Object3D; hoog: number; midden: number; omgeving(r: THREE.WebGLRenderer): THREE.Texture; zon?: number; belichting?: number }) {
+export function maakKijker(canvas: HTMLCanvasElement, opties: { ding: THREE.Object3D; hoog: number; midden: number; omgeving(r: THREE.WebGLRenderer): THREE.Texture; zon?: number; belichting?: number; /** Hoe schuin je van boven kijkt; 0,1 is bijna recht van voren */ helling?: number }) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = opties.belichting ?? 1;
   const s = new THREE.Scene(), c = new THREE.PerspectiveCamera(24, 1, 0.5, 80); s.environment = opties.omgeving(r); s.environmentIntensity = 0.85;
   const zon = new THREE.DirectionalLight(0xfff1dc, opties.zon ?? 2); zon.position.set(-5, 8, 9); s.add(zon, opties.ding);
   let hoek = -0.45, snel = 0, vast: { x: number; id: number } | null = null, zicht = true, raf = 0, toen = 0, uit = false;
-  const maat = () => { const b = canvas.clientWidth, h = canvas.clientHeight; if (!b || !h) return; r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(b, h, false); c.aspect = b / h; const ver = opties.hoog / (2 * Math.tan((12 * Math.PI) / 180)) / Math.min(1, c.aspect * 1.5); c.position.set(0, opties.midden + ver * 0.1, ver * 1.1); c.lookAt(0, opties.midden, 0); c.updateProjectionMatrix(); };
+  const maat = () => { const b = canvas.clientWidth, h = canvas.clientHeight; if (!b || !h) return; r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(b, h, false); c.aspect = b / h; const ver = opties.hoog / (2 * Math.tan((12 * Math.PI) / 180)) / Math.min(1, c.aspect * 1.5); const hl = opties.helling ?? 0.1; c.position.set(0, opties.midden + ver * hl, hl > 0.1 ? Math.sqrt(1.21 - hl * hl) * ver : ver * 1.1); c.lookAt(0, opties.midden, 0); c.updateProjectionMatrix(); };
   const neer = (e: PointerEvent) => { vast = { x: e.clientX, id: e.pointerId }; canvas.setPointerCapture(e.pointerId); }, sleep = (e: PointerEvent) => { if (!vast || e.pointerId !== vast.id) return; const d = (e.clientX - vast.x) * 0.012; vast.x = e.clientX; hoek += d; snel = d * 60; }, los = () => { vast = null; };
   canvas.addEventListener("pointerdown", neer); canvas.addEventListener("pointermove", sleep); canvas.addEventListener("pointerup", los); canvas.addEventListener("pointercancel", los);
   const oog = new ResizeObserver(maat); oog.observe(canvas); const kijk = new IntersectionObserver(([e]) => { zicht = e.isIntersecting; }); kijk.observe(canvas);

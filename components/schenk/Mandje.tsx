@@ -23,10 +23,10 @@ export function MandjeRond({ merk, children }: { merk: Merk; children: React.Rea
       <dialog ref={venster} className="mandje" data-lenis-prevent aria-label="Je mandje" onClick={(e) => { if (e.target === e.currentTarget) dicht(); }}>
         <div className="mandje-in">
           <div className="mandje-kop"><h2>{merk.mandje}</h2><button className="link" onClick={dicht}>Sluiten</button></div>
-          {!regels.length ? <div className="mandje-leeg"><p>{merk.leeg}</p><Link className="knop" href={`${merk.pad}/winkel`} onClick={dicht}>{merk.kies}</Link></div> : <>
+          {!regels.length ? <div className="mandje-leeg"><p>{merk.leeg}</p><Link className="knop" href={merk.winkel ?? `${merk.pad}/winkel`} onClick={dicht}>{merk.kies}</Link></div> : <>
             <Regels />
             <div className="mandje-voet">
-              <div className="gratis"><p>{rest > 0 ? <>Nog {euro(rest)} en de bezorging is gratis.</> : <>De bezorging is gratis.</>}</p><div aria-hidden="true"><i style={{ transform: `scaleX(${Math.min(1, totaal / merk.gratis)})` }} /></div></div>
+              {merk.bezorg ? <p>{merk.bezorg}</p> : <div className="gratis"><p>{rest > 0 ? <>Nog {euro(rest)} en de bezorging is gratis.</> : <>De bezorging is gratis.</>}</p><div aria-hidden="true"><i style={{ transform: `scaleX(${Math.min(1, totaal / merk.gratis)})` }} /></div></div>}
               <p className="som"><span>Totaal</span><strong>{euro(totaal)}</strong></p><Link className="knop" href={`${merk.pad}/afrekenen`} onClick={dicht}>Naar afrekenen</Link></div>
           </>}
         </div>
