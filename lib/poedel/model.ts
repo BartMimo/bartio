@@ -135,6 +135,8 @@ export class Golven {
   lees(x: number, z: number, uit: { h: number; dx: number; dz: number }) { const i = clamp(Math.floor((x + this.ax) / this.cel), 1, this.nx - 2), j = clamp(Math.floor((z + this.az) / this.cel), 1, this.nz - 2), q = j * this.nx + i, { h } = this, s = 1 / (4 * this.cel); uit.h = h[q]; uit.dx = (h[q + 1] - h[q - 1]) * 2 * s; uit.dz = (h[q + this.nx] - h[q - this.nx]) * 2 * s; return uit; }
 }
 
+/** Gedeeld door al het water: hoe donker het is en of de lampjes branden. */
+export const NACHT = { value: 0 }, LAMPAAN = { value: 0 };
 /* ---------- water: breking, lichtvlekken op de bodem, spiegeling en schaduw van wat er drijft ---------- */
 const leegT = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); leegT.needsUpdate = true;
 export function maakWater(m: BadModel) {
@@ -142,10 +144,11 @@ export function maakWater(m: BadModel) {
   const pos: number[] = [0, 0, 0], ix: number[] = []; for (let r = 1; r <= R; r++) rand.forEach((p) => pos.push((p.x * r) / R, 0, (p.z * r) / R)); const W = rand.length;
   for (let r = 0; r < R; r++) for (let a = 0; a < W - 1; a++) { const q = 1 + r * W + a; if (!r) ix.push(0, q, q + 1); else { const o = q - W; ix.push(o, q, o + 1, o + 1, q, q + 1); } }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix);
-  const u = { golf: { value: golven.tex }, maat: { value: new THREE.Vector3(ex, ez, er) }, in_: { value: new THREE.Vector3(m.binnen.ax, m.binnen.az, m.binnen.r) }, diep: { value: m.bad.water * U }, boven: { value: m.H - m.bad.water * U }, stapH: { value: m.stap }, ringen: { value: m.bad.ringen }, tijd: { value: 0 }, cam: { value: new THREE.Vector3() }, zon: { value: ZON.clone() }, bodem: { value: new THREE.Color(KLEUR.bodem) }, wandK: { value: new THREE.Color(KLEUR.wand) }, randK: { value: new THREE.Color(KLEUR.rand) }, drijft: { value: leegT as THREE.Texture } };
+  const u = { golf: { value: golven.tex }, maat: { value: new THREE.Vector3(ex, ez, er) }, in_: { value: new THREE.Vector3(m.binnen.ax, m.binnen.az, m.binnen.r) }, diep: { value: m.bad.water * U }, boven: { value: m.H - m.bad.water * U }, stapH: { value: m.stap }, ringen: { value: m.bad.ringen }, tijd: { value: 0 }, cam: { value: new THREE.Vector3() }, zon: { value: ZON.clone() }, bodem: { value: new THREE.Color(KLEUR.bodem) }, wandK: { value: new THREE.Color(KLEUR.wand) }, randK: { value: new THREE.Color(KLEUR.rand) }, drijft: { value: leegT as THREE.Texture }, nacht: NACHT, lampen: LAMPAAN };
   const mat = new THREE.ShaderMaterial({ uniforms: u, toneMapped: false,
     vertexShader: `uniform sampler2D golf; uniform vec3 maat; varying vec3 vP; void main(){ vec3 p=position; vec2 q=p.xz/(2.*maat.xy)+.5; p.y+=textureLod(golf,q,0.).r; vP=p; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
-    fragmentShader: `uniform sampler2D golf,drijft; uniform vec3 maat,in_,cam,zon,bodem,wandK,randK; uniform float diep,boven,stapH,ringen,tijd; varying vec3 vP;
+    fragmentShader: `uniform sampler2D golf,drijft; uniform vec3 maat,in_,cam,zon,bodem,wandK,randK; uniform float diep,boven,stapH,ringen,tijd,nacht,lampen; varying vec3 vP;
+      vec3 snoer(vec3 o,vec3 r,float z,float h){ float s=(z-o.z)/r.z; if(s<0.||abs(r.z)<.001) return vec3(0.); vec3 q=o+r*s; float x=(fract((q.x+15.)/30.*13.)-.5)*2.307, y=h-1.88+1.5*pow(q.x/15.,2.)-q.y; float d=x*x+y*y; return vec3(1.,.72,.34)*(exp(-d*9.)*3.2+exp(-d*.55)*.42)*step(abs(q.x),15.); }
       float sd(vec2 p,vec3 m){ vec2 q=abs(p)-m.xy+m.z; return length(max(q,0.))+min(max(q.x,q.y),0.)-m.z; }
       vec3 ringK(float y){ return y>stapH*(ringen-.45)?randK:wandK; }
       float vlekken(vec2 p){ p=mod(p*1.15,6.28318)-250.; vec2 i=p; float c=1.; for(int n=0;n<4;n++){ float t=tijd*.75*(1.-3.5/float(n+1)); i=p+vec2(cos(t-i.x)+sin(t+i.y),sin(t-i.y)+cos(t+i.x)); c+=1./length(vec2(p.x/(sin(i.x+t)/.005),p.y/(cos(i.y+t)/.005))); } c/=4.; c=1.17-pow(c,1.4); return pow(abs(c),8.); }
@@ -161,10 +164,10 @@ export function maakWater(m: BadModel) {
         vec2 zonop=hit-S.xz/max(.3,-S.y)*pad; float sch=masker(zonop), ring=smoothstep(-.25,.2,sd(zonop+zon.xz/zon.y*boven,in_));
         float zonlicht=(1.-.85*sch)*(1.-.8*ring); k*=.58+zonlicht*(.36+(1.25*vlekken(hit)+licht(hit)*1.25)*min(1.,pad*.8));
         vec3 dof=exp(-vec3(.50,.085,.05)*pad*1.25); k=k*dof+vec3(.0,.33,.43)*(1.-dof.r)*.62;
-        vec3 uitv=reflect(V,n); uitv.y=abs(uitv.y); float F=.022+.978*pow(1.-max(0.,dot(-V,n)),5.); vec3 lucht=mix(vec3(.80,.91,1.),vec3(.25,.55,.92),smoothstep(.1,.95,uitv.y)); float wolk=smoothstep(.1,.9,sin(uitv.x*5.+1.)*sin(uitv.z*6.+tijd*.05)); lucht=mix(lucht,vec3(1.),wolk*.5);
-        float raakt=smoothstep(0.,.25,sd(vP.xz+uitv.xz/max(.05,uitv.y)*boven*.8,in_)); lucht=mix(lucht,ringK(stapH*(ringen-.5))*.9,raakt);
-        k=mix(k,lucht,min(1.,F*1.5)); k+=vec3(1.,.97,.88)*pow(max(0.,dot(uitv,zon)),420.)*5.*(1.-raakt*.7);
-        float om=texture2D(drijft,vec2(q.x,1.-q.y)).g; k+=vec3(.5,.6,.6)*smoothstep(.13,.0,abs(s0+.02))*.35; k+=.22*om; k+=vec3(.8,.9,.9)*smoothstep(.16,.5,g.r)*.5;
+        vec3 uitv=reflect(V,n); uitv.y=abs(uitv.y); float F=.022+.978*pow(1.-max(0.,dot(-V,n)),5.); vec3 lucht=mix(vec3(.80,.91,1.),vec3(.25,.55,.92),smoothstep(.1,.95,uitv.y)); float wolk=smoothstep(.1,.9,sin(uitv.x*5.+1.)*sin(uitv.z*6.+tijd*.05)); lucht=mix(lucht,vec3(1.),wolk*.5); k*=mix(vec3(1.),vec3(.16,.26,.52)+vec3(.34,.22,.05)*lampen,nacht); lucht=mix(lucht,mix(vec3(.62,.30,.30),vec3(.05,.08,.30),smoothstep(.0,.6,uitv.y)),nacht);
+        float raakt=smoothstep(0.,.25,sd(vP.xz+uitv.xz/max(.05,uitv.y)*boven*.8,in_)); lucht=mix(lucht,ringK(stapH*(ringen-.5))*mix(.9,.3,nacht),raakt);
+        k=mix(k,lucht,min(1.,F*1.5)); k+=vec3(1.,.97,.88)*pow(max(0.,dot(uitv,zon)),420.)*5.*(1.-raakt*.7)*(1.-nacht); if(nacht*lampen>.01){ vec3 o=vP+vec3(0.,diep,0.); k+=(snoer(o,uitv,-5.4,9.4)+snoer(o,uitv,3.4,9.9))*nacht*lampen*.5*(1.-raakt); }
+        float om=texture2D(drijft,vec2(q.x,1.-q.y)).g; k+=vec3(.5,.6,.6)*smoothstep(.13,.0,abs(s0+.02))*.35*(1.-.8*nacht); k+=.22*om*(1.-.8*nacht); k+=vec3(.8,.9,.9)*smoothstep(.16,.5,g.r)*.5;
         gl_FragColor=vec4(k,1.);
         #include <colorspace_fragment>
       }` });
@@ -208,28 +211,13 @@ export const maakSlang = (punten: [number, number, number][], dik: number, kleur
   const c = new THREE.CatmullRomCurve3(punten.map((p) => new THREE.Vector3(...p)), false, "catmullrom", 0.5); const t = doek2d(8, 64); t.fillStyle = kleur; t.fillRect(0, 0, 8, 64); if (streep) { t.fillStyle = streep; t.fillRect(0, 6, 8, 9); t.fillRect(0, 38, 8, 9); } const m = new THREE.Mesh(new THREE.TubeGeometry(c, 160, dik, 14), new THREE.MeshPhysicalMaterial({ map: alsTextuur(t), roughness: 0.4, clearcoat: 0.5 })); m.castShadow = m.receiveShadow = true; return m;
 };
 
-/* ---------- terras ---------- */
-export function maakTerras(grond: THREE.Color) {
-  const u = { grond: { value: grond }, mid: { value: new THREE.Vector3(0, 0, 14) } };
-  const tegel = new THREE.Mesh(new THREE.PlaneGeometry(260, 420).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ uniforms: u, toneMapped: false,
-    vertexShader: "varying vec2 v; void main(){ vec4 w=modelMatrix*vec4(position,1.); v=w.xz; gl_Position=projectionMatrix*viewMatrix*w; }",
-    fragmentShader: `uniform vec3 grond,mid; varying vec2 v; float h(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }
-      float r(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y); }
-      void main(){ vec2 t=v/${TEGEL.toFixed(2)}+.5, i=floor(t), f=abs(fract(t)-.5); float aa=fwidth(t.x)+fwidth(t.y), dv=.5-max(f.x,f.y)+(r(v*7.)-.5)*.006, voeg=1.-smoothstep(.011,.018+aa*.6,dv), kant=1.-smoothstep(.015,.05+aa,dv), ver=1.-smoothstep(mid.z*.55,mid.z,length(v-mid.xy));
-        float k=(h(i+40.)-.5)*.075+(r(v*1.7)-.5)*.05+(r(v*26.)-.5)*.07*(1.-smoothstep(.02,.08,aa)); vec3 c=grond*(1.+k*ver); c*=1.+.06*kant*ver; c=mix(c,grond*vec3(.70,.74,.66),voeg*ver*.6); gl_FragColor=vec4(c,1.);
-        #include <colorspace_fragment>
-      }` }));
-  const schaduw = new THREE.Mesh(tegel.geometry, new THREE.ShadowMaterial({ color: "#2b1d5c", opacity: 0.34 })); schaduw.position.y = 0.004; schaduw.receiveShadow = true;
-  const groep = new THREE.Group(); groep.add(tegel, schaduw); return { groep, u };
-}
-
 /* ---------- spetters en natte plekken ---------- */
 export function maakSpetters(n: number, grondHoogte: (x: number, z: number) => "tegel" | "water") {
   const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshPhysicalMaterial({ color: "#d8f4ff", roughness: 0.05, clearcoat: 1, emissive: "#8fdcf5", emissiveIntensity: 0.35, transparent: true, opacity: 0.86 }), n), P = new Float32Array(n * 7), o = new THREE.Object3D(), op = new THREE.Vector3(0, 1, 0), rv = new THREE.Vector3(); mesh.frustumCulled = false; mesh.castShadow = true; let w = 0, leeft = 0;
   const NN = 260, natA = new THREE.InstancedBufferAttribute(new Float32Array(NN * 2), 2), vlak = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2); vlak.setAttribute("staat", natA); let wn = 0;
   const nat = new THREE.InstancedMesh(vlak, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2,
     vertexShader: "attribute vec2 staat; varying vec2 v; varying vec2 s; void main(){ v=position.xz; s=staat; gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.); }",
-    fragmentShader: "varying vec2 v; varying vec2 s; void main(){ float a=atan(v.y,v.x), r=length(v)+.10*sin(a*3.+s.y)+.07*sin(a*7.+s.y*2.3)+.04*sin(a*13.-s.y); float d=smoothstep(s.x*.9,s.x*.9-.12,r)*min(1.,s.x*2.5); if(d<.01) discard; gl_FragColor=vec4(.10,.07,.26,d*.27); }" }), NN); nat.frustumCulled = false; nat.position.y = 0.009; o.scale.setScalar(0); o.updateMatrix(); for (let i = 0; i < n; i++) mesh.setMatrixAt(i, o.matrix); for (let i = 0; i < NN; i++) nat.setMatrixAt(i, o.matrix);
+    fragmentShader: "varying vec2 v; varying vec2 s; void main(){ float a=atan(v.y,v.x), r=length(v)+.10*sin(a*3.+s.y)+.07*sin(a*7.+s.y*2.3)+.04*sin(a*13.-s.y); float d=smoothstep(s.x*.9,s.x*.9-.12,r)*min(1.,s.x*2.5); if(d<.01) discard; gl_FragColor=vec4(.06,.06,.03,d*.34); }" }), NN); nat.frustumCulled = false; nat.position.y = 0.009; o.scale.setScalar(0); o.updateMatrix(); for (let i = 0; i < n; i++) mesh.setMatrixAt(i, o.matrix); for (let i = 0; i < NN; i++) nat.setMatrixAt(i, o.matrix);
   const plek = (x: number, z: number, r: number) => { o.position.set(x, 0, z); o.quaternion.identity(); o.scale.setScalar(r); o.updateMatrix(); nat.setMatrixAt(wn, o.matrix); natA.setXY(wn, 1, Math.random() * 6.3); wn = (wn + 1) % NN; nat.instanceMatrix.needsUpdate = true; };
   return { mesh, nat, plek,
     spat(x: number, y: number, z: number, vx: number, vy: number, vz: number, r: number) { const i = w * 7; P.set([x, y, z, vx, vy, vz, r], i); w = (w + 1) % n; leeft = 4; },

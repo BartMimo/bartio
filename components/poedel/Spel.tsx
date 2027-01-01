@@ -14,7 +14,7 @@ function Houd({ aan, uit, children }: { aan(): void; uit(): void; children: Reac
 
 export function Pompen() {
   const { wereld, stand } = usePoedel(), d = stand.druk;
-  const [kop, tekst] = d < 3 ? ["Drie lagen. Drie ventielen.", "Houd de knop vast en pomp hem op, van onder naar boven."] : d < 40 ? ["De onderste laag staat.", "Elke laag heeft een eigen ventiel, dus je doet ze één voor één."] : d < 75 ? ["Halverwege.", "Nu niet stoppen, er kijken kinderen."] : d < 99 ? ["Nog een paar keer.", "De blauwe rand is het laatst aan de beurt."] : ["Strak.", "Dopjes dicht. Nu mag er water in."];
+  const [kop, tekst] = d < 3 ? ["Drie lagen. Drie ventielen.", "Tien uur, het gras is nog nat. Houd de knop vast en pomp hem op, van onder naar boven."] : d < 40 ? ["De onderste laag staat.", "Elke laag heeft een eigen ventiel, dus je doet ze één voor één."] : d < 75 ? ["Halverwege.", "Nu niet stoppen, er kijken kinderen."] : d < 99 ? ["Nog een paar keer.", "De blauwe rand is het laatst aan de beurt."] : ["Strak.", "Dopjes dicht. Nu mag er water in."];
   return (
     <div className="paneel zij links meet alleen3d">
       <div className="zegt" aria-live="polite"><h2>{kop}</h2><p>{tekst}</p></div>
@@ -52,4 +52,5 @@ export function Vullen() {
     </div>
   );
 }
+export const Lampjes = () => { const { wereld, stand } = usePoedel(); return <button className="link alleen3d" aria-pressed={stand.lamp} onClick={() => wereld.current?.lampjes()}>{stand.lamp ? "Lampjes uit" : "Lampjes aan"}</button>; };
 export const Nogeens = () => { const { wereld } = usePoedel(); return <button className="link alleen3d" onClick={() => wereld.current?.bommetje()}>Nog een bommetje</button>; };

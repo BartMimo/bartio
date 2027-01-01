@@ -8,7 +8,7 @@ import { euro } from "@/lib/schenk/winkel";
 export function Product() {
   const [n, zetN] = useState(1), { erbij } = useMandje(), l = liters(bad);
   return (
-    <div className="product-in">
+    <div className="product-in foto-gras">
       <Kijker />
       <div className="product-tekst"><h1>Opblaasbad met zeedieren</h1><p className="groot">{bad.b} bij {bad.d} bij {bad.hoog} cm. Ruimte voor meer dan één kind, en hij past op een gewoon terras.</p>
         <p className="prijs"><strong>{euro(PRIJS)}</strong> inclusief btw</p>
@@ -38,7 +38,7 @@ export function Past() {
   const [b, zetB] = useState(11), [d, zetD] = useState(7), [p, q] = TEGELS, recht = p <= b && q <= d, dwars = !recht && q <= b && p <= d;
   const schuif = (naam: string, w: number, zet: (n: number) => void, max: number) => <label><span>{naam}</span><output>{w} tegels</output><input type="range" min={3} max={max} value={w} onChange={(e) => zet(+e.target.value)} /></label>;
   return (
-    <section className="past" id="past">
+    <section className="past foto-gras" id="past">
       <div><h2>Past hij? Tel je tegels.</h2><p>Een gewone terrastegel is 30 bij 30 cm. Loop naar buiten, tel, en schuif.</p>
         <div className="schuiven">{schuif("Breed", b, zetB, 14)}{schuif("Diep", d, zetD, 10)}</div>
         <p className="antwoord" aria-live="polite">{recht || dwars ? <><strong>Hij past{dwars ? ", een kwartslag gedraaid" : ""}.</strong> Hij neemt {p} bij {q} tegels in.</> : <><strong>Dit wordt krap.</strong> Je hebt {p} bij {q} tegels nodig. Op het gras kan ook.</>}</p></div>

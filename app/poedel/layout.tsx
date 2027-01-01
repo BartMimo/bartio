@@ -6,7 +6,7 @@ import { MandjeRond } from "@/components/schenk/Mandje";
 import { poedel } from "@/lib/schenk/winkel";
 
 const titel = "Poedel | Opblaasbad van 245 × 145 × 60 cm", omschrijving = "Opblaasbad met zeedieren voor op je terras. Drie lagen, elk met een eigen ventiel. € 50,00.";
-export const viewport: Viewport = { themeColor: "#f9c3cf" };
+export const viewport: Viewport = { themeColor: "#28531b" };
 export const metadata: Metadata = {
   title: { default: titel, template: "%s | Poedel" }, description: omschrijving, robots: { index: false, follow: false }, icons: { icon: "/poedel/icoon.png", apple: "/poedel/icoon.png" },
   openGraph: { type: "website", locale: "nl_NL", siteName: "Poedel", title: titel, description: omschrijving, images: [{ url: "/poedel/deelbeeld.jpg", width: 1200, height: 630, alt: "Opgeblazen letters die het woord poedel vormen, drijvend in een opblaasbad" }] },

@@ -12,4 +12,4 @@ export const KRAAN = 15;
 export const vultijd = (l: number) => { const m = Math.round(l / KRAAN / 5) * 5, r = m % 60, u = Math.floor(m / 60); return u ? `${u} uur${r ? ` en ${r} minuten` : ""}` : `${r} minuten`; };
 export const TEGELS = [Math.ceil(bad.b / 30), Math.ceil(bad.d / 30)];
 /** Kleuren gemeten van de productfoto. */
-export const KLEUR = { rand: "#2b5cf0", wand: "#a5dcf8", bodem: "#2f66f2", grond: "#f9c3cf", rood: "#d3202a", geel: "#ffd83a", roze: "#f59be8" };
+export const KLEUR = { rand: "#2b5cf0", wand: "#a5dcf8", bodem: "#2f66f2", rood: "#d3202a", geel: "#ffd83a", roze: "#f59be8" };

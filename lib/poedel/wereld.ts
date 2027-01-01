@@ -1,29 +1,45 @@
 import * as THREE from "three";
 import { alsTextuur, clamp, doek2d, maakToneel, naar, pose, smoothstep, studio, type Pose, type Raak } from "@/lib/schenk/toneel";
 import { KLEUR, bad, liters } from "./badjes";
-import { LAMPEN, U, ZON, laadLetters, laadPrint, laadVormen, maakBad, maakEend, maakMeloen, maakPomp, maakSlang, maakSpetters, maakTerras, maakWater, opDrijflaag, vinyl, type BadModel, type Water } from "./model";
+import { LAMPEN, U, ZON, laadLetters, laadPrint, laadVormen, maakBad, maakEend, maakMeloen, maakPomp, maakSlang, maakSpetters, maakWater, opDrijflaag, vinyl, LAMPAAN, NACHT, type BadModel, type Water } from "./model";
+import { Daglicht, LICHT, badVlak, maakBladschaduw, maakBloemen, maakEmmer, maakGrond, maakHanddoek, maakHuizen, maakLampjes, maakLoof, maakLucht, maakMadelief, maakParasol, maakSchutting, maakSlippers, maakStrandbal, maakWas, terrasVlak } from "./tuin";
 
-export type Melding = { laden?: number; toon?: number; druk?: number; liter?: number; stroomt?: boolean };
-export type Wereld = { toon(i: number): void; pomp(aan: boolean): void; leeg(): void; kraan(aan: boolean): void; leegWater(): void; bommetje(): void; stop(): void };
+export type Melding = { laden?: number; toon?: number; druk?: number; liter?: number; stroomt?: boolean; lamp?: boolean };
+export type Wereld = { toon(i: number): void; pomp(aan: boolean): void; leeg(): void; kraan(aan: boolean): void; leegWater(): void; bommetje(): void; lampjes(): void; stop(): void };
 
-/** Eén groot terras. Bij het scrollen vlieg je van plek naar plek, steeds verder naar voren. */
-const Z: Record<string, number> = { start: 0, pompen: 42, maat: 84, vullen: 130, bommetje: 172 };
+/** Eén lange tuin, van ochtend tot avond. Bij het scrollen vlieg je van plek naar plek. De avond speelt op de plek van het bommetje. */
+const Z: Record<string, number> = { start: 0, pompen: 46, maat: 92, vullen: 138, bommetje: 184 }, hier = (id: string) => (id === "avond" ? "bommetje" : id);
 type Drijver = { o: THREE.Object3D; x: number; z: number; y: number; vx: number; vz: number; vy: number; hoek: number; vh: number; r: number; th?: [number, number, number]; kx: number; kz: number; diepte: number; licht: number };
 type Plek = { id: string; m: BadModel; w: Water; drijvers: Drijver[] };
 
 export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) => void): Promise<Wereld> {
   meld({ laden: 0.1 }); const T = maakToneel(canvas, 1.04), { scene, renderer } = T; renderer.shadowMap.enabled = true; scene.environment = studio(renderer, "#a9c6dd", LAMPEN); scene.environmentIntensity = 0.72;
   const [vormen, print] = await laadLetters().then(() => Promise.all([laadVormen(), laadPrint()])); meld({ laden: 0.35 });
-  const grond = new THREE.Color(KLEUR.grond), LK = [KLEUR.rood, KLEUR.geel, KLEUR.roze]; scene.background = grond; let keus = 0;
-  const zon = new THREE.DirectionalLight(0xfff0d6, 3.1); zon.castShadow = true; zon.shadow.mapSize.set(2048, 2048); Object.assign(zon.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 70 }); zon.shadow.radius = T.tik ? 4 : 2.5; zon.shadow.normalBias = 0.04; zon.shadow.bias = -0.0005; scene.add(zon, zon.target, new THREE.HemisphereLight(0xdcefff, 0xffd9c9, 0.7));
-  const terras = maakTerras(grond); scene.add(terras.groep); const groepen: Record<string, THREE.Group> = {}; for (const k in Z) { const g = new THREE.Group(); g.position.z = Z[k]; scene.add(g); groepen[k] = g; }
+  const LK = [KLEUR.rood, KLEUR.geel, KLEUR.roze]; let keus = 0;
+  const zon = new THREE.DirectionalLight(0xfff0d6, 3.1); zon.castShadow = true; zon.shadow.mapSize.set(2048, 2048); Object.assign(zon.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 90 }); zon.shadow.radius = T.tik ? 4 : 2.5; zon.shadow.normalBias = 0.04; zon.shadow.bias = -0.0005; const half = new THREE.HemisphereLight(0xdcefff, 0x8fae62, 0.9), lucht = maakLucht(), zonOud = ZON.clone(), dag = new Daglicht(scene, zon, half, lucht); scene.add(zon, zon.target, half, lucht.mesh);
+  const vlakken = [badVlak(0, Z.start, bad.b, bad.d), badVlak(0, Z.vullen, bad.b, bad.d), badVlak(0, Z.bommetje, bad.b, bad.d), badVlak(0, Z.pompen, bad.b, bad.d), badVlak(0, Z.maat, bad.b, bad.d)], terrassen = [terrasVlak(3.75, Z.pompen, 15, 11), terrasVlak(-3.75, Z.maat, 15, 9)];
+  const grond = maakGrond(vlakken, terrassen, !T.tik); scene.add(grond.groep, maakMadelief([...vlakken, ...terrassen], -16, 200, 760)); const blad = maakBladschaduw(T.tik ? 200 : 320); scene.add(blad); const groepen: Record<string, THREE.Group> = {}; for (const k in Z) { const g = new THREE.Group(); g.position.z = Z[k]; scene.add(g); groepen[k] = g; }
   const plekken: Plek[] = [], maakPlek = (id: string) => { const m = maakBad(bad, print), w = maakWater(m); groepen[id].add(m.groep); const p: Plek = { id, m, w, drijvers: [] }; plekken.push(p); return p; };
   const drijf = (p: Plek, o: THREE.Object3D, x: number, z: number, r: number, diepte: number, extra: Partial<Drijver> = {}) => { const d: Drijver = { o, x, z, y: 0, vx: 0, vz: 0, vy: 0, hoek: 0, vh: 0, r, kx: 0, kz: 0, diepte, licht: 1, ...extra }; p.m.groep.add(o); p.drijvers.push(d); return d; };
+
+  /* spullen in de tuin */
+  const leg = (id: string, o: THREE.Object3D, x: number, z: number, draai = 0, y = 0) => { o.position.x = x; o.position.z = z; o.position.y += y; o.rotation.y += draai; groepen[id].add(o); return o; };
+  const rood: [string, number][] = [["#e8262f", 1], ["#fff6ea", 1]], geel: [string, number][] = [["#ffc914", 3], ["#fff6ea", 1], ["#ff7a2e", 1], ["#fff6ea", 1]], blauw: [string, number][] = [["#1c67e8", 2], ["#fff6ea", 1], ["#19a7a0", 1], ["#fff6ea", 1]];
+  const startLos = [leg("start", maakParasol(), 12.6, -7.6, 0.2), leg("start", maakHanddoek(geel, 3), -10.6, 1.6, 0.24), leg("start", maakStrandbal(), -9.4, -5.6), leg("start", maakSlippers("#19a7a0", "#ffffff"), 9.2, 3.2, -0.5), leg("start", maakEmmer(), 8.4, -1.2, 0.6)];
+  leg("pompen", maakSlippers("#ffc914", "#e8262f"), 8.6, -3.6, 0.9, -0.2); leg("pompen", maakStrandbal(), -9.4, -7); leg("pompen", maakHanddoek(blauw, 3), 15.6, -4, -0.2);
+  leg("maat", maakStrandbal(0.95), 5.4, -5.4); leg("maat", maakHanddoek(rood, 8), -14.4, -3, 0.16); leg("maat", maakSlippers("#19a7a0", "#ffffff"), 8.4, 6.4, 0.4);
+  leg("vullen", maakHanddoek(rood, 8), 11.6, -6.6, 0.5); leg("vullen", maakSlippers("#e8262f", "#ffffff"), -8.6, 3.6, 0.7); leg("vullen", maakEmmer("#1c67e8", "#ffffff"), -8.4, -2.4); leg("vullen", maakStrandbal(), 8.8, 5.6);
+  const achter = new THREE.Group(), huizen = maakHuizen(7), was = maakWas(25, 8.4), lampjes = maakLampjes(30), randBloem: [number, number, number, number, string][] = []; groepen.bommetje.add(achter, was.groep, lampjes.groep); was.groep.position.set(0.5, 0, -8.2);
+  const heg = maakSchutting(74, 7.6); heg.position.z = -14; huizen.groep.position.set(3, 0, -48); huizen.groep.scale.setScalar(0.74); achter.add(heg, huizen.groep, maakLoof([[-21, 11, -19, 5.6], [-16, 14, -20, 4.4], [-25, 14.5, -20, 4.8], [21, 11.5, -19, 5.4], [26, 14, -20, 5], [17, 9.5, -18, 3.6]], T.tik ? 5200 : 9000, ["#3f7d26", "#55942e", "#2f6a22", "#79ab3a"], 1.15));
+  const struik: [number, number, number, number, number?][] = Array.from({ length: 15 }, (_, i) => { const x = -31.5 + i * 4.5, r = 1.7 + ((i * 7) % 5) * 0.24; return [x, r * 0.62, -12.1 + (i % 2) * 0.5, r, 0.9]; }); achter.add(maakLoof(struik, T.tik ? 5200 : 10500, ["#3c7a2c", "#4f8f33", "#2c6428", "#6aa03c"], 0.46));
+  struik.forEach(([x, y, z, r], i) => { for (let k = 0; k < 26; k++) { const a = Math.random() * Math.PI, e = Math.random() * 1.2; randBloem.push([x + Math.cos(a) * Math.cos(e) * r * 1.08, y + Math.sin(e) * r * 0.98, z + Math.sin(a) * Math.cos(e) * r * 1.08, 0.42 + Math.random() * 0.3, ["#ff6fb5", "#ffffff", "#ffd23a", "#ff5a4a"][i % 4]]); } }); const rb = maakBloemen(randBloem); achter.add(rb);
+  leg("bommetje", maakHanddoek(blauw, 3), 12.4, -1.6, 0.5); leg("bommetje", maakParasol(), 15.4, -4.6, 0.3).scale.setScalar(0.84); leg("bommetje", maakStrandbal(), -9.6, 2.8); leg("bommetje", maakSlippers("#ffc914", "#1c67e8"), 8.6, 1.6, 0.5); leg("bommetje", maakEmmer("#e8262f", "#ffffff"), -8.2, -1.6);
+  let lampAan = true, lampNu = 0;
 
   /* 1. de letters drijven in het grootste badje */
   const held = maakPlek("start"), letters = [..."poedel"].map((l, i) => { const v = vormen[l], mat = vinyl(LK[i % 3]); const m = new THREE.Mesh(v.geo, mat), g = new THREE.Group(); g.add(opDrijflaag(m)); return { d: drijf(held, g, 0, 0, 0.5, 0.1), m, v: v.info }; });
   const zetLetters = (smal: boolean) => {
-    const s = smal ? 1.3 : 1.36, rijen = smal ? [letters.slice(0, 3), letters.slice(3)] : [letters]; held.m.groep.rotation.y = smal ? -Math.PI / 2 : 0;
+    const s = smal ? 1.3 : 1.36, rijen = smal ? [letters.slice(0, 3), letters.slice(3)] : [letters]; held.m.groep.rotation.y = smal ? -Math.PI / 2 : 0; vlakken[0].copy(badVlak(0, Z.start, bad.b, bad.d, smal)); const [pa, hd, bl, sl, em] = startLos; if (smal) { pa.position.set(8.6, 0, -10.5); hd.position.set(-6.6, 0, 3); bl.position.set(-5.6, 0, -5.8); sl.position.set(5.4, 0, 3.4); em.position.set(5.2, 0.05, -2); } else { pa.position.set(14.6, 0, -2.6); hd.position.set(-10.6, 0, 1.6); bl.position.set(-9, 0, -3.4); sl.position.set(8.9, 0, 4.4); em.position.set(-8.6, 0.05, 6); }
     rijen.forEach((rij, ri) => { const gat = 0.1 * s, br = rij.reduce((n, l) => n + (l.v.hi[0] - l.v.lo[0]) * s + gat, -gat); let x = -br / 2; rij.forEach((l) => { const w = (l.v.hi[0] - l.v.lo[0]) * s, cx = x + w / 2, cz = -(l.v.y - 0.64) * s + (smal ? (ri ? 2.15 : -1.45) : 0.15); x += w + gat; l.m.scale.setScalar(l.v.maat * s); l.d.r = Math.min(w, (l.v.hi[1] - l.v.lo[1]) * s) * 0.47;
         // smal: het badje ligt een kwartslag gedraaid, dus de letters draaien terug
         const th: [number, number, number] = smal ? [cz, -cx, Math.PI / 2] : [cx, cz, 0]; l.d.th = th; l.d.x = th[0]; l.d.z = th[1]; l.d.hoek = th[2]; }); });
@@ -67,16 +83,17 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
 
   /* ---------- camera ---------- */
   function stand(id: string): Pose {
-    const z = Z[id], s = T.smal;
+    const z = Z[hier(id)], s = T.smal;
     switch (id) {
       case "pompen": return s ? T.pas(id, 17.2, 10, 1.9, 1, z + 0.4, 0.05, 0.72) : pose(24, 0.2, 22.5, 1.9, 0.5, z + 0.3, 0.19, 0);
-      case "maat": { const h = [0.02, -0.5, -0.34][keus]; return s ? T.pas(id, [14.4, 17, 18.6][keus], 10.4, [0, -1.6, -2.1][keus], 0.6, z + 0.6, h, [0.86, 0.9, 0.42][keus]) : pose([20, 22.5, 36.5][keus], h, [22.5, 26, 13][keus], [0, -2.1, -2][keus], 0.5, z + 0.9, -0.205, 0); }
+      case "maat": { const h = [0.02, -0.5, -0.34][keus]; return s ? T.pas(id, [14.4, 17, 18.6][keus], 10.4, [0, -1.6, -2.1][keus], 0.6, z + 0.6, h, [0.86, 0.9, 0.42][keus]) : pose([20, 22.5, 36.5][keus], h, [22.5, 26, 15.5][keus], [0, -2.1, -2][keus], 0.5, z + 0.9, -0.205, 0); }
       case "vullen": return s ? T.pas(id, 14, 9, 0.7, 1, z, -0.05, 0.8) : pose(18, -0.18, 22.5, 0.4, 0.6, z, 0.2, 0);
-      case "bommetje": return s ? T.pas(id, 13.4, 11, 0, 1.6, z, 0, 0.62) : pose(24, 0, 17, 0, 0.6, z + 0.6, 0, 0.1);
+      case "bommetje": return s ? T.pas(id, 14.4, 16, 0, 5.4, z, 0, 0.17) : pose(31, 0.08, 5.4, 0, 5.6, z, 0, 0.07);
+      case "avond": return s ? T.pas(id, 13.6, 16, 0, 5.6, z, -0.1, 0.14) : pose(28.5, -0.12, 4.2, 0, 5.7, z, -0.05, 0.085);
       default: return s ? T.pas(id, 7.7, 12.6, 0, 1.2, z, 0, 1.12) : pose(13, 0, 21.5, 0, 0.6, z + 0.6, 0, 0.075);
     }
   }
-  const L = { h: 0, dx: 0, dz: 0 }, q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), op = new THREE.Vector3(0, 1, 0), nrm = new THREE.Vector3();
+  const raamAan = new THREE.Color("#ffc46b"), raamUit = new THREE.Color("#232d55"), L = { h: 0, dx: 0, dz: 0 }, q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), op = new THREE.Vector3(0, 1, 0), nrm = new THREE.Vector3();
 
   function dobber(p: Plek, dt: number, nu: number) {
     const peilY = p.w.mesh.visible ? p.w.mesh.position.y : -1, m = p.m.binnen;
@@ -93,12 +110,14 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
     });
   }
 
-  let dicht = "start"; const middenX = new THREE.Vector3(), zicht: Record<string, number> = { start: 17, pompen: 15, maat: 15, vullen: 15, bommetje: 19 };
-  function stap(dt: number, nu: number, id: string, duur: number) {
-    T.kamer(KLEUR.grond);
-    const cz = T.camera.position.z; dicht = id; for (const k in Z) groepen[k].visible = k === id || Math.abs(Z[k] - cz + 14) < 34;
-    zon.target.position.set(id === "pompen" ? 1.5 : 0, 0, Z[id]); zon.position.copy(zon.target.position).addScaledVector(ZON, 34);
-    middenX.set(zon.target.position.x, 0, Z[id]); terras.u.mid.value.set(middenX.x, middenX.z, naar(terras.u.mid.value.z, zicht[id], dt, 3));
+  let dicht = "start";
+  function stap(dt: number, nu: number, echt: string, duur: number) {
+    const id = hier(echt), avond = echt === "avond"; T.kamer(LICHT[echt].kamer); dag.stap(echt, dt); ZON.copy(dag.nu.zon); NACHT.value = dag.nu.nacht; lampNu = naar(lampNu, avond && lampAan && duur > 0.5 ? 1 : 0, dt, 3); LAMPAAN.value = lampNu;
+    const cz = T.camera.position.z; dicht = id; for (const k in Z) groepen[k].visible = k === id || Math.abs(Z[k] - cz + 14) < 36;
+    zon.target.position.set(id === "pompen" ? 1.5 : 0, 0, Z[id]); zon.position.copy(zon.target.position).addScaledVector(ZON, 44);
+    grond.u.tijd.value = lucht.u.tijd.value = nu; lucht.mesh.position.copy(T.camera.position); grond.u.mid.value.set(0, cz - (id === "bommetje" ? 21 : 13) + (T.smal ? 2 : 0));
+    blad.position.copy(zon.target.position).addScaledVector(ZON, 20); blad.position.x += T.smal ? -6 : id === "start" ? -8 : -11; blad.position.z += id === "bommetje" ? 2 : -3; blad.rotation.set(Math.sin(nu * 0.7) * 0.02, Math.sin(nu * 0.31) * 0.035, Math.sin(nu * 0.9) * 0.02); blad.position.x += Math.sin(nu * 0.8) * 0.18;
+    if (groepen.bommetje.visible) { const op = smoothstep(cz, Z.bommetje + 6, Z.bommetje + 19); achter.visible = op > 0.01; achter.scale.y = Math.max(0.01, op); was.stap(nu, dt); lampjes.zet(lampNu, dag.nu.nacht, nu); huizen.ramen.color.set("#9fc4dc").lerp(raamAan, dag.nu.nacht); huizen.donker.color.set("#7fa9c4").lerp(raamUit, dag.nu.nacht); }
 
     lijnen.forEach((l, i) => { const o = naar(l.mat.opacity, i === keus ? 1 : 0, dt, 7); l.mat.opacity = l.tekst.opacity = o; });
     /* 2 */
@@ -121,20 +140,20 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
     const li = Math.round(((peil / VOL) * VOL_L) / 10) * 10; if (li !== gemeldL) { gemeldL = li; meld({ liter: li }); }
 
     /* 5 */
-    if (id === "bommetje" && duur > 0.7 && !gevallen) { gevallen = true; bom(); }
-    if (valt) { meloen.vy -= 34 * dt; meloen.y += meloen.vy * dt; meloen.hoek += dt * 2; if (meloen.y < bo.w.mesh.position.y + 0.2) { valt = false; meloen.licht = 1; meloen.vy = -9; const n = T.tik ? 260 : 520; bo.w.golven.duw(meloen.x, meloen.z, 1.15, -26); plons(bo, meloen.x, meloen.z, n * 0.6, 12.5, 0.9); plons(bo, meloen.x, meloen.z, n * 0.4, 8.5, 1.3); for (const d of bo.drijvers) if (d !== meloen) { const a = Math.hypot(d.x - meloen.x, d.z - meloen.z) || 1; d.vx += ((d.x - meloen.x) / a) * 3; d.vz += ((d.z - meloen.z) / a) * 3; d.vy += 5; } } }
+    if (echt === "bommetje" && duur > 0.7 && !gevallen) { gevallen = true; bom(); }
+    if (valt) { meloen.vy -= 34 * dt; meloen.y += meloen.vy * dt; meloen.hoek += dt * 2; if (meloen.y < bo.w.mesh.position.y + 0.2) { valt = false; meloen.licht = 1; meloen.vy = -9; was.stoot(); const n = T.tik ? 260 : 520; bo.w.golven.duw(meloen.x, meloen.z, 1.15, -26); plons(bo, meloen.x, meloen.z, n * 0.6, 12.5, 0.9); plons(bo, meloen.x, meloen.z, n * 0.4, 8.5, 1.3); for (const d of bo.drijvers) if (d !== meloen) { const a = Math.hypot(d.x - meloen.x, d.z - meloen.z) || 1; d.vx += ((d.x - meloen.x) / a) * 3; d.vz += ((d.z - meloen.z) / a) * 3; d.vy += 5; } } }
 
     for (const p of plekken) { if (!groepen[p.id].visible) continue; p.w.u.tijd.value = nu; if (p.id === id) p.w.golven.stap(dt); dobber(p, dt, nu); }
     spet.stap(dt, (x, z, r) => { const h = bij(x, z); if (h && h[0].w.mesh.visible) h[0].w.golven.duw(h[1].x, h[1].z, 0.22, -r * 9); });
   }
   let aangepompt = false, vorigeX = 0, vorigeZ = 0, laatstP: Plek | null = null;
   const vlak = new THREE.Mesh(new THREE.PlaneGeometry(400, 600).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ visible: false })); scene.add(vlak);
-  const waterPunt = (id: string, raak: Raak): [Plek, number, number] | null => { const ps = plekken.filter((p) => p.id === id && p.w.mesh.visible); for (const p of ps) { vlak.position.y = p.w.mesh.position.y; vlak.updateMatrixWorld(); const h = raak([vlak]); if (!h) return null; const b = bij(h.point.x, h.point.z); if (b && b[0] === p) return [p, b[1].x, b[1].z]; } return null; };
+  const waterPunt = (id: string, raak: Raak): [Plek, number, number] | null => { const ps = plekken.filter((p) => p.id === hier(id) && p.w.mesh.visible); for (const p of ps) { vlak.position.y = p.w.mesh.position.y; vlak.updateMatrixWorld(); const h = raak([vlak]); if (!h) return null; const b = bij(h.point.x, h.point.z); if (b && b[0] === p) return [p, b[1].x, b[1].z]; } return null; };
   const toon = (i: number) => { if (i !== keus) { keus = i; meld({ toon: i }); } };
 
   await T.start({
     plek: { start: 0 }, stand, stap,
-    warm() { for (const k in groepen) groepen[k].visible = true; straal.visible = true; vu.w.mesh.visible = true; stap(0.016, 0, "start", 0); for (const k in groepen) groepen[k].visible = true; for (const p of plekken) p.w.schaduw(renderer, scene); },
+    warm() { for (const k in groepen) groepen[k].visible = true; straal.visible = true; vu.w.mesh.visible = true; stap(0.016, 0, "start", 0); for (const k in groepen) groepen[k].visible = true; achter.visible = true; for (const p of plekken) p.w.schaduw(renderer, scene); },
     meet(smal) { zetLetters(smal); },
     teken() {
       // alleen het badje dat je ziet krijgt een nieuwe schaduw op de bodem
@@ -150,13 +169,13 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (m: Melding) =
       const [p, x, z] = w; if (laatstP === p) { const v = Math.min(1.2, Math.hypot(x - vorigeX, z - vorigeZ)); if (v > 0.02) { p.w.golven.duw(x, z, 0.42, -v * (e.pointerType === "mouse" ? 5.5 : 8)); for (const d of p.drijvers) { const a = Math.hypot(d.x - x, d.z - z); if (a < d.r + 0.35) { d.vx += (x - vorigeX) * 2.6; d.vz += (z - vorigeZ) * 2.6; d.vh += (x - vorigeX) * 0.5; } } } } laatstP = p; vorigeX = x; vorigeZ = z; return true;
     },
   });
-  held.w.golven.duw(-5, 2, 1.2, -6); T.kamer(KLEUR.grond); meld({ laden: 1 });
+  held.w.golven.duw(-5, 2, 1.2, -6); meld({ laden: 1 });
   return {
     toon,
     pomp(aan) { aangepompt = true; pompt = aan; loopt = false; if (aan && trap <= 0) trap = 1; },
     leeg() { aangepompt = true; loopt = true; drukDoel = 0; trap = 0; },
     kraan(aan) { aangeraakt = true; if (aan && peil >= VOL) return; stroom = aan; meld({ stroomt: aan }); },
     leegWater() { aangeraakt = true; peil = 0; vu.w.zet(0); stroom = false; meld({ stroomt: false }); },
-    bommetje: bom, stop: T.stop,
+    bommetje: bom, lampjes() { lampAan = !lampAan; meld({ lamp: lampAan }); }, stop() { T.stop(); ZON.copy(zonOud); NACHT.value = LAMPAAN.value = 0; },
   };
 }
