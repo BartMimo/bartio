@@ -8,6 +8,17 @@ export interface Werk {
 
 export const werk: Werk[] = [
   {
+    slug: "boekhouding", titel: "Boekhouding met AI", soort: "Eigen boekhoudprogramma, gekoppeld aan AI",
+    kort: "Mijn eigen administratie. Ik vraag mijn winst op in gewone taal en laat AI een bon verwerken.",
+    verhaal: [
+      "Dit programma heb ik voor mijn eigen bedrijf gemaakt. Het doet facturen, bonnen, bankafschriften en de btw per kwartaal. Via een koppeling kan AI meelezen en boeken.",
+      "Ik vraag bijvoorbeeld wat ik dit kwartaal verdiend heb, of geef een bon door die geboekt moet worden. Bij elke boeking van AI staat dat AI hem heeft gemaakt, en ik kan alles terugdraaien.",
+      "Voor de btw-aangifte laat het programma zien welke bedragen erin horen en welke boekingen nog iets missen.",
+    ],
+    techniek: "React en een database met een eigen koppeling voor Claude, de AI van Anthropic.", status: "Alleen voor eigen gebruik. Ik laat graag zien hoe het werkt.",
+    beeld: "/3d/vragen.webp", fase: "vragen", stil: "vragen",
+  },
+  {
     slug: "trico", titel: "Trico", soort: "App voor iPhone, Apple Watch en Android",
     kort: "Een trainingsapp die een plan voor zwemmen, fietsen en lopen maakt, tot aan de startlijn van je triatlon.",
     verhaal: [

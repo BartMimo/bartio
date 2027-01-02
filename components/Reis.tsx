@@ -17,7 +17,7 @@ export function Begin({ woord, kop, children }: { woord: string; kop: string; ch
   );
 }
 
-type SceneProps = { fase: string; id?: string; rechts?: boolean; speel?: string; beeld?: string; alt?: string; breed?: boolean; children: ReactNode; "data-samen"?: string };
+type SceneProps = { fase: string; id?: string; rechts?: boolean; speel?: string; beeld?: string; alt?: string; breed?: boolean; children: ReactNode; "data-samen"?: string; "data-vormen"?: string };
 export function Scene({ fase, id, rechts, speel = "1:4", beeld, alt, breed, children, ...rest }: SceneProps) {
   return (
     <section data-fase={fase} data-speel={speel} id={id} className={`scene${rechts ? " rechts" : ""}`} {...rest}>
@@ -46,7 +46,7 @@ export function Keuze({ kop, items, children }: { kop: string; items: string[][]
   );
 }
 
-export function Contact({ kop = "Wat zetten we ertussen?" }: { kop?: string }) {
+export function Contact({ kop = "Wat kost jullie te veel tijd?" }: { kop?: string }) {
   return (
     <section data-fase="contact" id="contact" className="contact" aria-labelledby="contact-kop">
       <div><h2 id="contact-kop">{kop}</h2><Naamveld /></div>

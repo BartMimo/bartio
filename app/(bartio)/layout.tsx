@@ -8,24 +8,12 @@ export const viewport: Viewport = { themeColor: "#1a7cf5" };
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bartio.nl"),
   title: {
-    default: "Bartio | Website, webshop of app laten bouwen",
+    default: "Bartio | Minder handwerk in je bedrijf met AI",
     template: "%s | Bartio",
   },
   description:
-    "Bart van Gemert ontwerpt en bouwt websites, webshops en apps voor iPhone, Apple Watch en Android. Je praat altijd met degene die het maakt.",
-  keywords: [
-    "website laten bouwen",
-    "webshop laten bouwen",
-    "app laten bouwen",
-    "iOS app ontwikkeling",
-    "Android app ontwikkeling",
-    "Next.js developer Nederland",
-    "SwiftUI developer",
-    "digitaal bureau Nederland",
-    "freelance webdeveloper",
-    "website bouwen Nederland",
-    "Bartio",
-  ],
+    "Bart van Gemert kijkt mee hoe je bedrijf werkt, wijst aan waar tijd weglekt en bouwt met AI de oplossing. Voor mkb-bedrijven in de regio Uden en daarbuiten.",
+  keywords: ["AI voor mkb", "processen automatiseren", "procesoptimalisatie", "AI-advies Uden", "AI-scan bedrijf", "administratie automatiseren", "website laten bouwen", "Bartio"],
   authors: [{ name: "Bartio", url: "https://www.bartio.nl" }],
   creator: "Bartio",
   alternates: {
@@ -36,9 +24,9 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     url: "https://www.bartio.nl",
     siteName: "Bartio",
-    title: "Bartio | Website, webshop of app laten bouwen",
+    title: "Bartio | Minder handwerk in je bedrijf met AI",
     description:
-      "Bart van Gemert ontwerpt en bouwt websites, webshops en apps voor iPhone, Apple Watch en Android. Je praat altijd met degene die het maakt.",
+      "Bart van Gemert kijkt mee hoe je bedrijf werkt, wijst aan waar tijd weglekt en bouwt met AI de oplossing. Voor mkb-bedrijven in de regio Uden en daarbuiten.",
     images: [
       {
         url: "/deelbeeld.jpg",
@@ -50,9 +38,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bartio | Website, webshop of app laten bouwen",
+    title: "Bartio | Minder handwerk in je bedrijf met AI",
     description:
-      "Bart van Gemert ontwerpt en bouwt websites, webshops en apps voor iPhone, Apple Watch en Android. Je praat altijd met degene die het maakt.",
+      "Bart van Gemert kijkt mee hoe je bedrijf werkt, wijst aan waar tijd weglekt en bouwt met AI de oplossing. Voor mkb-bedrijven in de regio Uden en daarbuiten.",
     images: ["/deelbeeld.jpg"],
   },
   icons: {
@@ -76,7 +64,7 @@ const jsonLd = {
   url: "https://www.bartio.nl",
   logo: "https://www.bartio.nl/logobartio2.png",
   description:
-    "Bart van Gemert ontwerpt en bouwt websites, webshops en apps voor iPhone, Apple Watch en Android. Je praat altijd met degene die het maakt.",
+    "Bart van Gemert kijkt mee hoe je bedrijf werkt, wijst aan waar tijd weglekt en bouwt met AI de oplossing. Voor mkb-bedrijven in de regio Uden en daarbuiten.",
   email: "info@bartio.nl",
   address: {
     "@type": "PostalAddress",
@@ -87,13 +75,7 @@ const jsonLd = {
   },
   founder: { "@type": "Person", name: "Bart van Gemert" },
   areaServed: "NL",
-  serviceType: [
-    "Website ontwikkeling",
-    "Webshop ontwikkeling",
-    "iOS app ontwikkeling",
-    "Android app ontwikkeling",
-    "Apple Watch app ontwikkeling",
-  ],
+  serviceType: ["Procesoptimalisatie met AI", "Automatisering van bedrijfsprocessen", "AI-advies", "Website ontwikkeling", "Webshop ontwikkeling", "App ontwikkeling"],
   sameAs: [],
 };
 

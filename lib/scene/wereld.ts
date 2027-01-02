@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { beeld, geladen, geladenBeelden, lak, ruit, studio } from "./materials";
 import { horloge, laptop, schermStuk, telefoon, tekstPaneel, type Scherm } from "./apparaten";
 import { laadFont, Woord } from "./woord";
+import { papieren, type Vorm } from "./papier";
 
 const { clamp, lerp, smoothstep } = THREE.MathUtils;
 const tussen = (p: number, a: number, b: number) => smoothstep(p, a, b);
@@ -117,10 +118,37 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
       return { id: "start", mid: [0, 0.62], haak: 1.8, gat: 0, diep: 0, vloer: -0.72, kleur: blauw, licht: true, wortel: start, woord: naam };
     },
     contact: () => {
-      const slot = wortel(); slot.add(jouw.groep); jouw.zet("jouw idee", false);
+      const slot = wortel(); slot.add(jouw.groep); jouw.zet("jouw zaak", false);
       return { id: "contact", mid: [0, 0.75], haak: 1.8, gat: 0, diep: 0, vloer: -0.5, kleur: blauw, licht: true, wortel: slot, woord: jouw };
     },
     over: () => ({ id: "over", mid: [0, 0], haak: 1.5, gat: 4.6, diep: 0, vloer: -2.2, kleur: wit, licht: false, rust: true }),
+    /* Papieren die vorm krijgen; data-vormen="documenten,contracten,..." bepaalt welke en in welke volgorde */
+    papier: (el) => {
+      const g = wortel(), pap = papieren((el.dataset.vormen ?? "documenten").split(",") as Vorm[]); g.add(pap.groep);
+      const kant = el.classList.contains("rechts") ? 1 : -1;
+      return { ...product(el, ["#eef5ff", "#b4cffa"], false), vloer: -1.9, wortel: g, tik: (p, t, open) => {
+        pap.tik(p, t, open); pap.groep.scale.setScalar(smal ? 0.8 : 1); pap.groep.position.y = drijf(t, 0.6);
+        pap.groep.rotation.set(0.04, kant * 0.2 + kijk.sleep + Math.sin(t * 0.45) * 0.04, 0);
+      } };
+    },
+    /* Vragen aan de eigen boekhouding: drie kaarten, om de beurt naar voren */
+    vragen: (el) => {
+      const g = wortel(), kaarten = ([[["Wat heb ik dit", "kwartaal verdiend?"], "#ffffff", "#06245a"], [["Boek deze bon", "van vandaag"], "#9fd6ff", "#06245a"], [["Hoeveel btw moet", "ik opzijzetten?"], "#06245a", "#ffffff"]] as [string[], string, string][]).map(([regels, vlak, inkt]) => {
+        const k = tekstPaneel(2.9, 1.16, 0.26, (c, b, h) => {
+          c.fillStyle = vlak; c.fillRect(0, 0, b, h); c.fillStyle = inkt; c.textBaseline = "middle"; c.font = `760 76px ${FONT}`;
+          regels.forEach((r, i) => c.fillText(r, 56, h / 2 + (i - 0.5) * 88));
+        }); g.add(k); return k;
+      });
+      const voor = [1, 0, 0];
+      return { ...product(el, ["#1a7cf5", "#003a94"], true), gat: 2.3, vloer: -1.9, wortel: g, tik: (p, t) => {
+        const actief = Math.round(p * 2);
+        g.rotation.set(0.03, (el.classList.contains("rechts") ? 1 : -1) * 0.28 + kijk.sleep, 0);
+        kaarten.forEach((k, i) => {
+          voor[i] += ((i === actief ? 1 : 0) - voor[i]) * 0.075; const v = voor[i];
+          k.position.set((i - 1) * 0.28, (1 - i) * 1.3 + drijf(t + i * 1.4), v * 1.3); k.rotation.set(0, 0, (i - 1) * -0.03 * (1 - v)); k.scale.setScalar(lerp(0.86, 1.02, v) * (smal ? 0.85 : 1));
+        });
+      } };
+    },
     lagen: (el) => {
       ["steps-leeg", "steps-dashboard"].forEach(beeld);
       const eigen = { samen: el.dataset.samen !== undefined };
@@ -477,7 +505,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
   const zichtbaar = () => { loopt = !document.hidden; vorige = performance.now(); }; document.addEventListener("visibilitychange", zichtbaar);
 
   return {
-    zetNaam: (s) => jouw.zet(s || "jouw idee"),
+    zetNaam: (s) => jouw.zet(s || "jouw zaak"),
     stop: () => {
       document.documentElement.classList.remove("kop-weg"); renderer.setAnimationLoop(null); spelers.forEach((s) => s?.stop()); kijker.disconnect(); removeEventListener("pointermove", beweeg); removeEventListener("pointerdown", neer); removeEventListener("pointerup", los); removeEventListener("pointercancel", los);
       document.removeEventListener("visibilitychange", zichtbaar); document.documentElement.removeEventListener("pointerleave", uitBeeld);

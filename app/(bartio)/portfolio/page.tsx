@@ -5,7 +5,7 @@ import { werk } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Werk",
-  description: "Apps, websites en webshops die Bart van Gemert heeft ontworpen en gebouwd, zoals Trico, Kortio en Social Steps.",
+  description: "Wat Bart van Gemert heeft gebouwd: een boekhouding met AI, apps zoals Trico, Kortio en Social Steps, en websites en webshops.",
   alternates: { canonical: "https://www.bartio.nl/portfolio" },
 };
 
@@ -13,7 +13,7 @@ export default function Portfolio() {
   return (
     <Reis>
       <Begin woord="Werk" kop="Dit heb ik gemaakt">
-        <p>Drie eigen apps die in de winkels staan, en websites en webshops. Sleep aan de apparaten om ze te draaien.</p>
+        <p>Mijn eigen boekhouding met AI, drie apps, en websites en webshops. Sleep aan de apparaten om ze te draaien.</p>
       </Begin>
       {werk.map((w, i) => (
         <Scene key={w.slug} fase={w.fase} rechts={i % 2 === 0} beeld={w.stil} alt={`${w.titel} in beeld`} breed={w.stil.startsWith("site")}>
