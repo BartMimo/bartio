@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { ruit } from "./materials";
 
 /** 24 vellen papier die door elkaar waaien en per proces een andere vorm aannemen. Vier soorten, zes van elk. */
-export type Vorm = "documenten" | "contracten" | "controles" | "klantvragen" | "cijfers";
+export type Vorm = "documenten" | "contracten" | "controles" | "klantvragen" | "cijfers" | "wolk";
 const AANTAL = 24, FONT = "Commissioner, sans-serif", B = 760, H = 1075;
 const INKT = "#06245a", ZACHT = "#4a6191";
 
@@ -36,6 +36,11 @@ const warboel = (i: number, t: number): Doel => {
 const STAVEN = [3, 4, 5, 5, 7], LEIDER = 1, AFWIJKEND = 8, glad = THREE.MathUtils.smoothstep;
 
 const vormen: Record<Vorm, (i: number, t: number) => Doel> = {
+  // Losse vellen die achter en naast het woord langs waaien
+  wolk: (i, t) => {
+    const h = ruis(i, 1) * 6.283 + t * (0.1 + ruis(i, 2) * 0.1), k = ruis(i, 4);
+    return { x: Math.cos(h) * (3.2 + ruis(i, 3) * 3), y: k * 1.75 - 0.15 + Math.sin(t * 0.8 + i) * 0.15, z: Math.sin(h) * 1.2 - 2.4, rx: Math.sin(t * 0.5 + i) * 0.7, ry: Math.sin(h * 1.5 + i) * 1.1, rz: Math.sin(t * 0.4 + i * 2) * 0.8, s: 0.8 + ruis(i, 6) * 0.35, bol: 1.1, kleur: "#5aa2ff" };
+  },
   // Elke soort op een eigen stapel
   documenten: (i) => {
     const soort = i % 4, k = Math.floor(i / 4);
@@ -45,7 +50,7 @@ const vormen: Record<Vorm, (i: number, t: number) => Doel> = {
   contracten: (i, t) => {
     if (i === LEIDER) return { ...plat, x: 0, y: -0.02, z: 1.1, rz: -0.02 + Math.sin(t * 0.6) * 0.008, s: 2.12, bol: 0.06, soort: 1 };
     const h = ((i - 12) / 12) * 1.25;
-    return { ...plat, x: Math.sin(h) * 2, y: Math.cos(h) * 1.9 - 1.2, z: -0.7 - (i % 4) * 0.12, rz: -h * 0.75, s: 1, soort: 1 };
+    return { ...plat, x: Math.sin(h) * 1.75, y: Math.cos(h) * 1.9 - 1.2, z: -0.7 - (i % 4) * 0.12, rz: -h * 0.75, s: 1, soort: 1 };
   },
   // Alles naast elkaar, één vel wijkt af
   controles: (i, t) => {
@@ -72,9 +77,9 @@ export function papieren(namen: Vorm[]) {
   geo.computeVertexNormals();
   const beelden = bladen.map(druk), wit = new THREE.Color("#fff"), kleur = new THREE.Color();
   const stof = { roughness: 0.85, metalness: 0, clippingPlanes: ruit, clipShadows: true };
-  const achter = new THREE.MeshStandardMaterial({ ...stof, color: "#dfe9fb", side: THREE.BackSide });
+  const achter = new THREE.MeshStandardMaterial({ ...stof, color: namen[0] === "wolk" ? "#4f97f5" : "#dfe9fb", side: THREE.BackSide });
   const vellen = Array.from({ length: AANTAL }, (_, i) => {
-    const g = new THREE.Group(), voor = new THREE.MeshStandardMaterial({ ...stof, map: beelden[i % 4], emissive: 0xffffff, emissiveMap: beelden[i % 4], emissiveIntensity: 0.2 });
+    const g = new THREE.Group(), voor = new THREE.MeshStandardMaterial({ ...stof, map: beelden[i % 4], emissive: 0xffffff, emissiveMap: beelden[i % 4], emissiveIntensity: namen[0] === "wolk" ? 0 : 0.2 });
     const a = new THREE.Mesh(geo, voor), b = new THREE.Mesh(geo, achter); a.castShadow = a.receiveShadow = true; g.add(a, b); groep.add(g);
     return { g, voor, nu: warboel(i, 0) };
   });
@@ -86,7 +91,7 @@ export function papieren(namen: Vorm[]) {
   });
 
   let laatst = -9, open0 = 0, sinds = 0, welke = -1;
-  const tik = (deel: number, t: number, open: number) => {
+  const tik = (deel: number, t: number, open: number, muis?: { x: number; y: number }) => {
     const opnieuw = t - laatst > 0.3 || open < 0.02, dt = Math.min(0.05, Math.max(0, t - laatst)); laatst = t;
     if (opnieuw) { open0 = t; welke = -1; vellen.forEach((v, i) => (v.nu = warboel(i, t))); strepen.forEach((s) => (s.scale.x = 0)); }
     const los = t - open0 < 1.5, k = los ? -1 : Math.round(deel * (namen.length - 1));
@@ -96,11 +101,14 @@ export function papieren(namen: Vorm[]) {
       const d = los ? warboel(i, t) : vormen[naam](i, t), n = v.nu, a = 1 - Math.exp(-dt * (3.4 + ruis(i, 7) * 2.6));
       // Bij elke nieuwe vorm dwarrelen de vellen eerst even op.
       const op = los ? 0 : vers * (ruis(i, 5) - 0.35);
+      // De muis blaast de vellen opzij.
+      let wx = 0, wy = 0, wz = 0;
+      if (muis) { const dx = n.x - muis.x, dy = n.y - muis.y, af = Math.hypot(dx, dy), kr = Math.max(0, 1 - af / 1.15) ** 2; if (kr) { wx = (dx / (af + 0.1)) * kr * 1.3; wy = (dy / (af + 0.1)) * kr * 1.3; wz = kr * 0.5; } }
       const sprong = naam === "klantvragen" && !los && Math.abs(d.x - n.x) > 3; if (sprong) n.x = d.x;
-      n.x += (d.x - n.x) * a; n.y += (d.y + op * 1.1 - n.y) * a; n.z += (d.z + op * 2 - n.z) * a;
+      n.x += (d.x + wx - n.x) * a; n.y += (d.y + op * 1.1 + wy - n.y) * a; n.z += (d.z + op * 2 + wz - n.z) * a;
       // Kortste kant op draaien
       const draai = (van: number, naar: number) => van + Math.atan2(Math.sin(naar - van), Math.cos(naar - van)) * a;
-      n.rx = draai(n.rx, d.rx + op); n.ry = draai(n.ry, d.ry + op); n.rz = draai(n.rz, d.rz + op * 0.6);
+      n.rx = draai(n.rx, d.rx + op - wy * 0.5); n.ry = draai(n.ry, d.ry + op + wx * 0.5); n.rz = draai(n.rz, d.rz + op * 0.6);
       n.s += (d.s - n.s) * a; n.bol += (d.bol - n.bol) * a;
       v.g.position.set(n.x, n.y, n.z); v.g.rotation.set(n.rx, n.ry, n.rz); v.g.scale.set(n.s, n.s, Math.max(0.01, n.s * n.bol));
       const vel = beelden[d.soort ?? i % 4]; if (v.voor.map !== vel) v.voor.map = v.voor.emissiveMap = vel;

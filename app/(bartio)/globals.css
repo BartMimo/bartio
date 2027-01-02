@@ -9,11 +9,11 @@ html[data-toon="donker"] { --tekst: var(--inkt); --rustig: var(--zacht); --knop:
 
 * { box-sizing: border-box; margin: 0; }
 html { background: #1a7cf5; color-scheme: light; -webkit-text-size-adjust: 100%; }
-body { font: 420 clamp(1.06rem, .98rem + .3vw, 1.25rem)/1.5 Commissioner, system-ui, sans-serif; color: var(--tekst); transition: color .35s; overflow-x: clip; }
+body { font: 420 clamp(1.06rem, .9rem + .4vw, 1.55rem)/1.5 Commissioner, system-ui, sans-serif; color: var(--tekst); transition: color .35s; overflow-x: clip; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: .08em; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
 h1, h2, h3, .merk { font-variation-settings: "FLAR" 100; font-weight: 800; letter-spacing: -.028em; line-height: 1.02; text-wrap: balance; }
-h2 { font-size: clamp(2.1rem, 1.1rem + 3.7vw, 4.4rem); }
+h2 { font-size: clamp(2.1rem, 1.1rem + 3.5vw, 6rem); }
 p { text-wrap: pretty; color: var(--rustig); transition: color .35s; }
 
 .knop { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; border-radius: 99px; background: var(--knop); color: var(--knoptekst); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .35s, color .35s, transform .25s cubic-bezier(.3, 1.8, .5, 1); }
@@ -23,7 +23,8 @@ p { text-wrap: pretty; color: var(--rustig); transition: color .35s; }
 
 .kop { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 18px var(--rand); pointer-events: none; }
 .kop > *, .kop nav > * { pointer-events: auto; }
-.kop { transition: transform .4s cubic-bezier(.3, 0, .1, 1); } .kop-weg .kop:not(:focus-within) { transform: translateY(-110%); }
+.kop { transition: transform .4s cubic-bezier(.3, 0, .1, 1), color .3s, background .3s; background: var(--kopgrond, transparent); }
+html[data-kop="licht"] .kop { --tekst: #fff; --knop: #fff; --knoptekst: var(--diep); color: #fff; } html[data-kop="donker"] .kop { --knop: var(--blauw); --knoptekst: #fff; color: var(--inkt); } .kop-weg .kop:not(:focus-within) { transform: translateY(-110%); }
 .merk { font-size: 1.5rem; text-decoration: none; padding: 8px 0; }
 .kop nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 34px); font-size: 1.02rem; font-weight: 600; }
 .kop nav a:not(.knop) { text-decoration: none; padding: 10px 0; } .kop nav a:not(.knop):hover { text-decoration: underline; }
@@ -38,34 +39,34 @@ p { text-wrap: pretty; color: var(--rustig); transition: color .35s; }
 .start { height: 112lvh; }
 .start-tekst { position: absolute; top: 0; left: 0; right: 0; height: 100svh; padding: 0 var(--rand) clamp(28px, 6vh, 64px); display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; pointer-events: none; }
 .start-tekst > * { pointer-events: auto; }
-h1 { font-size: clamp(2.5rem, 1.2rem + 4.5vw, 5.2rem); max-width: 11.5em; }
+h1 { font-size: clamp(2.5rem, 1.2rem + 4.3vw, 7rem); max-width: 11.5em; }
 .start-rechts { max-width: 21em; flex: none; } .start-rechts p { margin-bottom: 1.2em; }
 
 .scene { height: 112lvh; }
 .vast { position: sticky; top: 0; height: 100svh; padding: 0 var(--rand); }
-.stap { position: absolute; left: var(--rand); top: 50%; width: min(39vw, 620px); transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.stap { position: absolute; left: var(--rand); top: 50%; width: min(39vw, 900px); transform: translateY(-50%); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
 .stap.aan { opacity: 1; visibility: visible; transition-delay: .12s; }
 .stap p { margin-top: 1em; max-width: 30em; }
-.rechts .stap { left: auto; right: var(--rand); width: min(41vw, 620px); }
+.rechts .stap { left: auto; right: var(--rand); width: min(39.5vw, 900px); }
 .midden .stap { top: 88px; left: var(--rand); right: var(--rand); width: auto; transform: none; display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 48px; align-items: end; }
 .stap.boven { top: 84px; right: var(--rand); width: auto; transform: none; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 48px; align-items: end; }
 .boven h2 { font-size: clamp(2rem, 1rem + 2.7vw, 3.4rem); } .stap.boven p { margin: 0; }
 .midden h2 { font-size: clamp(2rem, 1rem + 2.7vw, 3.4rem); } .midden .stap p { margin: 0; }
 
-.keuze { position: absolute; top: clamp(90px, 16%, 170px); width: min(44vw, 640px); }
+.keuze { position: absolute; top: 50%; transform: translateY(-50%); width: min(44vw, 940px); }
 .klein-kop { line-height: 1.15; max-width: 21em; font-size: clamp(1.3rem, 1rem + .9vw, 1.8rem); letter-spacing: -.015em; }
 .diensten { list-style: none; padding: 0; margin-top: clamp(14px, 3vh, 34px); }
 .diensten li { padding: .24em 0; }
-.diensten h3 { font-size: clamp(2rem, 1rem + 3.1vw, 3.9rem); color: #7f97c2; transition: color .3s; }
+.diensten h3 { font-size: clamp(2rem, .8rem + 2.9vw, 5rem); color: #7f97c2; transition: color .3s; }
 .diensten button, .kiezers button { font: inherit; letter-spacing: inherit; font-variation-settings: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
 .diensten li:not(.aan) button:hover { color: var(--zacht); }
 .kiezers { position: absolute; bottom: clamp(14px, 3vh, 32px); left: 0; right: 0; display: flex; justify-content: center; gap: 6px; }
 .kiezers button { min-height: 44px; padding: 0 18px; border-radius: 99px; font-size: 1rem; font-weight: 650; color: #fff; transition: background .3s, color .3s; } .kiezers button:hover { background: #ffffff26; } .kiezers button[aria-current] { background: #fff; color: var(--diep); }
-.diensten p { display: grid; grid-template-rows: 0fr; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .4s, opacity .3s, margin .4s; }
-.diensten li.aan h3 { color: var(--blauw); } .diensten li.aan p { max-height: 5em; opacity: 1; margin: .5em 0 .7em; }
+.diensten p { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .55s cubic-bezier(.3, 0, .1, 1), opacity .4s, margin .55s cubic-bezier(.3, 0, .1, 1); } .diensten p span { overflow: hidden; }
+.diensten li.aan h3 { color: var(--blauw); } .diensten li.aan p { grid-template-rows: 1fr; opacity: 1; margin: .5em 0 .7em; }
 
 .over { min-height: 115lvh; display: grid; align-items: center; padding: 0 var(--rand); }
-.over > div { max-width: min(1000px, 69vw); margin: 0 auto; }
+.over > div { max-width: min(1500px, 69vw); margin: 0 auto; }
 .over h2 { font-size: clamp(2.3rem, 1.1rem + 4.3vw, 5rem); }
 .kolommen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 2.2em; }
 
@@ -89,7 +90,7 @@ h1 { font-size: clamp(2.5rem, 1.2rem + 4.5vw, 5.2rem); max-width: 11.5em; }
   .start-rechts { max-width: none; } .start-rechts p { margin-bottom: 1em; }
   .stap, .rechts .stap, .midden .stap, .stap.boven { left: var(--rand); right: var(--rand); width: auto; top: 62%; transform: none; display: block; }
   .stap p, .midden .stap p, .stap.boven p { margin-top: .6em; }
-  .keuze { top: 56%; left: var(--rand); right: var(--rand); width: auto; } .klein-kop { font-size: 1.12rem; }
+  .keuze { top: 56%; transform: none; left: var(--rand); right: var(--rand); width: auto; } .klein-kop { font-size: 1.12rem; }
   .diensten { margin-top: 6px; } .diensten li { padding: 0; } .diensten h3 { font-size: 1.4rem; } .diensten button { min-height: 36px; width: 100%; }
   .diensten li.aan p { margin: 0 0 .4em; font-size: 1rem; line-height: 1.4; } .keuze .link { margin-top: .2em; }
   .kiezers { gap: 0; } .kiezers button { padding: 0 11px; font-size: .88rem; }
@@ -105,7 +106,7 @@ h1 { font-size: clamp(2.5rem, 1.2rem + 4.5vw, 5.2rem); max-width: 11.5em; }
 .stil .start { position: relative; min-height: 88svh; } .stil .start-tekst { height: 100%; }
 .stil .vast, .stil .contact > div { position: static; height: auto; display: grid; gap: 36px; align-items: center; justify-items: start; }
 .stil .stap, .stil .diensten, .stil .diensten li, .stil .keuze { position: static; opacity: 1; visibility: visible; transform: none; width: auto; max-width: 720px; }
-.stil .diensten p { max-height: none; opacity: 1; } .stil .kiezers { display: none; } .stil .diensten button { cursor: default; } .stil .stilbeeld { display: block; width: min(300px, 70vw); border-radius: 36px; } .stil .stilbeeld.breed { width: min(900px, 100%); border-radius: 14px; }
+.stil .diensten p { grid-template-rows: 1fr; opacity: 1; } .stil .kiezers { display: none; } .stil .diensten button { cursor: default; } .stil .stilbeeld { display: block; width: min(300px, 70vw); border-radius: 36px; } .stil .stilbeeld.breed { width: min(900px, 100%); border-radius: 14px; }
 .stil .scene:nth-child(even), .stil .over { --tekst: var(--inkt); --rustig: var(--zacht); color: var(--inkt); background: #f3f7fe; }
 .stil .diensten h3, .stil .diensten li h3 { color: inherit; } .stil .over { padding-inline: var(--rand); }
 
@@ -119,3 +120,5 @@ h1 { font-size: clamp(2.5rem, 1.2rem + 4.5vw, 5.2rem); max-width: 11.5em; }
 
 [data-fase="papier"] .diensten li:not(.aan) h3 { color: #5f79ab; }
 .kolommen h3 { font-size: clamp(1.35rem, 1.1rem + .8vw, 1.8rem); margin-bottom: .5em; }
+.kopieer { font: inherit; font-weight: 700; color: inherit; background: none; border: 0; padding: 4px 0; margin-left: .5em; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

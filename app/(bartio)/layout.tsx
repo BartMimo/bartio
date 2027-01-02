@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./vlak.css";
 import Kop from "@/components/Kop";
 import Voet from "@/components/Voet";
 

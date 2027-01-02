@@ -108,14 +108,16 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
   };
   const wit: [string, string] = ["#ffffff", "#d3e2fb"];
   let dienst = 0, dienstPuls = 1; // dienstPuls: 0 op de wissel tussen twee diensten, dan zijn de haken dicht
-  const kijk = { x: 0, y: 0, dx: 0, dy: 0, sleep: 0, sleepSnel: 0, binnen: false };
+  const kijk = { wx: 0, wy: 0, x: 0, y: 0, dx: 0, dy: 0, sleep: 0, sleepSnel: 0, binnen: false };
+  const wind = () => (kijk.binnen ? { x: kijk.wx, y: kijk.wy } : undefined);
   const drijf = (t: number, k = 1) => Math.sin(t * 0.9) * 0.05 * k;
 
   /** Elk onderdeel van een pagina (data-fase) bouwt hier zijn eigen stukje wereld. Alleen wat op de pagina staat wordt gemaakt. */
   const bouw: Record<string, (el: HTMLElement) => Fase> = {
     start: (el) => {
       const start = wortel(), naam = new Woord(font, 1.45); start.add(naam.groep); naam.zet(el.dataset.woord ?? "Bartio", false);
-      return { id: "start", mid: [0, 0.62], haak: 1.8, gat: 0, diep: 0, vloer: -0.72, kleur: blauw, licht: true, wortel: start, woord: naam };
+      const wolk = el.dataset.papier !== undefined ? papieren(["wolk"]) : null; if (wolk) start.add(wolk.groep);
+      return { tik: wolk ? (p, t, open) => wolk.tik(p, t, open, wind()) : undefined, id: "start", mid: [0, 0.62], haak: 1.8, gat: 0, diep: 0, vloer: -0.72, kleur: blauw, licht: true, wortel: start, woord: naam };
     },
     contact: () => {
       const slot = wortel(); slot.add(jouw.groep); jouw.zet("jouw zaak", false);
@@ -127,7 +129,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
       const g = wortel(), pap = papieren((el.dataset.vormen ?? "documenten").split(",") as Vorm[]); g.add(pap.groep);
       const kant = el.classList.contains("rechts") ? 1 : -1;
       return { ...product(el, ["#eef5ff", "#b4cffa"], false), vloer: -1.9, wortel: g, tik: (p, t, open) => {
-        pap.tik(p, t, open); pap.groep.scale.setScalar(smal ? 0.8 : 1); pap.groep.position.y = drijf(t, 0.6);
+        pap.tik(p, t, open, wind()); pap.groep.scale.setScalar(smal ? 0.8 : 1); pap.groep.position.y = drijf(t, 0.6);
         pap.groep.rotation.set(0.04, kant * 0.2 + kijk.sleep + Math.sin(t * 0.45) * 0.04, 0);
       } };
     },
@@ -217,12 +219,12 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
         },
       };
     },
-    trico: () => {
+    trico: (el) => {
       ["trico-home", "trico-plan", "trico-live", "watch-vandaag", "watch-live"].forEach(beeld);
     const trico = wortel(), triTel = telefoon("trico-home", 0x3b4048), triKlok = horloge("watch-vandaag");
     trico.add(triTel.groep, triKlok.groep);
       return {
-        id: "trico", mid: [-2.05, 0], haak: 2.6, gat: 2.1, diep: 1.6, vloer: -2.25, kleur: ["#1f5a35", "#07130c"], licht: true, wortel: trico,
+        id: "trico", mid: [el.classList.contains("rechts") ? -2.05 : 2.05, 0], haak: 2.6, gat: 2.1, diep: 1.6, vloer: -2.25, kleur: ["#1f5a35", "#07130c"], licht: true, wortel: trico,
         tik: (p, t) => {
           const k = tussen(p, 0.5, 0.68);
           wissel(triTel.scherm, ["trico-home", "trico-plan", "trico-live"], clamp(p * 3.3, 0, 2));
@@ -233,7 +235,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
         },
       };
     },
-    kortio: () => {
+    kortio: (el) => {
     const kortio = wortel(), schijf = new THREE.Group(); kortio.add(schijf);
     const ring = ["kortio-merken", "kortio-detail", "kortio-gekopieerd", "kortio-favorieten", "kortio-mijn-codes"].map((n, i, l) => {
       const f = telefoon(n, [0x2160f0, 0xf4f6fb, 0x2160f0, 0xf4f6fb, 0x8fb7ff][i]);
@@ -241,7 +243,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
       return f;
     });
       return {
-        id: "kortio", mid: [1.95, 0], haak: 2.7, gat: 2.45, diep: 3.8, vloer: -1.95, kleur: ["#cfe1ff", "#8db6fb"], licht: false, wortel: kortio,
+        id: "kortio", mid: [el.classList.contains("rechts") ? -1.95 : 1.95, 0], haak: 2.7, gat: 2.45, diep: 3.8, vloer: -1.95, kleur: ["#cfe1ff", "#8db6fb"], licht: false, wortel: kortio,
         tik: (p, t) => {
           // De schijf stopt even bij elk scherm.
           const s = p * 4.2, stil = Math.floor(s) + smoothstep(s - Math.floor(s), 0.3, 0.9);
@@ -367,12 +369,16 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
     };
   });
 
-  let B = 1, H = 1, smal = false, boven: number[] = [], hoog: number[] = [];
+  // Dichte vlakken (data-dekt) schuiven over het doek heen. Na zo'n vlak begint een onderdeel vers, zonder overgang vanaf het vorige.
+  const doof = secties.map(() => 1), zetDoof = (n: number, v: number) => { const o = Math.round(v * 50) / 50, k = secties[n]?.firstElementChild as HTMLElement | null | undefined; if (k && doof[n] !== o) { doof[n] = o; k.style.opacity = o === 1 ? "" : String(o); } };
+  const dekkers = [...document.querySelectorAll<HTMLElement>("[data-dekt]")], vers = elementen.map((el) => el.previousElementSibling?.hasAttribute("data-dekt") ?? false);
+  let B = 1, H = 1, smal = false, boven: number[] = [], hoog: number[] = [], dek: { van: number; tot: number; kop: string; grond: string }[] = [];
   const meet = () => {
     B = innerWidth; H = canvas.clientHeight || innerHeight; smal = B / H < 0.85;
     renderer.setPixelRatio(dpr); renderer.setSize(B, H, false); camera.aspect = B / H;
     // Op een breed scherm telt de hoogte, op een smal scherm de breedte.
     boven = secties.map((s) => s.getBoundingClientRect().top + scrollY); hoog = secties.map((s) => s.offsetHeight);
+    dek = dekkers.map((d) => { const r = d.getBoundingClientRect(); return { van: r.top + scrollY, tot: r.bottom + scrollY, kop: d.classList.contains("blauw") ? "licht" : "donker", grond: d.classList.contains("blauw") ? "#0a5fe0" : d.classList.contains("licht") ? "#e4eeff" : "#fff" }; });
   };
   const kijker = new ResizeObserver(meet); kijker.observe(document.body); meet();
 
@@ -387,7 +393,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
       if (smal) y = f.id === "start" ? 0.9 : 1.35;
     } else if (f.rust) { gat = zicht * (smal ? 1.1 : 0.492); }
     else if (smal) { x = 0; y = 0.95; s = f.id === "sites" ? (zicht * 0.95) / 4.5 : f.id === "apps" ? 0.72 : f.id === "lagen" ? 0.72 : 0.78; if (f.id === "sites") y = 0.55; gat = Math.min(f.gat, (zicht * 0.55) / s); }
-    else { const k = Math.min(1, zicht / 9.6); x *= k; s = Math.max(0.72, k); }
+    else { const k = zicht / 9.6; x *= Math.min(1.22, k); s = clamp(k, 0.72, 1.06); }
     return { x, y, s, gat, diep: f.diep, haak: f.haak, vloer: woord ? y - 0.725 * s - 0.01 : y + (f.vloer - f.mid[1]) * s, i };
   };
 
@@ -397,7 +403,9 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
   const intro = { d: 0 };
   const straal = new THREE.Raycaster(), vlak = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), raak = new THREE.Vector3(), muisW = new THREE.Vector3(), cam = { x: 0, y: 0 };
   const p1 = new THREE.Vector3(), p2 = new THREE.Vector3(), bin = new THREE.Vector3();
-  let vorige = performance.now(), tijd = 0, toon = "", loopt = true, traag = 0, frames = 0, som = 0, laatste = -1, vorigeY = 0;
+  let vorige = performance.now(), tijd = 0, toon = "", loopt = true, traag = 0, frames = 0, som = 0, laatste = -1, vorigeY = scrollY, kopToon = "", kopGrond = "", richting = 1, stilSinds = 0, vinger = false;
+  const wijs = new THREE.Vector2(), tast = (ev: TouchEvent) => { vinger = ev.touches.length > 0; };
+  addEventListener("touchstart", tast, { passive: true }); addEventListener("touchend", tast, { passive: true }); addEventListener("touchcancel", tast, { passive: true });
 
   const teken = (nu: number) => {
     const dt = Math.min(0.05, (nu - vorige) / 1000); 
@@ -408,19 +416,30 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
       frames = som = 0;
     }
     const y = scrollY;
+    // Het menu gaat weg bij omlaag scrollen en komt terug bij omhoog.
+    if (Math.abs(y - vorigeY) > 3) { richting = Math.sign(y - vorigeY); document.documentElement.classList.toggle("kop-weg", y > vorigeY && y > H * 0.35); vorigeY = y; stilSinds = nu; }
+    const ligt = dek.find((d) => d.van <= y + 40 && d.tot > y + 40), onderKop = ligt?.kop ?? toon; if (onderKop !== kopToon) document.documentElement.dataset.kop = kopToon = onderKop;
+    const grond = ligt?.grond ?? "transparent"; if (grond !== kopGrond) document.documentElement.style.setProperty("--kopgrond", (kopGrond = grond));
+    if (dek.some((d) => d.van <= y && d.tot >= y + H)) { spelers.forEach((s) => s?.terug()); laatste = -1; return; }
     let i = 0; while (i < fases.length - 1 && y >= boven[i + 1] - H) i++;
     // i = laatste fase die (deels) in beeld is; e = hoe ver die is binnengekomen
-    const e = i === 0 ? 1 : clamp((y - boven[i] + H) / H, 0, 1);
+    const in0 = i === 0 ? 1 : clamp((y - boven[i] + H) / H, 0, 1), e = vers[i] ? 1 : in0;
+    // Wie tussen twee 3D-onderdelen blijft hangen, glijdt rustig door in de richting waarin hij scrolde.
+    if (e > 0.2 && e < 0.85 && !vinger && nu - stilSinds > 170 && stilSinds) { stilSinds = 0; scrollTo({ top: richting > 0 ? boven[i] + 1 : boven[i] - H, behavior: "smooth" }); }
     const half = e < 0.5, actief = half ? i - 1 : i;
     const van = plaats(fases[Math.max(0, i - 1)], i - 1), naar = plaats(fases[i], i), m = tussen(e, 0.02, 0.92);
     const L = (a: number, b: number) => lerp(a, b, m);
     const plek = { x: L(van.x, naar.x), y: L(van.y, naar.y), s: L(van.s, naar.s), haak: L(van.haak, naar.haak), diep: L(van.diep, naar.diep), vloer: L(van.vloer, naar.vloer) };
     const f = fases[actief], hier = half ? van : naar;
-    spelers.forEach((s, n) => { if (n !== actief) s?.terug(); else if (half ? e < 0.2 : e > 0.8) s?.speel(); });
+    // De oude tekst is weg voordat de nieuwe komt, zodat ze nooit door elkaar staan.
+    secties.forEach((_, n) => zetDoof(n, n === i && !vers[i] && i > 0 ? tussen(e, 0.5, 0.85) : n === i - 1 && !vers[i] ? 1 - tussen(e, 0.15, 0.5) : 1));
+    spelers.forEach((s, n) => { if (n !== actief) s?.terug(); else if (half ? e < 0.2 : Math.min(e, in0) > 0.7) s?.speel(); });
     const p = spelers[actief]?.stand.p ?? clamp((y - boven[actief]) / Math.max(1, hoog[actief] - H), 0, 1);
     let deur = i === 0 ? 1 : half ? 1 - tussen(e, 0, 0.46) : tussen(e, 0.5, 0.9);
+    if (vers[i]) deur = tussen(in0, 0.3, 0.8);
     if (actief === 0) deur *= intro.d;
     // Naar en vanaf 'over' blijven de haken wijd, daar is niets te verbergen.
+    straal.setFromCamera(wijs.set(kijk.x, kijk.y), camera); straal.ray.intersectPlane(vlak, raak); kijk.wx = (raak.x - plek.x) / plek.s; kijk.wy = (raak.y - plek.y) / plek.s;
     f.tik?.(p, tijd, deur);
     if (f.id === "diensten") deur *= dienstPuls;
 
@@ -461,9 +480,6 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
       if (laatste !== actief && f.id === "contact") w.val();
     }
     laatste = actief;
-    // Het menu gaat weg bij omlaag scrollen en komt terug bij omhoog.
-    if (Math.abs(y - vorigeY) > 3) { document.documentElement.classList.toggle("kop-weg", y > vorigeY && y > H * 0.35); vorigeY = y; }
-
     teksten[actief].forEach(({ el, van: v, tot }) => el.classList.toggle("aan", p >= v && p < tot));
     renderer.render(scene, camera);
   };
@@ -507,7 +523,7 @@ export async function maakWereld(canvas: HTMLCanvasElement, meld: (n: number) =>
   return {
     zetNaam: (s) => jouw.zet(s || "jouw zaak"),
     stop: () => {
-      document.documentElement.classList.remove("kop-weg"); renderer.setAnimationLoop(null); spelers.forEach((s) => s?.stop()); kijker.disconnect(); removeEventListener("pointermove", beweeg); removeEventListener("pointerdown", neer); removeEventListener("pointerup", los); removeEventListener("pointercancel", los);
+      document.documentElement.classList.remove("kop-weg"); renderer.setAnimationLoop(null); spelers.forEach((s) => s?.stop()); kijker.disconnect(); delete document.documentElement.dataset.kop; document.documentElement.style.removeProperty("--kopgrond"); removeEventListener("touchstart", tast); removeEventListener("touchend", tast); removeEventListener("touchcancel", tast); removeEventListener("pointermove", beweeg); removeEventListener("pointerdown", neer); removeEventListener("pointerup", los); removeEventListener("pointercancel", los);
       document.removeEventListener("visibilitychange", zichtbaar); document.documentElement.removeEventListener("pointerleave", uitBeeld);
       scene.traverse((o) => { const x = o as THREE.Mesh; x.geometry?.dispose(); }); renderer.dispose(); renderer.forceContextLoss();
     },

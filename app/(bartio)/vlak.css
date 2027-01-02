@@ -1,0 +1,70 @@
+/* Dichte vlakken die als een vel papier over het 3D-doek schuiven. data-dekt vertelt de 3D-wereld dat hij kan rusten. */
+.vlak { --tekst: var(--inkt); --rustig: var(--zacht); --knop: var(--blauw); --knoptekst: #fff; position: relative; z-index: 1; min-height: 100lvh; display: grid; align-items: center; padding: clamp(76px, 12vh, 170px) var(--rand); background: #fff; color: var(--inkt); }
+.vlak p { transition: none; }
+.scene + .vlak, .start + .vlak { border-radius: clamp(28px, 4vw, 64px) clamp(28px, 4vw, 64px) 0 0; }
+.vlak.licht { background: #e4eeff; }
+.vlak.blauw { --tekst: #fff; --rustig: #dcebff; --knop: #fff; --knoptekst: var(--diep); background: #0a5fe0; color: #fff; }
+.binnen { width: 100%; max-width: 2000px; margin: 0 auto; }
+.vlak h2 { font-size: clamp(2.1rem, 1.1rem + 3.3vw, 5rem); max-width: 15em; }
+.vlak h3 { font-size: clamp(1.3rem, 1.05rem + .75vw, 1.95rem); line-height: 1.12; }
+.vlak .intro { margin-top: 1em; max-width: 36em; }
+.klein { font-size: .86em; }
+.vel { background: #fff; color: var(--inkt); border-top: clamp(8px, .7vw, 13px) solid var(--blauw); box-shadow: 0 1px 2px #06245a1f, 0 30px 60px -28px #06245a66; }
+
+/* Per soort bedrijf */
+.soorten { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: clamp(28px, 5vw, 110px); margin-top: clamp(32px, 6vh, 76px); align-items: start; }
+.soort-knoppen { display: grid; justify-items: start; }
+.soort-knoppen button { font: inherit; font-size: clamp(1.2rem, 1rem + .75vw, 1.9rem); font-weight: 750; letter-spacing: -.015em; line-height: 1.15; text-align: left; color: #5f79ab; background: none; border: 0; padding: .42em 0; cursor: pointer; transition: color .2s; }
+.soort-knoppen button:hover { color: var(--inkt); } .soort-knoppen button[aria-pressed="true"] { color: var(--blauw); }
+.soort-panelen { display: grid; }
+.soort-panelen table { grid-area: 1/1; width: 100%; border-collapse: collapse; opacity: 0; visibility: hidden; transition: opacity .28s, visibility .28s; } .soort-panelen table.aan { opacity: 1; visibility: visible; }
+.soort-panelen caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.soort-panelen th { text-align: left; font-weight: 700; padding: 0 0 .7em; width: 44%; } .soort-panelen th + th { color: var(--blauw); width: 56%; }
+.soort-panelen td { vertical-align: top; padding: .95em 1.6em .95em 0; border-top: 1px solid #c9d8f2; color: var(--zacht); line-height: 1.4; } .soort-panelen td + td { color: var(--inkt); font-weight: 600; padding-right: 0; }
+
+/* Zoek de fouten */
+.zoek { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 90px); margin-top: clamp(28px, 5vh, 60px); align-items: center; }
+.facturen { padding: clamp(14px, 1.6vw, 32px) clamp(12px, 1.8vw, 36px); font-size: clamp(.98rem, .85rem + .32vw, 1.3rem); font-variant-numeric: tabular-nums; }
+.facturen ul { list-style: none; padding: 0; }
+.frij { display: grid; grid-template-columns: 2.1fr .8fr 1.1fr 1.2fr .9fr; gap: 12px; width: 100%; text-align: left; padding: .5em .6em; } .frij span:nth-child(n+3) { text-align: right; }
+.fkop { font-weight: 700; font-size: .88em; color: var(--zacht); }
+.facturen li { border-top: 1px solid #d6e2f6; position: relative; } .facturen button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; transition: background .15s; } .facturen button span:first-child { font-weight: 650; }
+.facturen button:hover:not(:disabled) { background: #eef4ff; } .facturen button:disabled { cursor: default; }
+.facturen .kijkt button { background: #cfe2ff; } .facturen .fout button, .facturen .fout button:hover { background: #ffd84a; } .facturen .goed button { color: #5f79ab; }
+.uitslag { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s; color: var(--inkt); font-size: .92em; } .uitslag:has(span) { grid-template-rows: 1fr; } .uitslag span { overflow: hidden; padding: 0 .65em .5em; font-weight: 600; } .fout .uitslag { background: #ffd84a; } .goed .uitslag { color: var(--zacht); }
+.zoek-zij > * + * { margin-top: 1.2em; } .zoek-zij .stand { color: var(--inkt); font-weight: 800; font-size: clamp(1.4rem, 1.1rem + .9vw, 2.2rem); line-height: 1.12; letter-spacing: -.02em; min-height: 2.24em; display: flex; align-items: flex-end; } .knop:disabled { opacity: .6; cursor: default; transform: none; } button.knop { font: inherit; font-weight: 700; border: 0; cursor: pointer; }
+
+/* Scan en voorbeeldrapport */
+.scan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(32px, 6vw, 130px); margin-top: clamp(32px, 6vh, 72px); align-items: center; }
+.stappen { list-style: none; padding: 0; counter-reset: stap; display: grid; gap: clamp(20px, 3.2vh, 38px); }
+.stappen li { counter-increment: stap; display: grid; grid-template-columns: 2.1em 1fr; } .stappen li::before { content: counter(stap); grid-row: span 2; font-weight: 800; font-size: clamp(1.3rem, 1.05rem + .75vw, 1.95rem); line-height: 1.12; color: var(--blauw); } .stappen p { margin-top: .35em; max-width: 32em; }
+.scan figure { margin: 0; } .rapport { padding: clamp(20px, 2.8vw, 54px); transform: rotate(1.1deg); } .vel-kop { font-weight: 800; font-size: clamp(1.7rem, 1.2rem + 1.5vw, 3rem); letter-spacing: -.03em; line-height: 1; color: var(--blauw); margin-bottom: .3em; }
+.rapport table { width: 100%; border-collapse: collapse; margin: 1.5em 0; font-size: .95em; line-height: 1.35; } .rapport th { text-align: left; font-size: .9em; color: var(--zacht); padding-bottom: .5em; } .rapport td { border-top: 1px solid #d6e2f6; padding: .7em .9em .7em 0; vertical-align: top; } .rapport td:first-child { font-weight: 700; } .rapport td:nth-child(2) { white-space: nowrap; } .rapport .eerst td { background: #ffd84a; } .rapport .eerst td:first-child { box-shadow: -.5em 0 #ffd84a; }
+.rapport > p:last-child { font-size: .92em; } figcaption { font-size: .86em; color: var(--zacht); margin-top: 2em; }
+.prijs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px; margin-top: clamp(32px, 6vh, 72px); padding-top: clamp(22px, 3vh, 36px); border-top: 2px solid var(--inkt); } .prijs p { max-width: 40em; } .prijs strong { color: var(--inkt); }
+
+/* Rekenhulp */
+.reken { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(36px, 7vw, 150px); margin-top: clamp(32px, 6vh, 72px); align-items: center; }
+.schuiven { display: grid; gap: clamp(22px, 3.6vh, 42px); } .schuif { display: grid; grid-template-columns: 1fr auto; gap: .5em 1em; font-weight: 650; } .schuif output { font-weight: 800; font-size: 1.25em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.schuif input { grid-column: 1/-1; appearance: none; -webkit-appearance: none; width: 100%; height: 32px; margin: 0; background: linear-gradient(90deg, #fff var(--vol), #ffffff4d var(--vol)) center/100% 6px no-repeat; cursor: pointer; }
+.schuif input::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 7px solid #06245a; } .schuif input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 7px solid #06245a; }
+.uitkomst > strong { display: block; font-size: clamp(3.4rem, 1rem + 9vw, 11rem); font-weight: 850; letter-spacing: -.05em; line-height: .98; font-variant-numeric: tabular-nums; white-space: nowrap; margin: .06em 0 .12em; } .uitkomst b { color: #fff; } .uitkomst p + p { margin-top: 1em; max-width: 34em; }
+
+/* Over Bart en antwoorden */
+.wie { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 120px); align-items: end; } .wie p + p { margin-top: .9em; }
+.antwoorden { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: clamp(24px, 5vw, 110px); } .wie + .antwoorden { margin-top: clamp(72px, 14vh, 170px); }
+.antwoorden details { border-top: 1px solid #c9d8f2; } .antwoorden details:last-child { border-bottom: 1px solid #c9d8f2; }
+.antwoorden summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1em; font-weight: 750; font-size: clamp(1.15rem, 1rem + .5vw, 1.6rem); line-height: 1.2; letter-spacing: -.01em; padding: .85em 0; } .antwoorden summary::-webkit-details-marker { display: none; } .antwoorden summary::after { content: "+"; color: var(--blauw); font-weight: 600; } .antwoorden [open] summary::after { content: "−"; } .antwoorden summary:hover { color: var(--blauw); } .antwoorden details p { padding-bottom: 1.3em; max-width: 42em; }
+.antwoorden details::details-content { height: 0; overflow: clip; transition: height .3s ease, content-visibility .3s allow-discrete; } .antwoorden details[open]::details-content { height: auto; } :root { interpolate-size: allow-keywords; }
+
+.bijv { margin: 1.2em 0 0; padding: 0; list-style: none; color: var(--tekst); font-weight: 600; } .bijv li { border-top: 1px solid #06245a2e; padding: .55em 0; line-height: 1.35; }
+
+@media (max-width: 900px) {
+  .soorten, .zoek, .scan, .reken, .wie, .antwoorden { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .soort-knoppen { display: flex; flex-wrap: wrap; gap: 8px; } .soort-knoppen button { font-size: 1rem; min-height: 44px; padding: 0 16px; border-radius: 99px; background: #e4eeff; color: var(--inkt); } .soort-knoppen button[aria-pressed="true"] { background: var(--blauw); color: #fff; }
+  .soort-panelen thead { display: none; } .soort-panelen tr { display: block; border-top: 1px solid #c9d8f2; padding: .9em 0; } .soort-panelen td, .soort-panelen td + td { display: block; border: 0; padding: 0; } .soort-panelen td + td { margin-top: .35em; }
+  .fkop { display: none; } .frij { grid-template-columns: 1fr 1.15fr .85fr; gap: 2px 10px; padding: .7em .5em; } .frij span:first-child { grid-column: 1/3; } .frij span:nth-child(n+3) { text-align: left; } .frij span:nth-child(2) { text-align: right; } .frij span[data-k]:nth-child(n+3)::before { content: attr(data-k); display: block; font-size: .8em; color: var(--zacht); } .fout .frij span::before { color: var(--inkt) !important; }
+  .zoek { gap: 18px; } .zoek-zij { display: contents; } .zoek-zij > * + * { margin-top: 0; } .zoek-zij .stand { order: -2; min-height: 0; } .zoek-zij .knop { order: -1; justify-self: start; } .rapport { transform: none; } .rapport table { font-size: .9em; }
+  .bijv { display: none; }
+}
+.stil .vlak { min-height: 0; border-radius: 0; }

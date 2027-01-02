@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { maakScroll } from "@/lib/scrol";
 import type { Wereld } from "@/lib/scene/wereld";
 
 /** Het vaste 3D-doek achter de pagina. Zonder WebGL of met 'minder beweging' blijft de rustige versie met foto's staan. */
@@ -12,14 +11,13 @@ export default function Podium() {
     const html = document.documentElement;
     if (html.classList.contains("stil")) return;
     let wereld: Wereld | undefined, weg = false;
-    const stopScroll = maakScroll("[data-fase]");
     const naam = (e: Event) => wereld?.zetNaam((e as CustomEvent<string>).detail);
     addEventListener("bartio:naam", naam);
     import("@/lib/scene/wereld")
       .then((m) => m.maakWereld(doek.current!, (n) => !weg && zetKlaar(n)))
       .then((w) => { if (weg) w.stop(); else wereld = w; })
       .catch((fout) => { console.error(fout); html.classList.add("stil"); });
-    return () => { weg = true; removeEventListener("bartio:naam", naam); stopScroll(); wereld?.stop(); delete html.dataset.toon; };
+    return () => { weg = true; removeEventListener("bartio:naam", naam); wereld?.stop(); delete html.dataset.toon; };
   }, []);
 
   return (

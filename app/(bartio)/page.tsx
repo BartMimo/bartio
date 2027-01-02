@@ -1,4 +1,9 @@
 import Link from "next/link";
+import Antwoorden from "@/components/bedrijf/Antwoorden";
+import Rekenen from "@/components/bedrijf/Rekenen";
+import Scan from "@/components/bedrijf/Scan";
+import Soorten from "@/components/bedrijf/Soorten";
+import Zoekfout from "@/components/bedrijf/Zoekfout";
 import { Begin, Contact, Keuze, Reis, Scene, stap } from "@/components/Reis";
 
 const processen = [
@@ -12,16 +17,32 @@ const processen = [
 export default function Home() {
   return (
     <Reis>
-      <Begin woord="Bartio" kop="Ik haal het dubbele werk uit je bedrijf.">
+      <Begin woord="Bartio" kop="Ik haal het dubbele werk uit je bedrijf." papier>
         <p>Overtypen, zoeken, nakijken. Ik zoek uit waar dat bij jullie tijd kost en laat AI het voorwerk doen. Jij beslist.</p>
-        <a href="#contact" className="knop">Plan een kennismaking</a>
+        <div className="meer"><a href="#contact" className="knop">Plan een kennismaking</a><a href="#scan" className="link">Wat de scan oplevert</a></div>
       </Begin>
 
       <Scene fase="papier" data-vormen="documenten,contracten,controles,klantvragen,cijfers" speel="0:0.1:5,0.25:0.1:4.6,0.5:0.1:4.2,0.75:0.1:4.6,1:0.1" beeld="papier" alt="Vier nette stapels papier: facturen, contracten, mails en offertes">
-        <Keuze kop="Hier neemt AI werk uit handen" items={processen}>
-          <Link className="link" href="/diensten">Bekijk wat ik doe</Link>
+        <Keuze kop="Vijf voorbeelden van werk dat AI kan overnemen" items={processen}>
+          <a className="link" href="#bedrijven">Er kan veel meer. Kijk bij jouw soort bedrijf</a>
         </Keuze>
       </Scene>
+
+      <section className="vlak" data-dekt="" id="bedrijven" aria-labelledby="bedrijven-kop">
+        <div className="binnen">
+          <h2 id="bedrijven-kop">Wat voor bedrijf heb je?</h2>
+          <p className="intro">Elk proces met vaste stappen kan ik onder de loep nemen. Dit kom je bijvoorbeeld tegen.</p>
+          <Soorten />
+        </div>
+      </section>
+
+      <section className="vlak licht" data-dekt="" aria-labelledby="zoek-kop">
+        <div className="binnen">
+          <h2 id="zoek-kop">Vind jij de drie fouten?</h2>
+          <p className="intro">Tien facturen die klaarstaan om betaald te worden. Tik op een regel die volgens jou niet klopt.</p>
+          <Zoekfout />
+        </div>
+      </section>
 
       <Scene fase="vragen" rechts speel="0:0.1:2.6,0.5:0.1:2.6,1:0.1" beeld="vragen" alt="Drie vragen aan de boekhouding">
         <div className="stap" {...stap()}>
@@ -31,33 +52,33 @@ export default function Home() {
         </div>
       </Scene>
 
-      <section data-fase="over" className="over" aria-label="Werkwijze">
-        <div data-tekst>
-          <h2>Eerst kijken, dan pas bouwen</h2>
-          <div className="kolommen">
-            <div><h3>De scan</h3><p>Ik kom langs en kijk mee met het werk. Je krijgt een lijst van processen, met de tijd die erin zit en wat ik als eerste zou aanpakken. De prijs staat vooraf vast.</p></div>
-            <div><h3>De bouw</h3><p>We beginnen met één proces. Je team probeert het uit met echt werk en zegt wat er anders moet. Daarna meten we hoeveel tijd het scheelt.</p></div>
-            <div><h3>Het onderhoud</h3><p>Je werk verandert en AI ook. Als je wilt houd ik het elke maand bij. Je belt dan met dezelfde persoon die het gebouwd heeft.</p></div>
-          </div>
+      <Scan />
+
+      <section className="vlak blauw" data-dekt="" aria-labelledby="reken-kop">
+        <div className="binnen">
+          <h2 id="reken-kop">Reken uit wat het handwerk je nu kost</h2>
+          <Rekenen />
         </div>
       </section>
 
       <Scene fase="apps" beeld="kortio-merken" alt="De Kortio-app">
         <div className="stap boven" {...stap()}>
-          <h2>Ik bouw het ook zelf</h2>
-          <p>Soms is een website, webshop of app de beste oplossing. Trico, Kortio en Social Steps heb ik zelf bedacht en gemaakt. <Link href="/portfolio">Bekijk mijn werk</Link> of <Link href="/bouwen">lees wat ik bouw</Link>.</p>
+          <h2>Wat ik adviseer, kan ik ook bouwen</h2>
+          <p>Trico, Kortio en Social Steps heb ik zelf bedacht, gemaakt en in de winkels gezet. <Link href="/portfolio">Bekijk mijn werk</Link> of <Link href="/bouwen">lees wat ik bouw</Link>.</p>
         </div>
       </Scene>
 
-      <section data-fase="over" className="over" aria-label="Over Bart">
-        <div data-tekst>
-          <h2>Ik ben Bart van Gemert. Ik ken de cijfers en de code.</h2>
-          <div className="kolommen">
-            <p>Ik studeerde accountancy en werkte bij twee accountantskantoren en als financieel controller. Daar leerde ik hoe je een proces stap voor stap nagaat.</p>
-            <p>Ik bouw ook zelf. Het advies komt dus van iemand die weet wat er technisch kan, en wat het kost om het te maken.</p>
-            <p>Levert AI bij jullie te weinig op, dan hoor je dat van mij. Soms is een betere afspraak of een opgeruimde map genoeg.</p>
+      <section className="vlak" data-dekt="" aria-label="Over Bart en veelgestelde vragen">
+        <div className="binnen">
+          <div className="wie">
+            <h2>Ik ben Bart van Gemert. Je werkt rechtstreeks met mij.</h2>
+            <div>
+              <p>Ik studeerde accountancy en werkte bij twee accountantskantoren en als financieel controller. Daar leerde ik hoe je een proces stap voor stap nagaat.</p>
+              <p>Levert AI bij jullie te weinig op, dan hoor je dat van mij. Soms is een betere afspraak of een opgeruimde map genoeg.</p>
+              <Link className="link" href="/over">Meer over mij</Link>
+            </div>
           </div>
-          <Link className="link" href="/over">Meer over mij</Link>
+          <Antwoorden />
         </div>
       </section>
 

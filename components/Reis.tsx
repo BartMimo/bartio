@@ -9,9 +9,9 @@ export function Reis({ children }: { children: ReactNode }) {
   return <><Podium /><div className="reis">{children}</div></>;
 }
 
-export function Begin({ woord, kop, children }: { woord: string; kop: string; children: ReactNode }) {
+export function Begin({ woord, kop, papier, children }: { woord: string; kop: string; papier?: boolean; children: ReactNode }) {
   return (
-    <section data-fase="start" data-woord={woord} className="start">
+    <section data-fase="start" data-woord={woord} data-papier={papier ? "" : undefined} className="start">
       <div className="start-tekst"><h1>{kop}</h1><div className="start-rechts">{children}</div></div>
     </section>
   );
@@ -38,7 +38,7 @@ export function Keuze({ kop, items, children }: { kop: string; items: string[][]
       <h2 className="klein-kop">{kop}</h2>
       <ul className="diensten">
         {items.map(([naam, uitleg], i) => (
-          <li key={naam} data-punt={i}><h3><button type="button" data-naar={i}>{naam}</button></h3><p>{uitleg}</p></li>
+          <li key={naam} data-punt={i}><h3><button type="button" data-naar={i}>{naam}</button></h3><p><span>{uitleg}</span></p></li>
         ))}
       </ul>
       {children}
