@@ -9,12 +9,11 @@ export const viewport: Viewport = { themeColor: "#1a7cf5" };
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bartio.nl"),
   title: {
-    default: "Bartio | Minder handwerk in je bedrijf met AI",
+    default: "AI-consultant voor het mkb | Bartio",
     template: "%s | Bartio",
   },
   description:
-    "Bart van Gemert kijkt mee hoe je bedrijf werkt, wijst aan waar tijd weglekt en bouwt met AI de oplossing. Voor mkb-bedrijven in de regio Uden en daarbuiten.",
-  keywords: ["AI voor mkb", "processen automatiseren", "procesoptimalisatie", "AI-advies Uden", "AI-scan bedrijf", "administratie automatiseren", "website laten bouwen", "Bartio"],
+    "Bedrijfsprocessen optimaliseren met AI. Bart kijkt mee in je bedrijf, zoekt uit waar tijd weglekt en bouwt de oplossing. Scan voor € 500, regio Uden en Oss.",
   authors: [{ name: "Bartio", url: "https://www.bartio.nl" }],
   creator: "Bartio",
   alternates: {
@@ -25,9 +24,9 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     url: "https://www.bartio.nl",
     siteName: "Bartio",
-    title: "Bartio | Minder handwerk in je bedrijf met AI",
+    title: "AI-consultant voor het mkb | Bartio",
     description:
-      "Bart van Gemert kijkt mee hoe je bedrijf werkt, wijst aan waar tijd weglekt en bouwt met AI de oplossing. Voor mkb-bedrijven in de regio Uden en daarbuiten.",
+      "Bedrijfsprocessen optimaliseren met AI. Bart kijkt mee in je bedrijf, zoekt uit waar tijd weglekt en bouwt de oplossing. Scan voor € 500, regio Uden en Oss.",
     images: [
       {
         url: "/deelbeeld.jpg",
@@ -39,9 +38,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bartio | Minder handwerk in je bedrijf met AI",
+    title: "AI-consultant voor het mkb | Bartio",
     description:
-      "Bart van Gemert kijkt mee hoe je bedrijf werkt, wijst aan waar tijd weglekt en bouwt met AI de oplossing. Voor mkb-bedrijven in de regio Uden en daarbuiten.",
+      "Bedrijfsprocessen optimaliseren met AI. Bart kijkt mee in je bedrijf, zoekt uit waar tijd weglekt en bouwt de oplossing. Scan voor € 500, regio Uden en Oss.",
     images: ["/deelbeeld.jpg"],
   },
   icons: {
@@ -60,24 +59,25 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Bartio",
-  url: "https://www.bartio.nl",
-  logo: "https://www.bartio.nl/logobartio2.png",
-  description:
-    "Bart van Gemert kijkt mee hoe je bedrijf werkt, wijst aan waar tijd weglekt en bouwt met AI de oplossing. Voor mkb-bedrijven in de regio Uden en daarbuiten.",
-  email: "info@bartio.nl",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Rogstraat 19",
-    postalCode: "5373 AP",
-    addressLocality: "Herpen",
-    addressCountry: "NL",
-  },
-  founder: { "@type": "Person", name: "Bart van Gemert" },
-  areaServed: "NL",
-  serviceType: ["Procesoptimalisatie met AI", "Automatisering van bedrijfsprocessen", "AI-advies", "Website ontwikkeling", "Webshop ontwikkeling", "App ontwikkeling"],
-  sameAs: [],
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.bartio.nl/#bedrijf",
+      name: "Bartio",
+      url: "https://www.bartio.nl",
+      logo: "https://www.bartio.nl/logobartio2.png",
+      image: "https://www.bartio.nl/deelbeeld.jpg",
+      description: "Bartio helpt mkb-bedrijven hun bedrijfsprocessen te optimaliseren en automatiseren met AI.",
+      email: "info@bartio.nl",
+      address: { "@type": "PostalAddress", streetAddress: "Rogstraat 19", postalCode: "5373 AP", addressLocality: "Herpen", addressRegion: "Noord-Brabant", addressCountry: "NL" },
+      identifier: { "@type": "PropertyValue", propertyID: "KvK", value: "42025522" },
+      founder: { "@id": "https://www.bartio.nl/#bart" },
+      areaServed: { "@type": "Country", name: "Nederland" },
+      knowsAbout: ["Procesoptimalisatie", "AI-implementatie", "Automatisering van bedrijfsprocessen", "Factuurcontrole", "Contractbeoordeling", "Webontwikkeling"],
+    },
+    { "@type": "Person", "@id": "https://www.bartio.nl/#bart", name: "Bart van Gemert", url: "https://www.bartio.nl/over", jobTitle: "AI-consultant", worksFor: { "@id": "https://www.bartio.nl/#bedrijf" }, alumniOf: { "@type": "CollegeOrUniversity", name: "Avans Hogeschool" } },
+    { "@type": "WebSite", "@id": "https://www.bartio.nl/#site", name: "Bartio", url: "https://www.bartio.nl", inLanguage: "nl", publisher: { "@id": "https://www.bartio.nl/#bedrijf" } },
+  ],
 };
 
 export default function BartioLayout({ children }: { children: React.ReactNode }) {

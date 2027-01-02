@@ -6,7 +6,7 @@ import Soorten from "@/components/bedrijf/Soorten";
 import { Begin, Contact, Reis, Scene, stap } from "@/components/Reis";
 
 export const metadata: Metadata = {
-  title: "Bedrijfsprocessen verbeteren met AI",
+  title: "Bedrijfsprocessen automatiseren met AI",
   description: "Documenten ordenen, contracten beoordelen, facturen controleren, klantvragen beantwoorden en dashboards maken. Lees wat Bartio met AI voor je bedrijf kan doen.",
   alternates: { canonical: "https://www.bartio.nl/diensten" },
 };
@@ -19,6 +19,8 @@ const diensten = [
   ["cijfers", "Cijfers en dashboards", "De cijfers staan in vijf bestanden.", "Ik breng ze bij elkaar in één overzicht dat zichzelf bijwerkt. Je kunt er ook een vraag aan stellen, zoals: welke klant betaalt steeds later?"],
 ];
 
+const paden = ["documenten-ordenen", "contracten-beoordelen", "facturen-controleren", "klantenservice", "dashboard"].map((p) => `/diensten/${p}-met-ai`);
+const links = ["Zo orden je documenten met AI", "Zo beoordeelt AI een contract", "Zo controleert AI je facturen", "Zo werkt AI in je klantenservice", "Zo werkt een dashboard met AI"];
 const extra = [
   ["Bestandsnamen die overal hetzelfde zijn opgebouwd", "Een mailbox die zichzelf sorteert", "Zoeken met een gewone vraag"],
   ["Huur, lease, leveranciers en algemene voorwaarden", "Twee versies naast elkaar leggen", "Een lijst met alle opzegdata"],
@@ -30,7 +32,7 @@ const extra = [
 export default function Diensten() {
   return (
     <Reis>
-      <Begin woord="Slimmer" kop="Elk bedrijf heeft werk dat sneller kan">
+      <Begin woord="Slimmer" kop="Bedrijfsprocessen automatiseren met AI">
         <p>Dit zijn voorbeelden, want elk proces met vaste stappen komt in aanmerking. Staat dat van jou er niet bij? Vertel hoe het nu gaat.</p>
       </Begin>
       {diensten.map(([vorm, naam, kort, lang], i) => (
@@ -40,6 +42,7 @@ export default function Diensten() {
             <p><strong>{kort}</strong></p>
             <p>{lang}</p>
             <ul className="bijv">{extra[i].map((x) => <li key={x}>{x}</li>)}</ul>
+            <Link className="link" href={paden[i]}>{links[i]}</Link>
           </div>
         </Scene>
       ))}

@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <Reis>
       <Begin woord="Bartio" kop="Ik haal het dubbele werk uit je bedrijf." papier>
-        <p>Overtypen, zoeken, nakijken. Ik zoek uit waar dat bij jullie tijd kost en laat AI het voorwerk doen. Jij beslist.</p>
+        <p>Ik ben AI-consultant voor het mkb. Ik zoek uit waar overtypen, zoeken en nakijken jullie tijd kost en laat AI het voorwerk doen. Jij beslist.</p>
         <div className="meer"><a href="#contact" className="knop">Plan een kennismaking</a><a href="#scan" className="link">Wat de scan oplevert</a></div>
       </Begin>
 
@@ -31,7 +31,7 @@ export default function Home() {
       <section className="vlak" data-dekt="" id="bedrijven" aria-labelledby="bedrijven-kop">
         <div className="binnen">
           <h2 id="bedrijven-kop">Wat voor bedrijf heb je?</h2>
-          <p className="intro">Elk proces met vaste stappen kan ik onder de loep nemen. Dit kom je bijvoorbeeld tegen.</p>
+          <p className="intro">Elk proces met vaste stappen kan ik onder de loep nemen. Dit kom je bijvoorbeeld tegen. Wil je zelf beginnen? Lees hoe je <Link href="/bedrijfsprocessen-optimaliseren-met-ai">bedrijfsprocessen optimaliseert met AI</Link>.</p>
           <Soorten />
         </div>
       </section>

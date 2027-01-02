@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const stappen = [
   ["Kennismaken", "We bellen of ik kom langs. Je vertelt waar het schuurt. Denk ik dat ik niet kan helpen, dan zeg ik dat meteen."],
   ["Een ochtend meekijken", "Ik zit een ochtend naast de mensen die het werk doen en schrijf op welke stappen ze zetten en hoe lang die duren."],
@@ -31,7 +33,7 @@ export default function Scan() {
             <figcaption>Zo ziet de samenvatting eruit. Bedrijf en cijfers zijn verzonnen.</figcaption>
           </figure>
         </div>
-        <div className="prijs"><p><strong>€ 500 exclusief btw</strong> voor een ochtend meekijken, het rapport en het gesprek erover. Je zit daarna nergens aan vast.</p><a className="knop" href="#contact">Plan een kennismaking</a></div>
+        <div className="prijs"><p><strong>€ 500 exclusief btw</strong> voor een ochtend meekijken, het rapport en het gesprek erover. Je zit daarna nergens aan vast. <Link href="/ai-scan">Alles over de AI-scan</Link></p><a className="knop" href="#contact">Plan een kennismaking</a></div>
       </div>
     </section>
   );

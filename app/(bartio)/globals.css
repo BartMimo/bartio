@@ -30,7 +30,7 @@ html[data-kop="licht"] .kop { --tekst: #fff; --knop: #fff; --knoptekst: var(--di
 .kop nav a:not(.knop) { text-decoration: none; padding: 10px 0; } .kop nav a:not(.knop):hover { text-decoration: underline; }
 
 .doek { position: fixed; inset: 0; width: 100%; height: 100lvh; z-index: 0; display: block; }
-.laden { position: fixed; inset: 0; z-index: 9; background: #1a7cf5; display: grid; place-items: center; transition: opacity .5s, visibility .5s; }
+.laden { position: fixed; inset: 0; z-index: 0; background: #1a7cf5; display: grid; place-items: center; transition: opacity .5s, visibility .5s; }
 .laden i { width: min(220px, 50vw); height: 5px; border-radius: 9px; background: #fff; transform-origin: left; transition: transform .3s; }
 .laden.weg { opacity: 0; visibility: hidden; }
 .sleept, .sleept * { user-select: none; cursor: grabbing !important; }
